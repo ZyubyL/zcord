@@ -29,6 +29,8 @@ jobs:
             relevant:
               - "tests/**"
               - "zcord/**"
+              - "src/**"
+              - "scripts/**"
               - ".github/workflows/test.yml"
               - "pyproject.toml"
 
@@ -45,6 +47,7 @@ jobs:
           uv sync --extra speed --dev
           uv run ruff check zcord
           uv run ty check zcord
+          uv run python scripts/ci/check_api_types.py
 
   test:
     needs: changes

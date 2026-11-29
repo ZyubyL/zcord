@@ -65,6 +65,10 @@ ignore = [
     "RUF036",  # None is not at the end of the union
 ]
 
+# Ignore 'print' in `scripts/`
+[tool.ruff.lint.per-file-ignores]
+"scripts/**" = ["T20"]
+
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
