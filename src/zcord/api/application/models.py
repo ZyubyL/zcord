@@ -13,6 +13,105 @@ from zcord.snowflake import Snowflake
 
 if TYPE_CHECKING:
     from zcord import types
+    from zcord.utils.image_data import ImageData
+
+
+@dataclass(frozen=True, slots=True)
+class ActivityLocation(Model):
+    id: str
+    """Unique identifier for the location."""
+
+    kind: enums.ActivityLocationKind
+    """Enum describing kind of location."""
+
+    channel_id: Snowflake
+    """ID of the Channel."""
+
+    guild_id: Snowflake | None | MISSING = MISSING
+    """ID of the Guild."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "kind": enums.ActivityLocationKind,
+        "channel_id": Snowflake,
+        "guild_id": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class ActivityInstance(Model):
+    application_id: Snowflake
+    """Application ID."""
+
+    instance_id: str
+    """Activity Instance ID."""
+
+    launch_id: Snowflake
+    """Unique identifier for the launch."""
+
+    location: ActivityLocation
+    """Location the instance is running in."""
+
+    users: tuple[Snowflake, ...]
+    """IDs of the Users currently connected to the instance."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "application_id": Snowflake,
+        "launch_id": Snowflake,
+        "location": ActivityLocation,
+        "users": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class EditCurrentApplication(Model):
+    """Used in updating current application REST endpoint."""
+
+    custom_install_url: str | MISSING = MISSING
+    """Default custom authorization URL for the app, if enabled."""
+
+    description: str | MISSING = MISSING
+    """Description of the app."""
+
+    role_connections_verification_url: str | MISSING = MISSING
+    """Role connection verification URL for the app."""
+
+    install_params: InstallParams | MISSING = MISSING
+    """Settings for the app's default in-app authorization link, if enabled."""
+
+    integration_types_config: (
+        dict[
+            enums.ApplicationIntegrationType,
+            ApplicationIntegrationTypeConfiguration,
+        ]
+        | MISSING
+    ) = MISSING
+    """Default scopes and permissions for each supported \
+    installation context."""
+
+    flags: bitfields.ApplicationFlags | MISSING = MISSING
+    """App's public flags."""
+
+    icon: ImageData | None | MISSING = MISSING
+    """Icon for the app."""
+
+    cover_image: ImageData | None | MISSING = MISSING
+    """Default rich presence invite cover image for the app."""
+
+    interactions_endpoint_url: str | MISSING = MISSING
+    """Interactions endpoint URL for the app."""
+
+    tags: list[str] | MISSING = MISSING
+    """List of tags describing the content and functionality of the app \
+    (max of 20 characters per tag). Max of 5 tags."""
+
+    event_webhooks_url: str | MISSING = MISSING
+    """Event webhooks URL for the app to receive webhook events."""
+
+    event_webhooks_status: enums.EventWebhookStatus | MISSING = MISSING
+    """If webhook events are enabled for the app."""
+
+    event_webhooks_types: list[str] | MISSING = MISSING
+    """List of Webhook event types to subscribe to."""
 
 
 @dataclass(frozen=True, slots=True)

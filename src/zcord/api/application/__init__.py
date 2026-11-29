@@ -2,11 +2,20 @@
 
 from .bitfields import ApplicationFlags
 from .enums import EventWebhookStatus
-from .models import Application, InstallParams
+from .models import (
+    ActivityInstance,
+    ActivityLocation,
+    Application,
+    EditCurrentApplication,
+    InstallParams,
+)
 
 __all__ = [
+    "ActivityInstance",
+    "ActivityLocation",
     "Application",
     "ApplicationFlags",
+    "EditCurrentApplication",
     "EventWebhookStatus",
     "InstallParams",
 ]

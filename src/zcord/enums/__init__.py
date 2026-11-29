@@ -1,4 +1,5 @@
 from zcord.api.application.enums import (
+    ActivityLocationKind,
     ApplicationIntegrationType,
     EventWebhookStatus,
 )
@@ -70,6 +71,7 @@ from .message_formatting import GuildNavigationType, TimestampStyle
 
 __all__ = [
     "ActionType",
+    "ActivityLocationKind",
     "AgeRestrictionLevel",
     "ApplicationIntegrationType",
     "ApplicationRoleConnectionMetadataType",

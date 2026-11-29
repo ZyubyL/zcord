@@ -3,6 +3,7 @@
 from .application import (
     Application,
     ApplicationFlags,
+    EditCurrentApplication,
     EventWebhookStatus,
     InstallParams,
 )
@@ -147,6 +148,7 @@ __all__ = [
     "DefaultReaction",
     "DynamicField",
     "DynamicFieldType",
+    "EditCurrentApplication",
     "Entitlement",
     "EntitlementType",
     "EventBody",

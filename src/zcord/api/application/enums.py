@@ -1,4 +1,4 @@
-from enum import IntEnum
+from enum import IntEnum, StrEnum
 
 
 class EventWebhookStatus(IntEnum):
@@ -21,3 +21,11 @@ class ApplicationIntegrationType(IntEnum):
 
     USER_INSTALL = 1
     """App is installable to users."""
+
+
+class ActivityLocationKind(StrEnum):
+    GUILD_CHANNEL = "gc"
+    """Location is a Guild Channel."""
+
+    PRIVATE_CHANNEL = "pc"
+    """Location is a Private Channel, such as a DM or GDM."""

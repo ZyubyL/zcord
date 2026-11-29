@@ -1,5 +1,6 @@
 """Utility functions from Zcord library."""
 
+from .image_data import ImageData
 from .message_formatting import (
     animated_custom_emoji,
     channel_mention,
@@ -16,6 +17,7 @@ from .message_formatting import (
 )
 
 __all__ = [
+    "ImageData",
     "animated_custom_emoji",
     "channel_mention",
     "custom_emoji",

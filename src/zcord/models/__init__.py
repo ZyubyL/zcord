@@ -1,4 +1,10 @@
-from zcord.api.application.models import Application, InstallParams
+from zcord.api.application.models import (
+    ActivityInstance,
+    ActivityLocation,
+    Application,
+    EditCurrentApplication,
+    InstallParams,
+)
 from zcord.api.application_identity_profile.models import (
     ApplicationIdentity,
     ApplicationIdentityProfile,
@@ -114,6 +120,8 @@ from zcord.api.webhook_events import (
 
 __all__ = [
     "ActionMetadata",
+    "ActivityInstance",
+    "ActivityLocation",
     "Application",
     "ApplicationIdentity",
     "ApplicationIdentityProfile",
@@ -130,6 +138,7 @@ __all__ = [
     "ChannelMention",
     "Collectibles",
     "DefaultReaction",
+    "EditCurrentApplication",
     "Embed",
     "EmbedAudio",
     "EmbedAuthor",

@@ -27,7 +27,7 @@ async def update_application_identity_profile(
     """Updates the profile data on the user's \
     matching Application Identity record.
 
-    Parameters:
+    Args:
         application_id:
             The ID of your application
         user_id:
@@ -75,7 +75,7 @@ async def get_application_identity_profile(
     on the matching Application Identity for the specified user \
     and application.
 
-    Parameters:
+    Args:
         application_id:
             The ID of your application
         user_id:
@@ -100,7 +100,7 @@ async def get_application_identities_by_user_id(
     application_id: SupportsInt,
 ) -> list[ApplicationIdentity]:
     """
-    Parameters:
+    Args:
         user_id:
             The Discord user ID
         application_id:
@@ -129,7 +129,7 @@ async def get_application_identities_by_external_id(
     provider_id: str | MISSING = MISSING,
 ) -> list[ApplicationIdentity]:
     """
-    Parameters:
+    Args:
         application_id:
             The ID of your application
         provider_type:
@@ -170,7 +170,7 @@ async def delete_application_identity(
     Deletes one Application Identity and its associated profile data \
     for the specified user and application.
 
-    Parameters:
+    Args:
         user_id:
             The Discord user ID
         application_id:

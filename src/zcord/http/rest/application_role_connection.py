@@ -9,7 +9,7 @@ from zcord.api.application_role_connection_metadata.models import (
 from ._common import fetch_models, snowflake
 
 if TYPE_CHECKING:
-    from zcord.http import HTTPClient
+    from zcord.http.client import HTTPClient
 
 
 async def get_application_role_connection_metadata_record(
