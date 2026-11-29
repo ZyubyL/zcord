@@ -69,7 +69,7 @@ jobs:
         run: |
           for py in 3.12 3.13 3.14 3.15; do
             echo "::group::Python $py"
-            UV_PROJECT_ENVIRONMENT=".venv-$py" uv run --python "$py" --group dev --frozen pytest
+            UV_PROJECT_ENVIRONMENT=".venv-$py" uv run --python "$py" --group dev pytest
             echo "::endgroup::"
           done
 
