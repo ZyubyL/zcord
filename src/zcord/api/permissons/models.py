@@ -97,7 +97,7 @@ class Role(Model):
     position: int
     """Position of this role."""
 
-    permissions: str
+    permissions: bitfields.Permission
     """Permission bit set."""
 
     managed: bool
@@ -107,6 +107,7 @@ class Role(Model):
     """Whether this role is mentionable."""
 
     flags: bitfields.RoleFlags
+    """Role flags combined as a bitfield."""
 
     icon: str | None | MISSING = MISSING
     """Role icon hash."""
@@ -122,4 +123,5 @@ class Role(Model):
         "colors": RoleColors.from_payload,
         "flags": bitfields.RoleFlags,
         "tags": RoleTags,
+        "permissions": bitfields.Permission,
     }

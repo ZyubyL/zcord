@@ -87,15 +87,17 @@ class Overwrite(Model):
     type: enums.OverwriteType
     """Ovewrite type."""
 
-    allow: str
+    allow: bitfields.Permission
     """Allowed permissions."""
 
-    deny: str
+    deny: bitfields.Permission
     """Denied permissions."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
         "type": enums.OverwriteType,
+        "allow": bitfields.Permission,
+        "deny": bitfields.Permission,
     }
 
 
@@ -274,7 +276,7 @@ class Channel(Model):
     threads will stop showing in the channel list after the specified period \
     of inactivity, can be set to: `60`, `1440`, `4320`, `10080`."""
 
-    permissions: str | MISSING = MISSING
+    permissions: bitfields.Permission | MISSING = MISSING
     """Computed permissions for the invoking user in the channel, \
     including overwrites, only included when part of the resolved data \
     received on an interaction.
@@ -284,7 +286,7 @@ class Channel(Model):
         which may need to be checked separately.
     """
 
-    app_permissions: str | MISSING = MISSING
+    app_permissions: bitfields.Permission | MISSING = MISSING
     """Computed permissions for the bot user in the channel, \
     including overwrites, only included when part of the resolved data \
     received on an interaction.
@@ -361,4 +363,6 @@ class Channel(Model):
         "default_reaction_emoji": DefaultReaction,
         "default_sort_order": enums.SortOrderType,
         "default_forum_layout": enums.ForumLayoutType,
+        "permissions": bitfields.Permission,
+        "app_permissions": bitfields.Permission,
     }

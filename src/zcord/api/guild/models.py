@@ -647,15 +647,15 @@ class GuildMember(Model):
     roles: tuple[Snowflake, ...]
     """Tuple of [`Role`][zcord.Role] IDs."""
 
-    deaf: bool
-    """Whether the user is deafened in voice channels."""
-
-    mute: bool
-    """Whether the user is muted in voice channels."""
-
-    permissions: str
+    permissions: bitfields.Permission
     """Total permissions of the member in the channel, including overwrites, \
     returned when in the interaction object."""
+
+    deaf: bool | MISSING = MISSING
+    """Whether the user is deafened in voice channels."""
+
+    mute: bool | MISSING = MISSING
+    """Whether the user is muted in voice channels."""
 
     user: User | MISSING = MISSING
     """The user this guild member represents."""

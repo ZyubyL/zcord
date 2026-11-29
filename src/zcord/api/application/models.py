@@ -22,8 +22,12 @@ class InstallParams(Model):
     scopes: tuple[str, ...]
     """The scopes to request during installation."""
 
-    permissions: str
+    permissions: bitfields.Permission
     """The permissions to request for the bot role."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "permissions": bitfields.Permission,
+    }
 
 
 @dataclass(frozen=True, slots=True)

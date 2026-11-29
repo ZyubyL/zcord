@@ -1,17 +1,173 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar, Self, overload
 
-from zcord import bitfields, cdn, enums, types
+from zcord import bitfields, enums
 from zcord.api.channel.models import Channel
 from zcord.api.entitlement.models import Entitlement
 from zcord.api.guild.models import Guild, GuildMember
-from zcord.api.message.models import Message
+from zcord.api.message.models import Attachment, Message
 from zcord.api.model import Model
+from zcord.api.permissons.models import Role
 from zcord.api.user.models import User
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from src.zcord.api.model import Payload
+
+
+@dataclass(frozen=True, slots=True)
+class ApplicationCommandInteractionDataOption(Model):
+    name: str
+    """Name of the parameter."""
+
+    type: enums.ApplicationCommandOptionType
+    """Value of application command option type."""
+
+    value: str | int | float | bool | MISSING = MISSING
+    """Value of the option resulting from user input."""
+
+    options: tuple[ApplicationCommandInteractionDataOption, ...] | MISSING = (
+        MISSING
+    )
+    """Present if this option is a group or subcommand."""
+
+    focused: bool | MISSING = MISSING
+    """Whether this option is the currently focused option for autocomplete."""
+
+
+ApplicationCommandInteractionDataOption._transforms["options"] = (
+    ApplicationCommandInteractionDataOption
+)
+
+
+def _snowflake_map(
+    model: type[Model],
+) -> Callable[[dict[str, Any]], dict[Snowflake, Any]]:
+    from_payload = model._from_payload
+
+    def load(value: dict[str, Any]) -> dict[Snowflake, Any]:
+        return {
+            Snowflake(int(key)): from_payload(item)
+            for key, item in value.items()
+        }
+
+    return load
+
+
+@dataclass(frozen=True, slots=True)
+class ResolvedData(Model):
+    """Resolved entities from interaction data."""
+
+    users: dict[Snowflake, User] | MISSING = MISSING
+    """IDs and User objects."""
+
+    members: dict[Snowflake, GuildMember] | MISSING = MISSING
+    """IDs and Member objects."""
+
+    roles: dict[Snowflake, Role] | MISSING = MISSING
+    """IDs and Role objects."""
+
+    channels: dict[Snowflake, Channel] | MISSING = MISSING
+    """IDs and Channel objects."""
+
+    messages: dict[Snowflake, Message] | MISSING = MISSING
+    """IDs and Message objects."""
+
+    attachments: dict[Snowflake, Attachment] | MISSING = MISSING
+    """IDs and Attachment objects."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "users": _snowflake_map(User),
+        "members": _snowflake_map(GuildMember),
+        "roles": _snowflake_map(Role),
+        "channels": _snowflake_map(Channel),
+        "messages": _snowflake_map(Message),
+        "attachments": _snowflake_map(Attachment),
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class InteractionData(Model):
+    """Base class for interaction data payloads."""
+
+
+@dataclass(frozen=True, slots=True)
+class ApplicationCommandInteractionData(InteractionData):
+    id: Snowflake
+    """ID of the invoked command."""
+
+    name: str
+    """Name of the invoked command."""
+
+    type: int
+    """Type of the invoked command."""
+
+    resolved: ResolvedData | MISSING = MISSING
+    """Converted users + roles + channels + attachments."""
+
+    options: tuple[ApplicationCommandInteractionDataOption, ...] | MISSING = (
+        MISSING
+    )
+    """Params + value from the user."""
+
+    guild_id: Snowflake | MISSING = MISSING
+    """ID of the guild the command is registered to."""
+
+    target_id: Snowflake | MISSING = MISSING
+    """ID of the user or message targeted by a user or message command."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "id": Snowflake,
+        "resolved": ResolvedData,
+        "options": ApplicationCommandInteractionDataOption,
+        "guild_id": Snowflake,
+        "target_id": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class MessageComponentInteractionData(InteractionData):
+    custom_id: str
+    """Custom ID of the component."""
+
+    component_type: enums.ComponentType
+    """Type of the component."""
+
+    values: tuple[str, ...] | MISSING = MISSING
+    """Values the user selected in a select menu component."""
+
+    resolved: ResolvedData | MISSING = MISSING
+    """Resolved entities from selected options."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "component_type": enums.ComponentType,
+        "resolved": ResolvedData,
+    }
+
+
+@dataclass(frozen=True, slots=True)
+class ModalSubmitInteractionData(InteractionData):
+    custom_id: str
+    """The custom ID provided for the modal."""
+
+    components: tuple[ComponentInteractionResponse, ...]
+    """Values submitted by the user."""
+
+    resolved: ResolvedData | MISSING = MISSING
+    """Resolved entities from selected options."""
+
+
+_DATA_BY_TYPE: dict[enums.InteractionType, type[InteractionData]] = {
+    enums.InteractionType.APPLICATION_COMMAND: ApplicationCommandInteractionData,
+    enums.InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE: ApplicationCommandInteractionData,
+    enums.InteractionType.MESSAGE_COMPONENT: MessageComponentInteractionData,
+    enums.InteractionType.MODAL_SUBMIT: ModalSubmitInteractionData,
+}
 
 
 @dataclass(frozen=True, slots=True)
@@ -84,7 +240,6 @@ class Interaction(Model):
         "id": Snowflake,
         "application_id": Snowflake,
         "type": enums.InteractionType,
-        "data": InteractionData,
         "guild": Guild,
         "guild_id": Snowflake,
         "channel": Channel,
@@ -96,3 +251,27 @@ class Interaction(Model):
         "entitlements": Entitlement,
         "context": enums.InteractionContextType,
     }
+
+    @classmethod
+    @overload
+    def _from_payload(cls, payload: Payload) -> Self: ...
+    @classmethod
+    @overload
+    def _from_payload(cls, payload: MISSING) -> MISSING: ...
+    @classmethod
+    def _from_payload(cls, payload: Payload | MISSING) -> Self | MISSING:
+        if payload is MISSING:
+            return MISSING
+
+        raw_data = payload.get("data", MISSING)
+        obj = super()._from_payload(
+            {k: v for k, v in payload.items() if k != "data"}
+        )
+        if obj is MISSING or not isinstance(raw_data, dict):
+            return obj
+
+        data_cls = _DATA_BY_TYPE.get(obj.type)
+        if data_cls is None:
+            return obj
+
+        return obj._copy(data=data_cls._from_payload(raw_data))
