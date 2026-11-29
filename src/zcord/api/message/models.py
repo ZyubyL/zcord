@@ -2,19 +2,21 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar, Self
+from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 from zcord import bitfields, enums
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
 from zcord.api.emoji.models import Emoji
-from zcord.api.interaction.models import ResolvedData
-from zcord.api.model import Model
+from zcord.api.model import Model, lazy_model
 from zcord.api.poll.models import Poll
 from zcord.api.sticker.models import StickerItem
 from zcord.api.user.models import User
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord.api.interaction.models import ResolvedData
 
 
 @dataclass(frozen=True, slots=True)
@@ -626,7 +628,7 @@ class Message(Model):
         "components": Component,
         "sticker_items": StickerItem,
         "role_subscription_data": RoleSubscriptionData,
-        "resolved": ResolvedData,
+        "resolved": lazy_model("zcord.api.interaction.models", "ResolvedData"),
         "poll": Poll,
         "call": MessageCall,
         "shared_client_theme": SharedClientTheme,

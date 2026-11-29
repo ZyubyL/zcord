@@ -185,6 +185,20 @@ class _FieldSpec:
     dump: Dumper
 
 
+def lazy_model(import_path: str, attr: str) -> Loader:
+    """Resolve a Model class on first use to avoid circular imports."""
+    cache: type[Model] | None = None
+
+    def load(value: Any) -> Any:
+        nonlocal cache
+        if cache is None:
+            mod = __import__(import_path, fromlist=[attr])
+            cache = getattr(mod, attr)
+        return cache._from_payload(value)
+
+    return load
+
+
 def _is_missing(value: Any) -> bool:
     return value is MISSING
 
