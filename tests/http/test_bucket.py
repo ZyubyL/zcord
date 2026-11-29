@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from zcord.http.limits import Bucket
+from zcord.http.ratelimit import Bucket
 
 
 class FakeClock:

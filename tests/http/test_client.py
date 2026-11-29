@@ -3,7 +3,7 @@ from __future__ import annotations
 import orjson
 
 from zcord.http.client import HTTPClient
-from zcord.http.limits import RateLimiter
+from zcord.http.ratelimit import RateLimiter
 
 from .test_limits import FakeClock
 

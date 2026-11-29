@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from zcord.http.limits import RateLimiter
+from zcord.http.ratelimit import RateLimiter
 
 from .test_bucket import FakeClock
 
