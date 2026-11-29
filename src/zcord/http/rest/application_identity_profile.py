@@ -165,7 +165,7 @@ async def delete_application_identity(
     provider_type: str,
     provider_issued_user_id: str,
     provider_id: str | MISSING = MISSING,
-) -> None:
+) -> bool:
     """
     Deletes one Application Identity and its associated profile data \
     for the specified user and application.
@@ -182,6 +182,9 @@ async def delete_application_identity(
         provider_id:
             Provider-specific identifier used to disambiguate \
             matching provider type and provider-issued user ID
+
+    Returns:
+        Whether the action was performed successfully or not.
     """
     resp = await http.request(
         "POST",
@@ -189,6 +192,4 @@ async def delete_application_identity(
         f"/{provider_type}/{provider_issued_user_id}/delete",
         json=clean_params(provider_id=provider_id),
     )
-    if resp is not None:
-        raise
-    return resp
+    return resp is None

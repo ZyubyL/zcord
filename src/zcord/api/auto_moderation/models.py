@@ -9,6 +9,69 @@ from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class _AutoModerationRuleParams(Model):
+    """Shared fields for create/modify auto moderation rule endpoints."""
+
+    trigger_metadata: TriggerMetadata | MISSING = MISSING
+    """The trigger metadata."""
+
+    enabled: bool | MISSING = MISSING
+    """Whether the rule is enabled (`False` by default)."""
+
+    exempt_roles: list[Snowflake] | MISSING = MISSING
+    """The role IDs that should not be affected by the rule (max 20)."""
+
+    exempt_channels: list[Snowflake] | MISSING = MISSING
+    """The channel IDs that should not be affected by the rule (max 50)."""
+
+    reason: str | MISSING = MISSING
+    """The reason to create/modify the rule."""
+
+    def _check_before(self) -> None:
+        if (
+            self.exempt_channels is not MISSING
+            and len(self.exempt_channels) > 50
+        ):
+            raise ValueError("cannot have more than 50 exempt_channels")
+        if self.exempt_roles is not MISSING and len(self.exempt_roles) > 20:
+            raise ValueError("cannot have more than 20 exempt_roles")
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class CreateAutoModerationRule(_AutoModerationRuleParams):
+    """Used in create new auto moderation rule endpoint."""
+
+    name: str
+    """The rule name."""
+
+    event_type: enums.EventType
+    """The event type."""
+
+    trigger_type: enums.TriggerType
+    """The trigger type."""
+
+    actions: list[AutoModerationAction]
+    """The actions which will execute when the rule is triggered."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ModifyAutoModerationRule(_AutoModerationRuleParams):
+    """Used in modify auto moderation rule endpoint."""
+
+    name: str | MISSING = MISSING
+    """The rule name."""
+
+    event_type: enums.EventType | MISSING = MISSING
+    """The event type."""
+
+    trigger_type: enums.TriggerType | MISSING = MISSING
+    """The trigger type."""
+
+    actions: list[AutoModerationAction] | MISSING = MISSING
+    """The actions which will execute when the rule is triggered."""
+
+
 @dataclass(frozen=True, slots=True)
 class TriggerMetadata(Model):
     keyword_filter: tuple[str, ...]

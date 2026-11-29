@@ -8,6 +8,7 @@ from zcord import bitfields, enums
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
 from zcord.api.emoji.models import Emoji
+from zcord.api.interaction.models import ResolvedData
 from zcord.api.model import Model
 from zcord.api.poll.models import Poll
 from zcord.api.sticker.models import StickerItem
@@ -579,7 +580,7 @@ class Message(Model):
     """Data of the role subscription purchase or renewal that prompted this
     `ROLE_SUBSCRIPTION_PURCHASE` message."""
 
-    resolved: Resolved | MISSING = MISSING
+    resolved: ResolvedData | MISSING = MISSING
     """Data for users, members, channels, and roles referenced \
     in this message."""
 
@@ -625,7 +626,7 @@ class Message(Model):
         "components": Component,
         "sticker_items": StickerItem,
         "role_subscription_data": RoleSubscriptionData,
-        "resolved": Resolved,
+        "resolved": ResolvedData,
         "poll": Poll,
         "call": MessageCall,
         "shared_client_theme": SharedClientTheme,
