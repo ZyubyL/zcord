@@ -17,7 +17,7 @@ from zcord.snowflake import Snowflake
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from src.zcord.api.model import Payload
+    from zcord.api.model import Payload
 
 
 @dataclass(frozen=True, slots=True)

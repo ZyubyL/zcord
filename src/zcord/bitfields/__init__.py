@@ -2,6 +2,7 @@
 
 from zcord.api.application.bitfields import ApplicationFlags
 from zcord.api.channel.bitfields import ChannelFlags
+from zcord.api.gateway.bitfields import ActivityFlags, Intents
 from zcord.api.guild.bitfields import GuildMemberFlags, SystemChannelFlags
 from zcord.api.invite.bitfields import GuildInviteFlags
 from zcord.api.lobby.bitfields import LobbyMemberFlags
@@ -14,9 +15,6 @@ from zcord.api.message.bitfields import (
 from zcord.api.permissons.bitfields import Permission, RoleFlags
 from zcord.api.sku.bitfields import SkuFlags
 from zcord.api.user.bitfields import UserFlags
-
-from .activity import ActivityFlags
-from .intents import Intents
 
 __all__ = [
     "ActivityFlags",

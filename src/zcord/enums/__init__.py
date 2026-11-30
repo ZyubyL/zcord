@@ -30,6 +30,12 @@ from zcord.api.codes.enums import (
     VoiceOpcode,
 )
 from zcord.api.entitlement.enums import EntitlementType
+from zcord.api.gateway.enums import (
+    ActivityType,
+    GatewayEvent,
+    GatewayStatus,
+    StatusDisplayType,
+)
 from zcord.api.guild.enums import (
     AgeRestrictionLevel,
     DefaultMessageNotificationLevel,
@@ -72,6 +78,7 @@ from .message_formatting import GuildNavigationType, TimestampStyle
 __all__ = [
     "ActionType",
     "ActivityLocationKind",
+    "ActivityType",
     "AgeRestrictionLevel",
     "ApplicationIntegrationType",
     "ApplicationRoleConnectionMetadataType",
@@ -88,7 +95,9 @@ __all__ = [
     "ExplicitContentFilterLevel",
     "ForumLayoutType",
     "GatewayCloseEventCode",
+    "GatewayEvent",
     "GatewayOpCode",
+    "GatewayStatus",
     "GuildNavigationType",
     "IntegrationExpireBehavior",
     "InteractionContextType",
@@ -118,6 +127,7 @@ __all__ = [
     "Service",
     "SkuType",
     "SortOrderType",
+    "StatusDisplayType",
     "StickerFormatType",
     "StickerType",
     "SubscriptionStatus",
