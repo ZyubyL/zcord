@@ -1,7 +1,1 @@
-from .enums import SubscriptionStatus
-from .models import Subscription
-
-__all__ = [
-    "Subscription",
-    "SubscriptionStatus",
-]
+"""Read more at https://docs.discord.com/developers/resources/subscription"""
