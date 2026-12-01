@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
+from zcord.api.application_command.models import ApplicationCommand
 from zcord.api.audit_log.enums import AuditLogEvent
 from zcord.api.auto_moderation.models import AutoModerationRule
 from zcord.api.channel.models import Channel

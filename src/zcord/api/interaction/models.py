@@ -3,8 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Self, overload
 
+from zcord.api.application_command.enums import ApplicationCommandOptionType
 from zcord.api.channel.models import Channel
 from zcord.api.component.enums import ComponentType
+from zcord.api.component.models import ComponentInteractionResponse
 from zcord.api.entitlement.models import Entitlement
 from zcord.api.guild.models import Guild, GuildMember
 from zcord.api.interaction.enums import InteractionContextType, InteractionType
@@ -41,6 +43,10 @@ class ApplicationCommandInteractionDataOption(Model):
 
     focused: bool | MISSING = MISSING
     """Whether this option is the currently focused option for autocomplete."""
+
+    _transforms: ClassVar[dict[str, Any]] = {
+        "type": ApplicationCommandOptionType,
+    }
 
 
 ApplicationCommandInteractionDataOption._transforms["options"] = (
@@ -164,10 +170,17 @@ class ModalSubmitInteractionData(InteractionData):
     resolved: ResolvedData | MISSING = MISSING
     """Resolved entities from selected options."""
 
+    _transforms: ClassVar[dict[str, Any]] = {
+        "components": ComponentInteractionResponse,
+        "resolved": ResolvedData,
+    }
+
+
+_ACID = ApplicationCommandInteractionData
 
 _DATA_BY_TYPE: dict[InteractionType, type[InteractionData]] = {
-    InteractionType.APPLICATION_COMMAND: ApplicationCommandInteractionData,
-    InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE: ApplicationCommandInteractionData,
+    InteractionType.APPLICATION_COMMAND: _ACID,
+    InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE: _ACID,
     InteractionType.MESSAGE_COMPONENT: MessageComponentInteractionData,
     InteractionType.MODAL_SUBMIT: ModalSubmitInteractionData,
 }

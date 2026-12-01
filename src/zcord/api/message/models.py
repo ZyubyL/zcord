@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Self
 
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
+from zcord.api.component.models import Component
 from zcord.api.emoji.models import Emoji
 from zcord.api.message.bitfields import (
     AttachmentFlags,

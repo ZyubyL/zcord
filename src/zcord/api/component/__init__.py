@@ -1,7 +1,1 @@
-from .bitfields import _
-from .enums import _
-from .models import _
-
-__all__ = [
-
-]
+"""Read more at https://docs.discord.com/developers/components/"""
