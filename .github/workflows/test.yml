@@ -30,7 +30,6 @@ jobs:
           filters: |
             relevant:
               - "tests/**"
-              - "zcord/**"
               - "src/**"
               - "scripts/**"
               - ".github/workflows/test.yml"
