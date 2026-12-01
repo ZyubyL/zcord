@@ -2,6 +2,7 @@
 
 from ._logging import setup_logging
 from ._version import __version__
+from .bot import Bot
 from .missing import MISSING
 from .models import (
     Application,
@@ -9,6 +10,7 @@ from .models import (
     Emoji,
     Guild,
     GuildMember,
+    Message,
     Model,
     Poll,
     Role,
@@ -19,10 +21,12 @@ from .snowflake import Snowflake
 __all__ = [
     "MISSING",
     "Application",
+    "Bot",
     "Channel",
     "Emoji",
     "Guild",
     "GuildMember",
+    "Message",
     "Model",
     "Poll",
     "Role",

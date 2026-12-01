@@ -302,12 +302,17 @@ class Gateway:
         if close_code is None:
             return
         log.debug("websocket was closed with code: %d", close_code)
-        if close_code == GatewayCloseEventCode.DISALLOWED_INTENTS:
-            await self.close()
-            log.error(
-                "You have enabled some privileged intents "
-                "that are not enabled in the Developer Portal."
-            )
+
+        match close_code:
+            case GatewayCloseEventCode.DISALLOWED_INTENTS:
+                await self.close()
+                log.error(
+                    "You have enabled some privileged intents "
+                    "that are not enabled in the Developer Portal."
+                )
+            case GatewayCloseEventCode.AUTHENTICATION_FAILED:
+                await self.close()
+                log.error("authentication failed, check your bot token.")
 
     def _update_sequence(self, seq: int | None) -> None:
         if seq is not None:
