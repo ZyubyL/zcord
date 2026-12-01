@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.guild_scheduled_event.enums import PrivacyLevel
 from zcord.api.model import Model
 from zcord.snowflake import Snowflake
 
@@ -22,7 +22,7 @@ class StageInstance(Model):
     topic: str
     """The topic of the Stage instance."""
 
-    privacy_level: enums.PrivacyLevel
+    privacy_level: PrivacyLevel
     """The privacy level of the Stage instance."""
 
     guild_scheduled_event_id: Snowflake | None = None
@@ -32,6 +32,6 @@ class StageInstance(Model):
         "id": Snowflake,
         "guild_id": Snowflake,
         "channel_id": Snowflake,
-        "privacy_level": enums.PrivacyLevel,
+        "privacy_level": PrivacyLevel,
         "guild_scheduled_event_id": Snowflake,
     }

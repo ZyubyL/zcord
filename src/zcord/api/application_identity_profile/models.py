@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.application_identity_profile.enums import DynamicFieldType
 from zcord.api.model import Model
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
@@ -83,7 +83,7 @@ class PrimaryProfileData(Model):
 
 @dataclass(frozen=True, slots=True)
 class DynamicField(Model):
-    type: enums.DynamicFieldType
+    type: DynamicFieldType
     """Field type."""
 
     name: str
@@ -102,7 +102,7 @@ class DynamicField(Model):
     """
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.DynamicFieldType,
+        "type": DynamicFieldType,
         "value": _dynamic_field_value,
     }
 

@@ -4,10 +4,21 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import TYPE_CHECKING, Any, ClassVar, Self
 
-from zcord import bitfields, enums
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
 from zcord.api.emoji.models import Emoji
+from zcord.api.message.bitfields import (
+    AttachmentFlags,
+    EmbedFlags,
+    MessageFlags,
+)
+from zcord.api.message.enums import (
+    BaseTheme,
+    EmbedType,
+    MessageActivityType,
+    MessageReferenceType,
+    MessageType,
+)
 from zcord.api.model import Model, lazy_model
 from zcord.api.poll.models import Poll
 from zcord.api.sticker.models import StickerItem
@@ -16,6 +27,8 @@ from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
 if TYPE_CHECKING:
+    from zcord.api.application.enums import ApplicationIntegrationType
+    from zcord.api.interaction.enums import InteractionType
     from zcord.api.interaction.models import ResolvedData
 
 
@@ -30,11 +43,11 @@ class SharedClientTheme(Model):
     base_mix: int
     """The intensity of the theme's colors (max of 100)."""
 
-    base_theme: enums.BaseTheme | None | MISSING = MISSING
+    base_theme: BaseTheme | None | MISSING = MISSING
     """The mode of the theme."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "base_theme": enums.BaseTheme,
+        "base_theme": BaseTheme,
     }
 
 
@@ -138,7 +151,7 @@ class Attachment(Model):
     """Base64 encoded bytearray representing a sampled waveform \
     (currently for voice messages)."""
 
-    flags: bitfields.AttachmentFlags | MISSING = MISSING
+    flags: AttachmentFlags | MISSING = MISSING
     """Attachment flags combined as a bitfield."""
 
     clip_participants: tuple[User, ...] | MISSING = MISSING
@@ -152,7 +165,7 @@ class Attachment(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "flags": bitfields.AttachmentFlags,
+        "flags": AttachmentFlags,
         "clip_participants": User,
         "clip_created_at": datetime.fromisoformat,
         "application": Application,
@@ -234,11 +247,11 @@ class EmbedImage(Model):
     description: str | MISSING = MISSING
     """Description (alt text) for the image."""
 
-    flags: bitfields.EmbedFlags | MISSING = MISSING
+    flags: EmbedFlags | MISSING = MISSING
     """Embed media flags combined as a bitfield."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "flags": bitfields.EmbedFlags,
+        "flags": EmbedFlags,
     }
 
 
@@ -292,7 +305,7 @@ class Embed(Model):
     title: str | MISSING = MISSING
     """Title of embed."""
 
-    type: enums.EmbedType | MISSING = MISSING
+    type: EmbedType | MISSING = MISSING
     """Type of embed.
 
     Notes:
@@ -339,7 +352,7 @@ class Embed(Model):
     """Components that make up the embed.
     Only present on `components` type embed."""
 
-    flags: bitfields.EmbedFlags | MISSING = MISSING
+    flags: EmbedFlags | MISSING = MISSING
     """Embed flags combined as a bitfield."""
 
     _transforms: ClassVar[dict[str, Any]] = {
@@ -353,7 +366,7 @@ class Embed(Model):
         "author": EmbedAuthor,
         "fields": EmbedField,
         "components": Component,
-        "flags": bitfields.EmbedFlags,
+        "flags": EmbedFlags,
     }
 
 
@@ -400,7 +413,7 @@ class MessageSnapshot(Model):
 
 @dataclass(frozen=True, slots=True)
 class MessageReference(Model):
-    type: enums.MessageReferenceType | MISSING = MISSING
+    type: MessageReferenceType | MISSING = MISSING
     """Type of reference."""
 
     message_id: Snowflake | MISSING = MISSING
@@ -442,13 +455,13 @@ class MessageInteractionMetadata(Model):
     id: Snowflake
     """ID of the interaction."""
 
-    type: enums.InteractionType
+    type: InteractionType
     """Type of interaction."""
 
     user: User
     """User who triggered the interaction."""
 
-    authorizing_integration_owners: dict[enums.ApplicationIntegrationType, Any]
+    authorizing_integration_owners: dict[ApplicationIntegrationType, Any]
     """IDs for installation context(s) related to an interaction."""
 
     original_response_message_id: Snowflake | MISSING = MISSING
@@ -472,14 +485,14 @@ class MessageInteractionMetadata(Model):
 
 @dataclass(frozen=True, slots=True)
 class MessageActivity(Model):
-    type: enums.MessageActivityType
+    type: MessageActivityType
     """Type of message activity."""
 
     party_id: str | MISSING = MISSING
     """Party ID from a RPC event."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.MessageActivityType,
+        "type": MessageActivityType,
     }
 
 
@@ -518,7 +531,7 @@ class Message(Model):
     embeds: tuple[Embed, ...]
     """Any embedded content."""
 
-    type: enums.MessageType
+    type: MessageType
     """Type of message."""
 
     pinned: bool
@@ -549,7 +562,7 @@ class Message(Model):
     """If the message is an Interaction or application-owned webhook, \
     this is the ID of the application."""
 
-    flags: bitfields.MessageFlags | MISSING = MISSING
+    flags: MessageFlags | MISSING = MISSING
     """Message flags combined as a bitfield."""
 
     message_reference: MessageReference | MISSING = MISSING
@@ -612,7 +625,7 @@ class Message(Model):
         "mention_roles": Snowflake,
         "attachments": Attachment,
         "embeds": Embed,
-        "type": enums.MessageType,
+        "type": MessageType,
         "edited_timestamp": datetime.fromisoformat,
         "mention_channels": ChannelMention,
         "reactions": Reaction,
@@ -620,7 +633,7 @@ class Message(Model):
         "activity": MessageActivity,
         "application": Application,
         "application_id": Snowflake,
-        "flags": bitfields.MessageFlags,
+        "flags": MessageFlags,
         "message_reference": MessageReference,
         "message_snapshots": MessageSnapshot,
         "interaction_metadata": MessageInteractionMetadata,

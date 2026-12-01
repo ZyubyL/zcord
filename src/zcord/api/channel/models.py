@@ -4,7 +4,15 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import bitfields, enums
+from src.zcord.api.permissons.bitfields import Permission
+from zcord.api.channel.bitfields import ChannelFlags
+from zcord.api.channel.enums import (
+    ChannelType,
+    ForumLayoutType,
+    OverwriteType,
+    SortOrderType,
+    VideoQualityMode,
+)
 from zcord.api.guild.models import GuildMember
 from zcord.api.model import Model
 from zcord.api.user.models import User
@@ -84,20 +92,20 @@ class Overwrite(Model):
     id: Snowflake
     """Role or user ID."""
 
-    type: enums.OverwriteType
-    """Ovewrite type."""
+    type: OverwriteType
+    """Overwrite type."""
 
-    allow: bitfields.Permission
+    allow: Permission
     """Allowed permissions."""
 
-    deny: bitfields.Permission
+    deny: Permission
     """Denied permissions."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.OverwriteType,
-        "allow": bitfields.Permission,
-        "deny": bitfields.Permission,
+        "type": OverwriteType,
+        "allow": Permission,
+        "deny": Permission,
     }
 
 
@@ -165,7 +173,7 @@ class Channel(Model):
     id: Snowflake
     """The ID of this channel."""
 
-    type: enums.ChannelType
+    type: ChannelType
     """The type of channel."""
 
     guild_id: Snowflake | MISSING = MISSING
@@ -248,7 +256,7 @@ class Channel(Model):
     """Voice region id for the voice channel, \
     automatic when set to [`None`][]."""
 
-    video_quality_mode: enums.VideoQualityMode | MISSING = MISSING
+    video_quality_mode: VideoQualityMode | MISSING = MISSING
     """The camera video quality mode of the voice channel.
 
     Notes:
@@ -276,7 +284,7 @@ class Channel(Model):
     threads will stop showing in the channel list after the specified period \
     of inactivity, can be set to: `60`, `1440`, `4320`, `10080`."""
 
-    permissions: bitfields.Permission | MISSING = MISSING
+    permissions: Permission | MISSING = MISSING
     """Computed permissions for the invoking user in the channel, \
     including overwrites, only included when part of the resolved data \
     received on an interaction.
@@ -286,7 +294,7 @@ class Channel(Model):
         which may need to be checked separately.
     """
 
-    app_permissions: bitfields.Permission | MISSING = MISSING
+    app_permissions: Permission | MISSING = MISSING
     """Computed permissions for the bot user in the channel, \
     including overwrites, only included when part of the resolved data \
     received on an interaction.
@@ -296,7 +304,7 @@ class Channel(Model):
         which may need to be checked separately.
     """
 
-    flags: bitfields.ChannelFlags | MISSING = MISSING
+    flags: ChannelFlags | MISSING = MISSING
     """Channel flags combined as a bitfield."""
 
     total_message_sent: int | MISSING = MISSING
@@ -325,7 +333,7 @@ class Channel(Model):
         and does not live update.
     """
 
-    default_sort_order: enums.SortOrderType | None | MISSING = MISSING
+    default_sort_order: SortOrderType | None | MISSING = MISSING
     """The default sort order type used to order posts \
     in `GUILD_FORUM` and `GUILD_MEDIA` channels.
 
@@ -334,7 +342,7 @@ class Channel(Model):
         hasn't been set by a channel admin.
     """
 
-    default_forum_layout: enums.ForumLayoutType | MISSING = MISSING
+    default_forum_layout: ForumLayoutType | MISSING = MISSING
     """The default forum layout view used to display posts \
     in `GUILD_FORUM` channels.
 
@@ -345,7 +353,7 @@ class Channel(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.ChannelType,
+        "type": ChannelType,
         "guild_id": Snowflake,
         "permission_overwrites": Overwrite,
         "last_message_id": Snowflake,
@@ -354,15 +362,15 @@ class Channel(Model):
         "application_id": Snowflake,
         "parent_id": Snowflake,
         "last_pin_timestamp": datetime.fromisoformat,
-        "video_quality_mode": enums.VideoQualityMode,
+        "video_quality_mode": VideoQualityMode,
         "thread_metadata": ThreadMetadata,
         "member": ThreadMember,
-        "flags": bitfields.ChannelFlags,
+        "flags": ChannelFlags,
         "available_tags": ForumTag,
         "applied_tags": Snowflake,
         "default_reaction_emoji": DefaultReaction,
-        "default_sort_order": enums.SortOrderType,
-        "default_forum_layout": enums.ForumLayoutType,
-        "permissions": bitfields.Permission,
-        "app_permissions": bitfields.Permission,
+        "default_sort_order": SortOrderType,
+        "default_forum_layout": ForumLayoutType,
+        "permissions": Permission,
+        "app_permissions": Permission,
     }

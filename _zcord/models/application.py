@@ -3,8 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from zcord import bitfields, cdn, enums
-from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.guild import Guild
 from zcord.models.install_params import InstallParams
@@ -12,9 +10,13 @@ from zcord.models.snowflake import Snowflake
 from zcord.models.team import Team
 from zcord.models.user import User
 
+from zcord import bitfields, cdn, enums
+from zcord.missing import MISSING
+
 if TYPE_CHECKING:
-    from zcord import types
     from zcord.state import ConnectionState
+
+    from zcord import types
 
 
 @dataclass(frozen=True, slots=True)

@@ -12,7 +12,7 @@ def new_api_model(name: str):
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import bitfields, cdn, enums, types
+from zcord import cdn, types
 from zcord.missing import MISSING
 from zcord.api.model import Model
 from zcord.snowflake import Snowflake

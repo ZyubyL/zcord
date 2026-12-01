@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import enums
 from zcord.api.emoji.models import Emoji
 from zcord.api.model import Model
+from zcord.api.poll.enums import LayoutType
 from zcord.missing import MISSING
 
 
@@ -76,13 +76,13 @@ class PollCreateRequest(Model):
     allow_multiselect: bool | MISSING = MISSING
     """Whether a user can select multiple answers. Defaults to false."""
 
-    layout_type: enums.LayoutType | MISSING = MISSING
+    layout_type: LayoutType | MISSING = MISSING
     """The layout type of the poll. Defaults to… `DEFAULT`!"""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "question": PollMedia,
         "answers": PollAnswer,
-        "layout_type": enums.LayoutType,
+        "layout_type": LayoutType,
     }
 
 
@@ -97,7 +97,7 @@ class Poll(Model):
     allow_multiselect: bool
     """Whether a user can select multiple answers."""
 
-    layout_type: enums.LayoutType
+    layout_type: LayoutType
     """The layout type of the poll."""
 
     expiry: datetime | None = None
@@ -110,6 +110,6 @@ class Poll(Model):
         "question": PollMedia,
         "answers": PollAnswer,
         "expiry": datetime.fromisoformat,
-        "layout_type": enums.LayoutType,
+        "layout_type": LayoutType,
         "results": PollResults,
     }

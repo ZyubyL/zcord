@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import enums
 from zcord.api.model import Model
+from zcord.api.subscription.enums import SubscriptionStatus
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -30,7 +30,7 @@ class Subscription(Model):
     current_period_end: datetime
     """End of the current subscription period."""
 
-    status: enums.SubscriptionStatus
+    status: SubscriptionStatus
     """Current status of the subscription."""
 
     renewal_sku_ids: tuple[Snowflake, ...] | None = None
@@ -51,6 +51,6 @@ class Subscription(Model):
         "renewal_sku_ids": Snowflake,
         "current_period_start": datetime.fromisoformat,
         "current_period_end": datetime.fromisoformat,
-        "status": enums.SubscriptionStatus,
+        "status": SubscriptionStatus,
         "canceled_at": datetime.fromisoformat,
     }

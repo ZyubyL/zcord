@@ -4,12 +4,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import bitfields, enums
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
+from zcord.api.message.bitfields import MessageFlags
+from zcord.api.message.enums import MessageType
 from zcord.api.message.models import MessageActivity
 from zcord.api.model import Model
 from zcord.api.user.models import User
+from zcord.api.webhook_events.enums import EventBodyType, WebhookEventType
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -22,7 +24,7 @@ class SDKDMMessage(Model):
     id: Snowflake
     """ID of the message."""
 
-    type: enums.MessageType
+    type: MessageType
     """Type of message."""
 
     content: str
@@ -31,7 +33,7 @@ class SDKDMMessage(Model):
     author: User
     """Author of the message."""
 
-    flags: bitfields.MessageFlags
+    flags: MessageFlags
     """Message flags combined as a bitfield."""
 
     application_id: Snowflake
@@ -48,9 +50,9 @@ class SDKDMMessage(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.MessageType,
+        "type": MessageType,
         "author": User,
-        "flags": bitfields.MessageFlags,
+        "flags": MessageFlags,
         "application_id": Snowflake,
         "channel": Channel,
         "activity": MessageActivity,
@@ -65,7 +67,7 @@ class LobbyMessage(Model):
     id: Snowflake
     """ID of the message."""
 
-    type: enums.MessageType
+    type: MessageType
     """Type of message."""
 
     content: str
@@ -80,7 +82,7 @@ class LobbyMessage(Model):
     author: User
     """Author of the message."""
 
-    flags: bitfields.MessageFlags
+    flags: MessageFlags
     """Message flags combined as a bitfield."""
 
     metadata: dict | MISSING = MISSING
@@ -91,11 +93,11 @@ class LobbyMessage(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.MessageType,
+        "type": MessageType,
         "lobby_id": Snowflake,
         "channel_id": Snowflake,
         "author": User,
-        "flags": bitfields.MessageFlags,
+        "flags": MessageFlags,
         "application_id": Snowflake,
     }
 
@@ -105,7 +107,7 @@ class EventBody(Model):
     """The event body contains high-level data about the event, \
     like the type and time it was triggered."""
 
-    type: enums.EventBodyType
+    type: EventBodyType
     """Event type."""
 
     timestamp: datetime
@@ -115,7 +117,7 @@ class EventBody(Model):
     """Data for the event."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.EventBodyType,
+        "type": EventBodyType,
         "timestamp": datetime.fromisoformat,
     }
 
@@ -130,7 +132,7 @@ class Payload(Model):
     application_id: Snowflake
     """ID of your app."""
 
-    type: enums.WebhookEventType
+    type: WebhookEventType
     """Type of webhook."""
 
     event: EventBody | MISSING = MISSING
@@ -138,6 +140,6 @@ class Payload(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "application_id": Snowflake,
-        "type": enums.WebhookEventType,
+        "type": WebhookEventType,
         "event": EventBody,
     }

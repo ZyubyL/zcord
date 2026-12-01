@@ -3,11 +3,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from zcord import bitfields, cdn, enums
+from zcord import cdn
+from zcord.api.application.bitfields import ApplicationFlags
+from zcord.api.application.enums import (
+    ActivityLocationKind,
+    ApplicationIntegrationType,
+    EventWebhookStatus,
+)
 from zcord.api.guild.models import Guild
 from zcord.api.model import Model
+from zcord.api.permissons.bitfields import Permission
 from zcord.api.team.models import Team
 from zcord.api.user.models import User
+from zcord.api.webhook_events.enums import WebhookEventType
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -21,7 +29,7 @@ class ActivityLocation(Model):
     id: str
     """Unique identifier for the location."""
 
-    kind: enums.ActivityLocationKind
+    kind: ActivityLocationKind
     """Enum describing kind of location."""
 
     channel_id: Snowflake
@@ -31,7 +39,7 @@ class ActivityLocation(Model):
     """ID of the Guild."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "kind": enums.ActivityLocationKind,
+        "kind": ActivityLocationKind,
         "channel_id": Snowflake,
         "guild_id": Snowflake,
     }
@@ -80,7 +88,7 @@ class EditCurrentApplication(Model):
 
     integration_types_config: (
         dict[
-            enums.ApplicationIntegrationType,
+            ApplicationIntegrationType,
             ApplicationIntegrationTypeConfiguration,
         ]
         | MISSING
@@ -88,7 +96,7 @@ class EditCurrentApplication(Model):
     """Default scopes and permissions for each supported \
     installation context."""
 
-    flags: bitfields.ApplicationFlags | MISSING = MISSING
+    flags: ApplicationFlags | MISSING = MISSING
     """App's public flags."""
 
     icon: ImageData | None | MISSING = MISSING
@@ -107,7 +115,7 @@ class EditCurrentApplication(Model):
     event_webhooks_url: str | MISSING = MISSING
     """Event webhooks URL for the app to receive webhook events."""
 
-    event_webhooks_status: enums.EventWebhookStatus | MISSING = MISSING
+    event_webhooks_status: EventWebhookStatus | MISSING = MISSING
     """If webhook events are enabled for the app."""
 
     event_webhooks_types: list[str] | MISSING = MISSING
@@ -121,11 +129,11 @@ class InstallParams(Model):
     scopes: tuple[str, ...]
     """The scopes to request during installation."""
 
-    permissions: bitfields.Permission
+    permissions: Permission
     """The permissions to request for the bot role."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "permissions": bitfields.Permission,
+        "permissions": Permission,
     }
 
 
@@ -202,7 +210,7 @@ class Application(Model):
     cover_image: str | MISSING = MISSING
     """The cover image hash for the app's default rich presence invite."""
 
-    flags: bitfields.ApplicationFlags | MISSING = MISSING
+    flags: ApplicationFlags | MISSING = MISSING
     """The app's public flags."""
 
     approximate_guild_count: int | MISSING = MISSING
@@ -228,10 +236,10 @@ class Application(Model):
     event_webhooks_url: str | None | MISSING = MISSING
     """Webhook URL for the app to receive webhook events."""
 
-    event_webhooks_status: enums.EventWebhookStatus | MISSING = MISSING
+    event_webhooks_status: EventWebhookStatus | MISSING = MISSING
     """Status of the app's webhook events."""
 
-    event_webhooks_types: tuple[enums.WebhookEventType, ...] | MISSING = MISSING
+    event_webhooks_types: tuple[WebhookEventType, ...] | MISSING = MISSING
     """A list of webhook event types the app subscribes to."""
 
     tags: tuple[str, ...] | MISSING = MISSING
@@ -251,15 +259,15 @@ class Application(Model):
     _transforms: ClassVar[dict] = {
         "id": Snowflake,
         "bot": User,
-        "flags": bitfields.ApplicationFlags,
+        "flags": ApplicationFlags,
         "owner": User,
         "guild_id": Snowflake,
         "guild": Guild,
         "primary_sku_id": Snowflake,
         "team": Team,
         "install_params": InstallParams,
-        "event_webhooks_status": enums.EventWebhookStatus,
-        "webhook_event_types": enums.WebhookEventType,
+        "event_webhooks_status": EventWebhookStatus,
+        "webhook_event_types": WebhookEventType,
     }
 
     def icon_url(
@@ -308,11 +316,11 @@ class _ApplicationUpdate(Model):
     role_connections_verification_url: str | MISSING = MISSING
     install_params: InstallParams | MISSING = MISSING
     integration_types_config: dict | MISSING = MISSING
-    flags: bitfields.ApplicationFlags | MISSING = MISSING
+    flags: ApplicationFlags | MISSING = MISSING
     icon: Any | MISSING = MISSING
     cover_image: Any | MISSING = MISSING
     interactions_endpoint_url: str | MISSING = MISSING
     tags: tuple[str, ...] | MISSING = MISSING
     event_webhooks_url: str | MISSING = MISSING
-    event_webhooks_status: enums.EventWebhookStatus | MISSING = MISSING
-    event_webhooks_types: tuple[enums.WebhookEventType, ...] | MISSING = MISSING
+    event_webhooks_status: EventWebhookStatus | MISSING = MISSING
+    event_webhooks_types: tuple[WebhookEventType, ...] | MISSING = MISSING

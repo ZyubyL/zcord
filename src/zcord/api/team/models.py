@@ -3,8 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from zcord import cdn, enums, types
+from zcord import cdn, types
 from zcord.api.model import Model
+from zcord.api.team.enums import MembershipState
 from zcord.api.user.models import User
 from zcord.snowflake import Snowflake
 
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
 class TeamMember(Model):
     """Represent a developer team member."""
 
-    membership_state: enums.MembershipState
+    membership_state: MembershipState
     """User's membership state on the team."""
 
     team_id: Snowflake
@@ -29,7 +30,7 @@ class TeamMember(Model):
     """Role of this team member."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "membership_state": enums.MembershipState,
+        "membership_state": MembershipState,
         "team_id": Snowflake,
         "user": User,
     }

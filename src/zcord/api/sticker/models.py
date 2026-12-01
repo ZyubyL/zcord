@@ -3,8 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
 from zcord.api.model import Model
+from zcord.api.sticker.enums import StickerFormatType, StickerType
 from zcord.api.user.models import User
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
@@ -18,12 +18,12 @@ class StickerItem(Model):
     name: str
     """Name of the sticker."""
 
-    format_type: enums.StickerFormatType
+    format_type: StickerFormatType
     """Type of sticker format."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "format_type": enums.StickerFormatType,
+        "format_type": StickerFormatType,
     }
 
 
@@ -38,10 +38,10 @@ class Sticker(Model):
     tags: str
     """Autocomplete/suggestion tags for the sticker."""
 
-    type: enums.StickerType
+    type: StickerType
     """Type of sticker."""
 
-    format_type: enums.StickerFormatType
+    format_type: StickerFormatType
     """Type of sticker format."""
 
     description: str | None = None
@@ -65,8 +65,8 @@ class Sticker(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.StickerType,
-        "format_type": enums.StickerFormatType,
+        "type": StickerType,
+        "format_type": StickerFormatType,
         "pack_id": Snowflake,
         "guild_id": Snowflake,
         "user": User,

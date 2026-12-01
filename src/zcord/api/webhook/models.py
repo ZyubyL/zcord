@@ -3,11 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
 from zcord.api.channel.models import Channel
 from zcord.api.guild.models import Guild
 from zcord.api.model import Model
 from zcord.api.user.models import User
+from zcord.api.webhook.enums import WebhookType
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -17,7 +17,7 @@ class Webhook(Model):
     id: Snowflake
     """The ID of the webhook."""
 
-    type: enums.WebhookType
+    type: WebhookType
     """The type of the webhook."""
 
     guild_id: Snowflake | None | MISSING = MISSING
@@ -56,7 +56,7 @@ class Webhook(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.WebhookType,
+        "type": WebhookType,
         "guild_id": Snowflake,
         "channel_id": Snowflake,
         "user": User,

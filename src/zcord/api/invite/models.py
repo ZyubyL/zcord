@@ -4,13 +4,14 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import bitfields, enums
 from zcord.api.application.models import Application
 from zcord.api.channel.models import Channel
 from zcord.api.guild.models import Guild
 from zcord.api.guild_scheduled_event.models import (
     GuildScheduledEvent,
 )
+from zcord.api.invite.bitfields import GuildInviteFlags
+from zcord.api.invite.enums import InviteTargetType, InviteType
 from zcord.api.model import Model
 from zcord.api.permissons.models import Role
 from zcord.api.user.models import User
@@ -41,7 +42,7 @@ class InviteMetadata(Model):
 
 @dataclass(frozen=True, slots=True)
 class Invite(Model):
-    type: enums.InviteType
+    type: InviteType
     """The type of invite."""
 
     code: str
@@ -56,7 +57,7 @@ class Invite(Model):
     inviter: User | MISSING = MISSING
     """The user who created the invite."""
 
-    target_type: enums.InviteTargetType | MISSING = MISSING
+    target_type: InviteTargetType | MISSING = MISSING
     """The type of target for this voice channel invite."""
 
     target_user: User | MISSING = MISSING
@@ -78,22 +79,22 @@ class Invite(Model):
     guild_scheduled_event: GuildScheduledEvent | MISSING = MISSING
     """Guild scheduled event data."""
 
-    flags: bitfields.GuildInviteFlags | MISSING = MISSING
+    flags: GuildInviteFlags | MISSING = MISSING
     """Flags for guild invites."""
 
     roles: tuple[Role, ...] | MISSING = MISSING
     """The roles assigned to the user upon accepting this invite."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.InviteType,
+        "type": InviteType,
         "guild": Guild,
         "channel": Channel,
         "inviter": User,
-        "target_type": enums.InviteTargetType,
+        "target_type": InviteTargetType,
         "target_user": User,
         "target_application": Application,
         "expires_at": datetime.fromisoformat,
         "guild_scheduled_event": GuildScheduledEvent,
-        "flags": bitfields.GuildInviteFlags,
+        "flags": GuildInviteFlags,
         "roles": Role,
     }

@@ -3,12 +3,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Self, overload
 
-from zcord import bitfields, enums
 from zcord.api.channel.models import Channel
+from zcord.api.component.enums import ComponentType
 from zcord.api.entitlement.models import Entitlement
 from zcord.api.guild.models import Guild, GuildMember
+from zcord.api.interaction.enums import InteractionContextType, InteractionType
 from zcord.api.message.models import Attachment, Message
 from zcord.api.model import Model
+from zcord.api.permissons.bitfields import Permission
 from zcord.api.permissons.models import Role
 from zcord.api.user.models import User
 from zcord.missing import MISSING
@@ -17,6 +19,7 @@ from zcord.snowflake import Snowflake
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from zcord.api.application.enums import ApplicationIntegrationType
     from zcord.api.model import Payload
 
 
@@ -25,7 +28,7 @@ class ApplicationCommandInteractionDataOption(Model):
     name: str
     """Name of the parameter."""
 
-    type: enums.ApplicationCommandOptionType
+    type: ApplicationCommandOptionType
     """Value of application command option type."""
 
     value: str | int | float | bool | MISSING = MISSING
@@ -135,7 +138,7 @@ class MessageComponentInteractionData(InteractionData):
     custom_id: str
     """Custom ID of the component."""
 
-    component_type: enums.ComponentType
+    component_type: ComponentType
     """Type of the component."""
 
     values: tuple[str, ...] | MISSING = MISSING
@@ -145,7 +148,7 @@ class MessageComponentInteractionData(InteractionData):
     """Resolved entities from selected options."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "component_type": enums.ComponentType,
+        "component_type": ComponentType,
         "resolved": ResolvedData,
     }
 
@@ -162,11 +165,11 @@ class ModalSubmitInteractionData(InteractionData):
     """Resolved entities from selected options."""
 
 
-_DATA_BY_TYPE: dict[enums.InteractionType, type[InteractionData]] = {
-    enums.InteractionType.APPLICATION_COMMAND: ApplicationCommandInteractionData,
-    enums.InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE: ApplicationCommandInteractionData,
-    enums.InteractionType.MESSAGE_COMPONENT: MessageComponentInteractionData,
-    enums.InteractionType.MODAL_SUBMIT: ModalSubmitInteractionData,
+_DATA_BY_TYPE: dict[InteractionType, type[InteractionData]] = {
+    InteractionType.APPLICATION_COMMAND: ApplicationCommandInteractionData,
+    InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE: ApplicationCommandInteractionData,
+    InteractionType.MESSAGE_COMPONENT: MessageComponentInteractionData,
+    InteractionType.MODAL_SUBMIT: ModalSubmitInteractionData,
 }
 
 
@@ -178,7 +181,7 @@ class Interaction(Model):
     application_id: Snowflake
     """ID of the application this interaction is for."""
 
-    type: enums.InteractionType
+    type: InteractionType
     """Type of interaction."""
 
     token: str
@@ -187,7 +190,7 @@ class Interaction(Model):
     version: int
     """Read-only property, always `1`."""
 
-    app_permissions: bitfields.Permission
+    app_permissions: Permission
     """Bitwise set of permissions the app has in the source location \
     of the interaction."""
 
@@ -195,7 +198,7 @@ class Interaction(Model):
     """For monetized apps, any entitlements for the invoking user, \
     representing access to premium SKUs."""
 
-    authorizing_integration_owners: dict[enums.ApplicationIntegrationType, Any]
+    authorizing_integration_owners: dict[ApplicationIntegrationType, Any]
     """Mapping of installation contexts that the interaction was authorized \
     for to related user or guild IDs."""
 
@@ -233,13 +236,13 @@ class Interaction(Model):
     guild_locale: str | MISSING = MISSING
     """Guild's preferred locale, if invoked in a guild."""
 
-    context: enums.InteractionContextType | MISSING = MISSING
+    context: InteractionContextType | MISSING = MISSING
     """Context where the interaction was triggered from."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
         "application_id": Snowflake,
-        "type": enums.InteractionType,
+        "type": InteractionType,
         "guild": Guild,
         "guild_id": Snowflake,
         "channel": Channel,
@@ -247,9 +250,9 @@ class Interaction(Model):
         "member": GuildMember,
         "user": User,
         "message": Message,
-        "app_permissions": bitfields.Permission,
+        "app_permissions": Permission,
         "entitlements": Entitlement,
-        "context": enums.InteractionContextType,
+        "context": InteractionContextType,
     }
 
     @classmethod

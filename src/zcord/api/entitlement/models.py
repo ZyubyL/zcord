@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.entitlement.enums import EntitlementType
 from zcord.api.model import Model
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
@@ -21,7 +21,7 @@ class Entitlement(Model):
     application_id: Snowflake
     """ID of the parent application."""
 
-    type: enums.EntitlementType
+    type: EntitlementType
     """Type of entitlement."""
 
     deleted: bool
@@ -47,7 +47,7 @@ class Entitlement(Model):
         "id": Snowflake,
         "sku_id": Snowflake,
         "application_id": Snowflake,
-        "type": enums.EntitlementType,
+        "type": EntitlementType,
         "user_id": Snowflake,
         "starts_at": datetime.fromisoformat,
         "ends_at": datetime.fromisoformat,

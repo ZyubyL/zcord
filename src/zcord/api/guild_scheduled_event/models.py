@@ -4,8 +4,15 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from zcord import enums
 from zcord.api.guild.models import GuildMember
+from zcord.api.guild_scheduled_event.enums import (
+    PrivacyLevel,
+    ScheduledEntityType,
+    ScheduledEventRecurrenceRuleFrequency,
+    ScheduledEventRecurrenceRuleMonth,
+    ScheduledEventRecurrenceRuleWeekday,
+    ScheduledEventStatus,
+)
 from zcord.api.model import Model
 from zcord.api.user.models import User
 from zcord.missing import MISSING
@@ -23,11 +30,11 @@ class GuildScheduledEventRecurrenceRuleNWeekday(Model):
     n: int
     """The week to reoccur on (1-5)."""
 
-    day: enums.ScheduledEventRecurrenceRuleWeekday
+    day: ScheduledEventRecurrenceRuleWeekday
     """The day within the week to reoccur on."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "day": enums.ScheduledEventRecurrenceRuleWeekday
+        "day": ScheduledEventRecurrenceRuleWeekday
     }
 
 
@@ -52,7 +59,7 @@ class GuildScheduledEventUser(Model):
 
 @dataclass(frozen=True, slots=True)
 class GuildScheduledEventRecurrenceRule(Model):
-    frequency: enums.ScheduledEventRecurrenceRuleFrequency
+    frequency: ScheduledEventRecurrenceRuleFrequency
     """How often the event occurs."""
 
     interval: int
@@ -71,9 +78,7 @@ class GuildScheduledEventRecurrenceRule(Model):
         Cannot be set externally currently.
     """
 
-    by_weekday: tuple[enums.ScheduledEventRecurrenceRuleWeekday, ...] | None = (
-        None
-    )
+    by_weekday: tuple[ScheduledEventRecurrenceRuleWeekday, ...] | None = None
     """Tuple of specific days within a week for the event to recur on."""
 
     by_n_weekday: (
@@ -81,7 +86,7 @@ class GuildScheduledEventRecurrenceRule(Model):
     ) = None
     """Tuple of specific days within a specific week (1-5) to recur on."""
 
-    by_month: tuple[enums.ScheduledEventRecurrenceRuleMonth, ...] | None = None
+    by_month: tuple[ScheduledEventRecurrenceRuleMonth, ...] | None = None
     """Tuple of specific month to recur on."""
 
     by_month_day: tuple[int, ...] | None = None
@@ -99,12 +104,12 @@ class GuildScheduledEventRecurrenceRule(Model):
     to recur before stopping."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "frequency": enums.ScheduledEventRecurrenceRuleFrequency,
+        "frequency": ScheduledEventRecurrenceRuleFrequency,
         "start": datetime.fromisoformat,
         "end": datetime.fromisoformat,
-        "by_weekday": enums.ScheduledEventRecurrenceRuleWeekday,
+        "by_weekday": ScheduledEventRecurrenceRuleWeekday,
         "by_n_weekday": GuildScheduledEventRecurrenceRuleNWeekday,
-        "by_month": enums.ScheduledEventRecurrenceRuleMonth,
+        "by_month": ScheduledEventRecurrenceRuleMonth,
     }
 
 
@@ -122,13 +127,13 @@ class GuildScheduledEvent(Model):
     scheduled_start_time: datetime
     """The time the scheduled event will start."""
 
-    privacy_level: enums.PrivacyLevel
+    privacy_level: PrivacyLevel
     """The privacy level of the scheduled event."""
 
-    status: enums.ScheduledEventStatus
+    status: ScheduledEventStatus
     """The status of the scheduled event."""
 
-    entity_type: enums.ScheduledEntityType
+    entity_type: ScheduledEntityType
     """The type of the scheduled event."""
 
     entity_metadata: GuildScheduledEventEntityMetadata
@@ -182,9 +187,9 @@ class GuildScheduledEvent(Model):
         "creator_id": Snowflake,
         "scheduled_start_time": datetime.fromisoformat,
         "scheduled_end_time": datetime.fromisoformat,
-        "privacy_level": enums.PrivacyLevel,
-        "status": enums.ScheduledEventStatus,
-        "entity_type": enums.ScheduledEntityType,
+        "privacy_level": PrivacyLevel,
+        "status": ScheduledEventStatus,
+        "entity_type": ScheduledEntityType,
         "entity_id": Snowflake,
         "entity_metadata": GuildScheduledEventEntityMetadata,
         "creator": User,

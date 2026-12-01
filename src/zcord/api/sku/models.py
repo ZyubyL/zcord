@@ -3,8 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import bitfields, enums
 from zcord.api.model import Model
+from zcord.api.sku.bitfields import SkuFlags
+from zcord.api.sku.enums import SkuType
 from zcord.snowflake import Snowflake
 
 
@@ -13,7 +14,7 @@ class Sku(Model):
     id: Snowflake
     """ID of SKU."""
 
-    type: enums.SkuType
+    type: SkuType
     """Type of SKU."""
 
     application_id: Snowflake
@@ -25,12 +26,12 @@ class Sku(Model):
     slug: str
     """System-generated URL slug based on the SKU's name."""
 
-    flags: bitfields.SkuFlags
+    flags: SkuFlags
     """SKU flags combined as a bitfield."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.SkuType,
+        "type": SkuType,
         "application_id": Snowflake,
-        "flags": bitfields.SkuFlags,
+        "flags": SkuFlags,
     }

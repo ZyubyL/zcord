@@ -4,11 +4,12 @@ import sys
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from zcord import bitfields, enums
+from zcord.api.gateway.bitfields import ActivityFlags, Intents
 from zcord.api.model import Model
 from zcord.missing import MISSING
 
 if TYPE_CHECKING:
+    from zcord.api.gateway.enums import ActivityType, StatusDisplayType
     from zcord.snowflake import Snowflake
 
 
@@ -133,7 +134,7 @@ class Activity(Model):
     name: str
     """Activity's name."""
 
-    type: enums.ActivityType
+    type: ActivityType
     """Activity type."""
 
     created_at: int
@@ -150,7 +151,7 @@ class Activity(Model):
     application_id: Snowflake | MISSING = MISSING
     """Application ID for the game."""
 
-    status_display_type: enums.StatusDisplayType | None | MISSING = MISSING
+    status_display_type: StatusDisplayType | None | MISSING = MISSING
     """Status display type.
     Controls which field is displayed in the user's status text \
     in the member list."""
@@ -182,7 +183,7 @@ class Activity(Model):
     instance: bool | MISSING = MISSING
     """Whether or not the activity is an instanced game session."""
 
-    flags: bitfields.ActivityFlags | MISSING = MISSING
+    flags: ActivityFlags | MISSING = MISSING
     """Activity flags ORd together, describes what the payload includes."""
 
     buttons: tuple[ActivityButton, ...] | MISSING = MISSING
@@ -227,7 +228,7 @@ class Identify(Model):
     properties: IdentifyConnectionProperties
     """Connection properties."""
 
-    intents: bitfields.Intents
+    intents: Intents
     """Gateway Intents you wish to receive."""
 
     compress: bool | MISSING = MISSING
@@ -250,7 +251,7 @@ class Identify(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "properties": IdentifyConnectionProperties,
-        "intents": bitfields.Intents,
+        "intents": Intents,
         "presence": GatewayPresenceUpdate,
     }
 

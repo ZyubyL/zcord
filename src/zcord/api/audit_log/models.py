@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.audit_log.enums import AuditLogEvent
 from zcord.api.auto_moderation.models import AutoModerationRule
 from zcord.api.channel.models import Channel
 from zcord.api.guild.models import Integration
@@ -120,7 +120,7 @@ class AuditLogEntry(Model):
     id: Snowflake
     """ID of the entry."""
 
-    action_type: enums.AuditLogEvent
+    action_type: AuditLogEvent
     """Type of action that occurred."""
 
     target_id: str | None = None
@@ -135,7 +135,7 @@ class AuditLogEntry(Model):
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
         "changes": AuditLogChange,
-        "action_type": enums.AuditLogEvent,
+        "action_type": AuditLogEvent,
         "user_id": Snowflake,
         "options": OptionalAuditEntryInfo,
     }

@@ -3,7 +3,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.auto_moderation.enums import (
+    ActionType,
+    EventType,
+    KeywordPresetType,
+    TriggerType,
+)
 from zcord.api.model import Model
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
@@ -45,10 +50,10 @@ class CreateAutoModerationRule(_AutoModerationRuleParams):
     name: str
     """The rule name."""
 
-    event_type: enums.EventType
+    event_type: EventType
     """The event type."""
 
-    trigger_type: enums.TriggerType
+    trigger_type: TriggerType
     """The trigger type."""
 
     actions: list[AutoModerationAction]
@@ -62,10 +67,10 @@ class ModifyAutoModerationRule(_AutoModerationRuleParams):
     name: str | MISSING = MISSING
     """The rule name."""
 
-    event_type: enums.EventType | MISSING = MISSING
+    event_type: EventType | MISSING = MISSING
     """The event type."""
 
-    trigger_type: enums.TriggerType | MISSING = MISSING
+    trigger_type: TriggerType | MISSING = MISSING
     """The trigger type."""
 
     actions: list[AutoModerationAction] | MISSING = MISSING
@@ -84,7 +89,7 @@ class TriggerMetadata(Model):
 
     Regular expression patterns which will be matched against content."""
 
-    presets: tuple[enums.KeywordPresetType, ...]
+    presets: tuple[KeywordPresetType, ...]
     """Trigger types: KEYWORD_PRESET
 
     The internally pre-defined wordsets which will be searched for in \
@@ -106,7 +111,7 @@ class TriggerMetadata(Model):
     Whether to automatically detect mention raids."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "presets": enums.KeywordPresetType,
+        "presets": KeywordPresetType,
     }
 
 
@@ -141,7 +146,7 @@ class ActionMetadata(Model):
 
 @dataclass(frozen=True, slots=True)
 class AutoModerationAction(Model):
-    type: enums.ActionType
+    type: ActionType
     """The type of action."""
 
     metadata: ActionMetadata
@@ -149,7 +154,7 @@ class AutoModerationAction(Model):
     action type."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.ActionType,
+        "type": ActionType,
         "metadata": ActionMetadata,
     }
 
@@ -168,10 +173,10 @@ class AutoModerationRule(Model):
     creator_id: Snowflake
     """The user who first created this rule."""
 
-    event_type: enums.EventType
+    event_type: EventType
     """The rule event type."""
 
-    trigger_type: enums.TriggerType
+    trigger_type: TriggerType
     """The rule trigger type."""
 
     trigger_metadata: TriggerMetadata
@@ -193,8 +198,8 @@ class AutoModerationRule(Model):
         "id": Snowflake,
         "guild_id": Snowflake,
         "creator_id": Snowflake,
-        "event_type": enums.EventType,
-        "trigger_type": enums.TriggerType,
+        "event_type": EventType,
+        "trigger_type": TriggerType,
         "trigger_metadata": TriggerMetadata,
         "actions": AutoModerationAction,
         "excempt_roles": Snowflake,

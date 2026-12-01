@@ -4,10 +4,23 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar, Literal
 
-from zcord import bitfields, cdn, enums, types
+from zcord import cdn, types
 from zcord.api.channel.models import Channel
 from zcord.api.emoji.models import Emoji
+from zcord.api.guild.bitfields import GuildMemberFlags, SystemChannelFlags
+from zcord.api.guild.enums import (
+    AgeRestrictionLevel,
+    DefaultMessageNotificationLevel,
+    ExplicitContentFilterLevel,
+    IntegrationExpireBehavior,
+    MFALevel,
+    OnboardingMode,
+    PremiumTier,
+    PromptType,
+    VerificationLevel,
+)
 from zcord.api.model import Model
+from zcord.api.permissons.bitfields import Permission
 from zcord.api.permissons.models import Role
 from zcord.api.sticker.models import Sticker
 from zcord.api.user.models import AvatarDecorationData, Collectibles, User
@@ -55,7 +68,7 @@ class OnboardingPrompt(Model):
     id: Snowflake
     """ID of the prompt."""
 
-    type: enums.PromptType
+    type: PromptType
     """Type of prompt."""
 
     options: tuple[PromptOption, ...]
@@ -79,7 +92,7 @@ class OnboardingPrompt(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "type": enums.PromptType,
+        "type": PromptType,
         "options": PromptOption,
     }
 
@@ -98,14 +111,14 @@ class GuildOnboarding(Model):
     enabled: bool
     """Whether onboarding is enabled in the guild."""
 
-    mode: enums.OnboardingMode
+    mode: OnboardingMode
     """Current mode of onboarding."""
 
     _transforms: ClassVar[dict[str, Any]] = {
         "guild_id": Snowflake,
         "prompts": OnboardingPrompt,
         "default_channel_ids": Snowflake,
-        "mode": enums.OnboardingMode,
+        "mode": OnboardingMode,
     }
 
 
@@ -361,7 +374,7 @@ class Integration(Model):
     enable_emoticons: bool | MISSING = MISSING
     """Whether emoticons should be synced for this integration."""
 
-    expire_behavior: enums.IntegrationExpireBehavior | MISSING = MISSING
+    expire_behavior: IntegrationExpireBehavior | MISSING = MISSING
     """The behavior of expiring subscribers."""
 
     expire_grace_period: int | MISSING = MISSING
@@ -380,7 +393,7 @@ class Integration(Model):
     """Has this integration been revoked."""
 
     application: IntegrationApplication | MISSING = MISSING
-    """The bot/OAuth2 appliction for Discord integration."""
+    """The bot/OAuth2 application for Discord integration."""
 
     # NOTE: Maybe OAuth2 Scopes
     # https://docs.discord.com/developers/topics/oauth2#shared-resources-oauth2-scopes
@@ -391,7 +404,7 @@ class Integration(Model):
         "id": Snowflake,
         "account": IntegrationAccount,
         "role_id": Snowflake,
-        "expire_behavior": enums.IntegrationExpireBehavior,
+        "expire_behavior": IntegrationExpireBehavior,
         "user": User,
         "synced_at": datetime.fromisoformat,
         "application": IntegrationApplication,
@@ -450,13 +463,13 @@ class Guild(Model):
     afk_timeout: int
     """AFK timeout, in seconds."""
 
-    verification_level: enums.VerificationLevel
+    verification_level: VerificationLevel
     """Verification level of the guild."""
 
-    default_message_notifications: enums.DefaultMessageNotificationLevel
+    default_message_notifications: DefaultMessageNotificationLevel
     """Default message notification level."""
 
-    explicit_content_filter: enums.ExplicitContentFilterLevel
+    explicit_content_filter: ExplicitContentFilterLevel
     """Explicit content filter level."""
 
     roles: tuple[Role, ...]
@@ -468,7 +481,7 @@ class Guild(Model):
     features: tuple[str, ...]
     """A list of enabled guild features."""
 
-    mfa_level: enums.MFALevel
+    mfa_level: MFALevel
     """Required MFA level for the guild."""
 
     application_id: Snowflake | None
@@ -477,7 +490,7 @@ class Guild(Model):
     system_channel_id: Snowflake | None
     """The ID of the channel where system messages are sent."""
 
-    system_channel_flags: bitfields.SystemChannelFlags
+    system_channel_flags: SystemChannelFlags
     """System channel flags."""
 
     rules_channel_id: Snowflake | None
@@ -492,7 +505,7 @@ class Guild(Model):
     banner: str | None
     """The guild's banner hash."""
 
-    premium_tier: enums.PremiumTier
+    premium_tier: PremiumTier
     """Guild boost level."""
 
     preferred_locale: str
@@ -502,7 +515,7 @@ class Guild(Model):
     """The ID of the channel where admins and moderators of Community \
     guilds receive notices from Discord."""
 
-    nsfw_level: enums.AgeRestrictionLevel
+    nsfw_level: AgeRestrictionLevel
     """Guild age-restriction level."""
 
     premium_progress_bar_enabled: bool
@@ -558,23 +571,23 @@ class Guild(Model):
         "id": Snowflake,
         "owner_id": Snowflake,
         "afk_channel_id": Snowflake,
-        "verification_level": enums.VerificationLevel,
-        "default_message_notifications": enums.DefaultMessageNotificationLevel,
-        "explicit_content_filter": enums.ExplicitContentFilterLevel,
-        "mfa_level": enums.MFALevel,
+        "verification_level": VerificationLevel,
+        "default_message_notifications": DefaultMessageNotificationLevel,
+        "explicit_content_filter": ExplicitContentFilterLevel,
+        "mfa_level": MFALevel,
         "roles": Role,
         "application_id": Snowflake,
         "system_channel_id": Snowflake,
-        "system_channel_flags": bitfields.SystemChannelFlags,
+        "system_channel_flags": SystemChannelFlags,
         "rules_channel_id": Snowflake,
         "public_updates_channel_id": Snowflake,
         "safety_updates_channel_id": Snowflake,
         "widget_channel_id": Snowflake,
         "stickers": Sticker,
         "emojis": Emoji,
-        "premium_tier": enums.PremiumTier,
+        "premium_tier": PremiumTier,
         "incidents_data": IncidentsData,
-        "nsfw_level": enums.AgeRestrictionLevel,
+        "nsfw_level": AgeRestrictionLevel,
     }
 
     def icon_url(
@@ -647,7 +660,7 @@ class GuildMember(Model):
     roles: tuple[Snowflake, ...]
     """Tuple of [`Role`][zcord.Role] IDs."""
 
-    permissions: bitfields.Permission
+    permissions: Permission
     """Total permissions of the member in the channel, including overwrites, \
     returned when in the interaction object."""
 
@@ -675,7 +688,7 @@ class GuildMember(Model):
     premium_since: datetime | None | MISSING = MISSING
     """When the user started boosting the guild."""
 
-    flags: bitfields.GuildMemberFlags = bitfields.GuildMemberFlags.DEFAULT
+    flags: GuildMemberFlags = GuildMemberFlags.DEFAULT
     """This guild member's flags."""
 
     pending: bool | MISSING = MISSING
@@ -696,9 +709,10 @@ class GuildMember(Model):
     _transforms: ClassVar[dict[str, Any]] = {
         "user": User,
         "roles": Snowflake,
+        "permissions": Permission,
         "joined_at": datetime.fromisoformat,
         "premium_since": datetime.fromisoformat,
-        "flags": bitfields.GuildMemberFlags,
+        "flags": GuildMemberFlags,
         "communication_disabled_until": datetime.fromisoformat,
         "avatar_decoration_data": AvatarDecorationData,
         "collectibles": Collectibles,

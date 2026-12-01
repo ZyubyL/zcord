@@ -3,14 +3,16 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from zcord import enums
+from zcord.api.application_role_connection_metadata.enums import (
+    ApplicationRoleConnectionMetadataType,
+)
 from zcord.api.model import Model
 from zcord.missing import MISSING
 
 
 @dataclass(frozen=True, slots=True)
 class ApplicationRoleConnectionMetadata(Model):
-    type: enums.ApplicationRoleConnectionMetadataType
+    type: ApplicationRoleConnectionMetadataType
     """Type of metadata value."""
 
     key: str
@@ -29,5 +31,5 @@ class ApplicationRoleConnectionMetadata(Model):
     """Translations of the description."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.ApplicationRoleConnectionMetadataType
+        "type": ApplicationRoleConnectionMetadataType
     }

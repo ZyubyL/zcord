@@ -3,9 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
-from zcord import bitfields, cdn, enums, errors, types
+from zcord import cdn, errors, types
 from zcord.api.guild.models import Integration
 from zcord.api.model import Model
+from zcord.api.user.bitfields import UserFlags
+from zcord.api.user.enums import PremiumType, Service, VisibilityType
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -37,7 +39,7 @@ class Connection(Model):
     name: str
     """The username of the connection account."""
 
-    type: enums.Service
+    type: Service
     """The service of this connection."""
 
     verified: bool
@@ -53,7 +55,7 @@ class Connection(Model):
     two_way_link: bool
     """Whether this connection has a corresponding third party OAuth2 token."""
 
-    visibility: enums.VisibilityType
+    visibility: VisibilityType
     """Visibility of this connection."""
 
     revoked: bool | MISSING = MISSING
@@ -63,9 +65,9 @@ class Connection(Model):
     """Server integrations."""
 
     _transforms: ClassVar[dict[str, Any]] = {
-        "type": enums.Service,
+        "type": Service,
         "integrations": Integration,
-        "visibility": enums.VisibilityType,
+        "visibility": VisibilityType,
     }
 
 
@@ -226,13 +228,13 @@ class User(Model):
     email: str | None | MISSING = MISSING
     """The user's email."""
 
-    flags: bitfields.UserFlags | MISSING = MISSING
+    flags: UserFlags | MISSING = MISSING
     """The user account's flags."""
 
-    premium_type: enums.PremiumType | MISSING = MISSING
+    premium_type: PremiumType | MISSING = MISSING
     """The type of Nitro subsciption on this user account."""
 
-    public_flags: bitfields.UserFlags | MISSING = MISSING
+    public_flags: UserFlags | MISSING = MISSING
     """The user account's public flags."""
 
     avatar_decoration_data: AvatarDecorationData | None | MISSING = MISSING
@@ -246,9 +248,9 @@ class User(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "flags": bitfields.UserFlags,
-        "premium_type": enums.PremiumType,
-        "public_flags": bitfields.UserFlags,
+        "flags": UserFlags,
+        "premium_type": PremiumType,
+        "public_flags": UserFlags,
         "avatar_decoration_data": AvatarDecorationData,
         "collectibles": Collectibles,
         "primary_guild": UserPrimaryGuild,
