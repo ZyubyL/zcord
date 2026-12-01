@@ -126,7 +126,7 @@ from zcord.api.user.models import (
 )
 from zcord.api.voice.models import VoiceRegion, VoiceState
 from zcord.api.webhook.models import Webhook
-from zcord.api.webhook_events import (
+from zcord.api.webhook_events.models import (
     EventBody,
     LobbyMessage,
     Payload,
