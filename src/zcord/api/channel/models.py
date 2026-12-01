@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar
 
-from src.zcord.api.permissons.bitfields import Permission
 from zcord.api.channel.bitfields import ChannelFlags
 from zcord.api.channel.enums import (
     ChannelType,
@@ -15,6 +14,7 @@ from zcord.api.channel.enums import (
 )
 from zcord.api.guild.models import GuildMember
 from zcord.api.model import Model
+from zcord.api.permissons.bitfields import Permission
 from zcord.api.user.models import User
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
