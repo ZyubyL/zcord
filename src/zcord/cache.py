@@ -218,6 +218,46 @@ class Cache:
 
     def remove_channel(self, channel_id: int | Snowflake) -> Channel | None:
         """Remove a channel and cascade remove its messages."""
-        if (channel := self.channels.remove(_key(channel_id))) is not None:
-            self.messages.remove_by("channel", _key(channel.id))
+        channel = self.channels.remove(_key(channel_id))
+        self.messages.remove_by("channel", _key(channel_id))
         return channel
+
+    def hydrate_user(self, user: User) -> User:
+        if (cached := self.users.get(_key(user.id))) is not None:
+            return cached._merge(user)
+        return user
+
+    def upsert_user(self, user: User) -> tuple[User | None, User]:
+        user = self.hydrate_user(user)
+        if (old := self.users.get(_key(user.id))) is not None:
+            user = old._merge(user)
+        self.users.set(user)
+        return old, user
+
+    def upsert_guild(self, guild: Guild) -> tuple[Guild | None, Guild]:
+        if (old := self.guilds.get(_key(guild.id))) is not None:
+            guild = old._merge(guild)
+        self.guilds.set(guild)
+        return old, guild
+
+    def upsert_channel(
+        self, channel: Channel
+    ) -> tuple[Channel | None, Channel]:
+        if (old := self.channels.get(_key(channel.id))) is not None:
+            channel = old._merge(channel)
+        self.channels.set(channel)
+        return old, channel
+
+    def upsert_message(
+        self, message: Message
+    ) -> tuple[Message | None, Message]:
+        if message.author is not MISSING:
+            _, author = self.upsert_user(message.author)
+            message = message._copy(author=author)
+
+        if (
+            old := self.messages.get(_key(message.channel_id, message.id))
+        ) is not None:
+            message = old._merge(message)
+        self.messages.set(message)
+        return old, message
