@@ -14,7 +14,7 @@
 
 ## Documentation
 
-https://zcord.rtfd.io
+https://zcord.readthedocs.io
 
 ## AI Usage Disclosure
 

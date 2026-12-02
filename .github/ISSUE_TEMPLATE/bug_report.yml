@@ -47,7 +47,7 @@ body:
     id: python-version
     attributes:
       label: Python version
-      placeholder: 3.12.9
+      placeholder: 3.14.10
     validations:
       required: true
 

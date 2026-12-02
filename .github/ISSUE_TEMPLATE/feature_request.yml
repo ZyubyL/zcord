@@ -1,7 +1,7 @@
 name: Feature request
 description: Suggest a new feature or improvement
 
-title: "[Feature]: "
+title: "[Feat]: "
 labels: [enhancement]
 
 body:
@@ -17,4 +17,4 @@ body:
     id: discord-docs
     attributes:
       label: Discord API reference
-      description: Link to the Discord API docs, if the feature maps to one
+      description: Link to the Discord API docs

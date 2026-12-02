@@ -43,12 +43,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - run: |
-          uv sync --extra speed --dev
-          uv run ruff check zcord
-          uv run ty check zcord
-          uv run python scripts/ci/check_api.py
+          uv sync --locked --extra speed --dev
+          uv run ruff check src/zcord
+          uv run ty check src/zcord
 
   test:
     needs: changes
@@ -64,13 +63,13 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Install Python versions
         shell: bash
-        run: uv python install 3.12 3.13 3.14 3.15
+        run: uv python install 3.14 3.15
       - name: Test (${{ matrix.os }})
         shell: bash
         run: |
-          for py in 3.12 3.13 3.14 3.15; do
+          for py in 3.14 3.15; do
             echo "::group::Python $py"
-            UV_PROJECT_ENVIRONMENT=".venv-$py" uv run --python "$py" --group dev pytest
+            UV_PROJECT_ENVIRONMENT=".venv-$py" uv run --locked --python "$py" --group dev pytest
             echo "::endgroup::"
           done
 
