@@ -87,6 +87,6 @@ Add tests for behavior that is non-obvious or user-visible. Don't add tests just
 
 - Target `master` branch
 - Keep the PR small and focused on one change
-- PRs get automated review by `CodeRabbit` to catch errors before human review — consider its suggestions
+- PRs get automated review by `CodeRabbit` to catch errors before human review. Consider its suggestions
 - State what changed and why
 - Link any related issues
