@@ -4,8 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 from zcord import cdn, errors, types
-from zcord.api.guild.models import Integration
-from zcord.api.model import Model
+from zcord.api.model import Model, lazy_model
 from zcord.api.user.bitfields import UserFlags
 from zcord.api.user.enums import PremiumType, Service, VisibilityType
 from zcord.missing import MISSING
@@ -15,6 +14,7 @@ if TYPE_CHECKING:
     from zcord.api.application_role_connection_metadata.models import (
         ApplicationRoleConnectionMetadata,
     )
+    from zcord.api.guild.models import Integration
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,7 +66,7 @@ class Connection(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "type": Service,
-        "integrations": Integration,
+        "integrations": lazy_model("zcord.api.guild.models", "Integration"),
         "visibility": VisibilityType,
     }
 

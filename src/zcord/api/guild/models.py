@@ -2,10 +2,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar, Literal
+from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 from zcord import cdn, types
-from zcord.api.channel.models import Channel
 from zcord.api.emoji.models import Emoji
 from zcord.api.guild.bitfields import GuildMemberFlags, SystemChannelFlags
 from zcord.api.guild.enums import (
@@ -19,13 +18,18 @@ from zcord.api.guild.enums import (
     PromptType,
     VerificationLevel,
 )
-from zcord.api.model import Model
+from zcord.api.model import Model, lazy_model
 from zcord.api.permissons.bitfields import Permission
 from zcord.api.permissons.models import Role
 from zcord.api.sticker.models import Sticker
 from zcord.api.user.models import AvatarDecorationData, Collectibles, User
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord.api.channel.models import Channel
+
+    pass
 
 
 @dataclass(frozen=True, slots=True)
@@ -191,7 +195,7 @@ class GuildWidget(Model):
 
     _transforms: ClassVar[dict[str, Any]] = {
         "id": Snowflake,
-        "channels": Channel,
+        "channels": lazy_model("zcord.api.channel.model", "Channel"),
         "members": User,
     }
 

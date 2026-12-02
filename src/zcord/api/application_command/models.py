@@ -3,14 +3,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from src.zcord.api.application.enums import ApplicationIntegrationType
-from src.zcord.api.channel.enums import ChannelType
-from src.zcord.api.interaction.enums import InteractionContextType
+from zcord.api.application.enums import ApplicationIntegrationType
 from zcord.api.application_command.enums import (
     ApplicationCommandOptionType,
     ApplicationCommandType,
     EntryPointCommandHandlerType,
 )
+from zcord.api.channel.enums import ChannelType
+from zcord.api.interaction.enums import InteractionContextType
 from zcord.api.model import Model
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
