@@ -9,6 +9,9 @@
 
 ---
 
+> [!WARNING]
+> This is the final snapshot of the legacy codebase branch.
+
 > [!NOTE]
 > This project is still under development!
 
