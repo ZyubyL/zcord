@@ -9,6 +9,9 @@
 
 ---
 
+> [!WARNING]
+> The project is under rewrite.
+
 > [!NOTE]
 > This project is still under development!
 
