@@ -5,7 +5,7 @@ First of all, thank you for your interest in contributing!
 ## AI usage policy
 
 AI is used to spot human errors, review code, and flag security problems.
-**All code should be reviewed and implemented by a human**.
+**All code SHOULD be reviewed and implemented by a human**.
 Consider following the same policy in your contributions.
 
 How much AI is ok depends on how AI-driven the change is:
@@ -24,7 +24,7 @@ The skill [`ponytail`](https://raw.githubusercontent.com/DietrichGebert/ponytail
 
 ### Prerequisites
 
-- Python 3.12+
+- Python 3.14+
 - [`uv`](https://docs.astral.sh/uv) for tooling
 
 ### Clone the repository
@@ -52,9 +52,9 @@ uv sync --dev
 Run these checks before opening a PR to speed up CI checks:
 
 ```sh
-uv run ruff check zcord
-uv run ty check zcord
-uv run --frozen pytest
+uv run ruff check src/zcord
+uv run ty check src/zcord
+uv run pytest
 ```
 
 Docs preview:
@@ -65,16 +65,14 @@ uv run mkdocs serve
 
 ## Coding conventions
 
-- Python 3.12+ idioms
-- Discord models are frozen, slotted dataclasses; array fields use `tuple` for true immutability, with `set`/`add`/`clear` methods to replace them
-- `IntEnum` in `zcord.enums`, `IntFlag` in `zcord.bitfields`
+- Python 3.14+ idioms (PEP 649)
 - Use `MISSING` for "not provided" arguments
 - Write minimal, reproducible, testable functions, even when they are only called once
 - `ruff` enforces 80 line length and double quotes
 
 ## Tests
 
-Tests live in `tests/` and run with `uv run --frozen pytest`.
+Tests live in `tests/` and run with `uv run pytest`.
 Add tests for behavior that is non-obvious or user-visible. Don't add tests just to inflate the numbers.
 
 ## Versioning and changelog
@@ -89,6 +87,6 @@ Add tests for behavior that is non-obvious or user-visible. Don't add tests just
 
 - Target `master` branch
 - Keep the PR small and focused on one change
-- PRs get automated review by `CodeRabbit` to catch errors before human review — consider its suggestions
+- PRs get automated review by `CodeRabbit` to catch errors before human review. Consider its suggestions
 - State what changed and why
 - Link any related issues

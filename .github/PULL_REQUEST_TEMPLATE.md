@@ -4,8 +4,8 @@
 
 ## Checklist
 
-- [ ] `uv run ruff check zcord` passes
-- [ ] `uv run ty check zcord` passes
+- [ ] `uv run ruff check` passes
+- [ ] `uv run ty check` passes
 - [ ] `uv run --frozen pytest` passes
 
 ## AI disclosure

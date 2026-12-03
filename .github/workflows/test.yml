@@ -5,6 +5,8 @@ permissions:
 
 on:
   push:
+    branches:
+      - master
   pull_request:
 
 concurrency:
@@ -28,7 +30,8 @@ jobs:
           filters: |
             relevant:
               - "tests/**"
-              - "zcord/**"
+              - "src/**"
+              - "scripts/**"
               - ".github/workflows/test.yml"
               - "pyproject.toml"
 
@@ -40,11 +43,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: "3.12"
+          python-version: "3.14"
       - run: |
-          uv sync --extra speed --dev
-          uv run ruff check zcord
-          uv run ty check zcord
+          uv sync --locked --extra speed --dev
+          uv run ruff check src/zcord
+          uv run ty check src/zcord
 
   test:
     needs: changes
@@ -54,17 +57,21 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up uv and python
+      - name: Set up uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Test with Python ${{ matrix.python-version }} (${{ matrix.os }})
+      - name: Install Python versions
+        shell: bash
+        run: uv python install 3.14 3.15
+      - name: Test (${{ matrix.os }})
+        shell: bash
         run: |
-          uv sync --group dev
-          uv run --frozen pytest
+          for py in 3.14 3.15; do
+            echo "::group::Python $py"
+            UV_PROJECT_ENVIRONMENT=".venv-$py" uv run --locked --python "$py" --group dev pytest
+            echo "::endgroup::"
+          done
 
   ci:
     if: always()

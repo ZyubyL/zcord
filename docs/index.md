@@ -10,7 +10,7 @@ Welcome to Zcord documentation page.
 
 <div class="grid cards" markdown>
 
-- :simple-python:{ .lg .middle } **Python 3.12+**
+- :simple-python:{ .lg .middle } **Python 3.14+**
 
     [:octicons-arrow-right-24: Go to install](#installation)
 
@@ -18,9 +18,9 @@ Welcome to Zcord documentation page.
 
     [:octicons-arrow-right-24: See examples](#example)
 
-- :material-api:{ .lg .middle } **Usage**
+<!--- :material-api:{ .lg .middle } **Usage**
 
-    [:octicons-arrow-right-24: See API references](api/zcord.md)
+    [:octicons-arrow-right-24: See API references](api/zcord.md)-->
 
 - :material-update:{ .lg .middle } **News and update**
 
@@ -39,7 +39,9 @@ Welcome to Zcord documentation page.
     uv add zcord
     ```
 
-## Example
+<!-- TODO: UPDATE THIS -->
+
+<!--## Example
 
 Detailed examples are available in the [examples directory](https://github.com/zyubyl/zcord/tree/master/examples) on GitHub.
 
@@ -120,14 +122,12 @@ Zcord is split into submodules:
 
 - [`zcord`](api/zcord.md) - Contains the core classes.
 - [`zcord.errors`](api/errors.md) - Contains error from the library.
+- [`zcord.models`](api/models.md) - Contains all API models.
 - [`zcord.bitfields`](api/bitfields.md) - Contains bitfield flag types.
 - [`zcord.enums`](api/enums.md) - Contains enum types.
-- [`zcord.types`](api/types.md) - Contains zcord's type aliases.
+- [`zcord.types`](api/types.md) - Contains zcord's type aliases.-->
 
 ## Changelog
 
 See the [changelog](CHANGELOG.md).
 
-## Class Diagram
-
-See the [class diagram](class_diagram.md).
