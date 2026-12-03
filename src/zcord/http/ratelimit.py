@@ -163,16 +163,10 @@ class Bucket:
                 return
             await self._sleep(blocked_until - now)
 
-    def update(
-        self, *, remaining: int | None, reset_after: float | None
-    ) -> None:
+    def update(self, *, remaining: int, reset_after: float) -> None:
         """Sync state from Discord ratelimit headers."""
-        self._remaining = remaining or self._remaining
-        self._reset_at = (
-            self._clock() + reset_after
-            if reset_after is not None
-            else self._reset_at
-        )
+        self._remaining = remaining
+        self._reset_at = self._clock() + reset_after
 
     def hold(self, retry_after: float) -> None:
         """Block this bucket until `retry_after` elapses."""
