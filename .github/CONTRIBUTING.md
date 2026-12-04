@@ -87,6 +87,22 @@ Add tests for behavior that is non-obvious or user-visible. Don't add tests just
 
 - Target `master` branch
 - Keep the PR small and focused on one change
-- PRs get automated review by `CodeRabbit` to catch errors before human review. Consider its suggestions
 - State what changed and why
 - Link any related issues
+
+## AI code review
+
+This project uses CodeRabbit and Sourcery to assist with PR review.
+Automated review are disabled. PR authors can manually trigger an AI review by commenting
+
+```
+@coderabbitai review
+```
+
+or with Sourcery,
+
+```
+@sourcery-ai review
+```
+
+AI-generated review are advisory and should be reviewed by PR author before making changes.
