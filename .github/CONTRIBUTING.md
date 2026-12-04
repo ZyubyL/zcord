@@ -96,7 +96,7 @@ This project uses CodeRabbit and Sourcery to assist with PR review.
 Automated review are disabled. PR authors can manually trigger an AI review by commenting
 
 ```
-@coderabbit review
+@coderabbitai review
 ```
 
 or with Sourcery,
