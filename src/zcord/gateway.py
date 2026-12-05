@@ -124,6 +124,7 @@ class Heartbeat:
         """Start the heartbeat task at `interval` seconds interval."""
         await self.stop()
         self._interval = interval
+        self._ack.clear()
         self._task = asyncio.create_task(self._run())
 
     async def stop(self) -> None:
