@@ -15,23 +15,23 @@ class ZstdStream:
     """zstd-stream handler for the Discord gateway."""
 
     def __init__(self) -> None:
-        self._decompressor = zstd.ZstdDecompressor()
         self._buffer = bytearray()
 
     def feed(self, chunk: bytes) -> list[bytes]:
         self._buffer.extend(chunk)
-        out = self._decompressor.decompress(bytes(self._buffer), max_length=-1)
-
-        if not self._decompressor.eof:
-            return []
-
-        self._buffer.clear()
-        self._decompressor = zstd.ZstdDecompressor()
-        return [out] if out else []
+        payloads: list[bytes] = []
+        while self._buffer:
+            decompressor = zstd.ZstdDecompressor()
+            out = decompressor.decompress(bytes(self._buffer), max_length=-1)
+            if not decompressor.eof:
+                return payloads
+            if out:
+                payloads.append(out)
+            self._buffer = bytearray(decompressor.unused_data)
+        return payloads
 
     def reset(self) -> None:
-        self._decompressor = zstd.ZstdDecompressor()
-        self._buffer = bytearray()
+        self._buffer.clear()
 
 
 class Backoff:
