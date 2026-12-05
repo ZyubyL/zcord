@@ -43,7 +43,7 @@ class GatewayCloseCode(IntEnum):
     """Invalid intents were sent."""
 
     DISALLOWED_INTENTS = 4014
-    """Not enabled or disallowed priviledge intents were sent."""
+    """Not enabled or disallowed privileged intents were sent."""
 
 
 class GatewayEvent(StrEnum):

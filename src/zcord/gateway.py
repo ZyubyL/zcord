@@ -16,19 +16,22 @@ class ZstdStream:
 
     def __init__(self) -> None:
         self._decompressor = zstd.ZstdDecompressor()
+        self._buffer = bytearray()
 
     def feed(self, chunk: bytes) -> list[bytes]:
-        out = self._decompressor.decompress(chunk)
+        self._buffer.extend(chunk)
+        out = self._decompressor.decompress(bytes(self._buffer), max_length=-1)
 
-        while not self._decompressor.needs_input and not self._decompressor.eof:
-            more = self._decompressor.decompress(b"")
-            if not more:
-                break
-            out += more
+        if not self._decompressor.eof:
+            return []
+
+        self._buffer.clear()
+        self._decompressor = zstd.ZstdDecompressor()
         return [out] if out else []
 
     def reset(self) -> None:
         self._decompressor = zstd.ZstdDecompressor()
+        self._buffer = bytearray()
 
 
 class Backoff:
