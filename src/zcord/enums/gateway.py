@@ -6,8 +6,7 @@ class GatewayCloseCode(IntEnum):
 
     UNKNOWN_OPCODE = 4001
     """
-    Discord received an invalid \
-    [`enums.GatewayOpcode`][zcord.enums.GatewayOpCode].
+    Discord received an invalid [`GatewayOpcode`][].
     """
 
     DECODE_ERROR = 4002
