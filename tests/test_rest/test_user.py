@@ -1,5 +1,5 @@
 from zcord import MISSING
-from zcord.enums.user import PremiumType
+from zcord.enums import PremiumType
 from zcord.http.rest import user as rest_user
 from zcord.snowflake import Snowflake
 

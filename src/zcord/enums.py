@@ -1,3 +1,5 @@
+"""Collection of Discord enum types."""
+
 from enum import IntEnum
 
 
