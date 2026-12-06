@@ -179,3 +179,49 @@ class Permission(IntFlag):
 
     BYPASS_SLOWMODE = 1 << 52
     """Allows bypassing slowmode restrictions."""
+
+
+class ApplicationFlag(IntFlag):
+    """[`Application`][] bitflags.
+
+    https://docs.discord.com/developers/resources/application#application-object-application-flags
+    """
+
+    APPLICATION_AUTO_MODERATION_RULE_CREATE_BADGE = 1 << 6
+    """Indicates if an app uses the Auto Moderation API."""
+
+    GATEWAY_PRESENCE = 1 << 12
+    """Intent required for bots in 100 or more servers \
+    to receive [`PRESENCE_UPDATE`] events."""
+
+    GATEWAY_PRESENCE_LIMITED = 1 << 13
+    """Intent required for bots in under 100 servers \
+    to receive [`PRESENCE_UPDATE`][] events, \
+    found on the Bot page in your app's settings."""
+
+    GATEWAY_GUILD_MEMBERS = 1 << 14
+    """Intent required for bots in 100 or more servers \
+    to receive member-related events like [`GUILD_MEMBER_ADD`][]."""
+
+    GATEWAY_GUILD_MEMBERS_LIMITED = 1 << 15
+    """Intent required for bots in under 100 servers \
+    to receive member-related events like [`GUILD_MEMBER_ADD`][], \
+    found on the Bot page in your app's settings."""
+
+    VERIFICATION_PENDING_GUILD_LIMIT = 1 << 16
+    """Indicates unusual growth of an app that prevents verification."""
+
+    EMBEDDED = 1 << 17
+    """Indicates if an app is embedded within the Discord client \
+    (currently unavailable publicly)."""
+
+    GATEWAY_MESSAGE_CONTENT = 1 << 18
+    """Intent required for bots in 100 or more servers \
+    to receive message content."""
+
+    GATEWAY_MESSAGE_CONTENT_LIMITED = 1 << 19
+    """Intent required for bots in under 100 servers \
+    to receive message content, found on the Bot page in your app's settings."""
+
+    APPLICATION_COMMAND_BADGE = 1 << 23
+    """Indicates if an app has registered global application commands."""

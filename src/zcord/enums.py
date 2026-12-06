@@ -1,6 +1,6 @@
 """Collection of Discord enum types."""
 
-from enum import IntEnum
+from enum import IntEnum, StrEnum
 
 
 class PremiumType(IntEnum):
@@ -449,3 +449,15 @@ class ApplicationEventWebhookStatus(IntEnum):
 
     DISABLED_BY_DISCORD = 3
     """Webhook events are disabled by Discord, usually due to inactivity."""
+
+
+class ActivityLocationKind(StrEnum):
+    """
+    https://docs.discord.com/developers/resources/application#get-application-activity-instance-activity-location-kind-enum
+    """
+
+    GUILD_CHANNEL = "gc"
+    """Location is a Guild Channel."""
+
+    PRIVATE_CHANNEL = "pc"
+    """Location is a Private Channel, such as a DM or GDM."""
