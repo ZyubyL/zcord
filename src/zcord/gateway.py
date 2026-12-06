@@ -1,8 +1,15 @@
 import asyncio
 import logging
 import random
+import sys
 from compression import zstd
 from typing import TYPE_CHECKING, Any, Final
+
+import aiohttp
+import orjson
+
+from zcord.enums.gateway import GatewayOpcode
+from zcord.errors import GatewayReconnectError
 
 if TYPE_CHECKING:
     from collections.abc import Awaitable, Callable
@@ -159,3 +166,188 @@ class Heartbeat:
         async with self._timeout(self._interval):
             await self._ack.wait()
         self._ack.clear()
+
+
+class Gateway:
+    """Discord gateway websocket transport."""
+
+    DEFAULT_GATEWAY_URL: Final = "wss://gateway.discord.gg"
+    VERSION: Final = 10
+    ENCODING: Final = "json"
+    COMPRESS: Final = "zstd-stream"
+
+    def __init__(
+        self,
+        token: str,
+        *,
+        intents: int,
+        session: aiohttp.ClientSession | None = None,
+    ) -> None:
+        self._token = token
+        self._intents = intents
+        self._session = session
+
+        self._owns_session = session is None
+        self._ws: aiohttp.ClientWebSocketResponse | None = None
+        self._zstd = ZstdStream()
+        self._heartbeat = Heartbeat(
+            send=self.heartbeat, on_timeout=self._on_heartbeat_timeout
+        )
+        self._seq: int | None = None
+        self._session_id: str | None = None
+        self._resume_gateway_url: str | None = None
+
+    @property
+    def seq(self) -> int | None:
+        return self._seq
+
+    @property
+    def close_code(self) -> int | None:
+        return None if self._ws is None else self._ws.close_code
+
+    def _ws_url(self, url: str | None = None) -> str:
+        base = url or self._resume_gateway_url or self.DEFAULT_GATEWAY_URL
+        if "?" in base:
+            return base
+        return (
+            f"{base}/"
+            f"?v={self.VERSION}"
+            f"&encoding={self.ENCODING}"
+            f"&compress={self.COMPRESS}"
+        )
+
+    def _http_session(self) -> aiohttp.ClientSession:
+        if self._session is None or self._session.closed:
+            self._session = aiohttp.ClientSession()
+            self._owns_session = True
+        return self._session
+
+    async def connect(self, url: str | None = None):
+        await self._heartbeat.stop()
+        if self._ws is not None and not self._ws.closed:
+            await self._ws.close()
+        self._ws = await self._http_session().ws_connect(
+            self._ws_url(url), max_msg_size=0
+        )
+        self._zstd.reset()
+
+    async def close(self, code: int = 1000) -> None:
+        await self._heartbeat.stop()
+        if self._ws is not None and not self._ws.closed:
+            await self._ws.close(code=code)
+        self._ws = None
+        if self._owns_session and self._session and not self._session.closed:
+            await self._session.close()
+            self._session = None
+
+    async def send(self, data: dict[str, Any]) -> None:
+        if self._ws is None:
+            raise RuntimeError("gateway is not connected")
+        await self._ws.send_bytes(orjson.dumps(data))
+
+    async def identify(self) -> None:
+        await self.send(
+            {
+                "op": GatewayOpcode.IDENTIFY,
+                "d": {
+                    "token": self._token,
+                    "intents": self._intents,
+                    "properties": {
+                        "os": sys.platform,
+                        "browser": "zcord",
+                        "device": "zcord",
+                    },
+                },
+            }
+        )
+
+    async def resume(self) -> None:
+        if self._session_id is None or self._seq is None:
+            return await self.identify()
+        await self.send(
+            {
+                "op": GatewayOpcode.RESUME,
+                "d": {
+                    "token": self._token,
+                    "session_id": self._session_id,
+                    "seq": self._seq,
+                },
+            }
+        )
+
+    async def heartbeat(self) -> None:
+        await self.send({"op": GatewayOpcode.HEARTBEAT, "d": self._seq})
+
+    async def _on_heartbeat_timeout(self) -> None:
+        if self._ws is not None and not self._ws.closed:
+            await self._ws.close(code=4000)
+
+    async def receive(self) -> dict[str, Any] | None:
+        """Read the next DISPATCH payload."""
+        if self._ws is None:
+            raise RuntimeError("gateway is not connected")
+
+        async for msg in self._ws:
+            match msg.type:
+                case aiohttp.WSMsgType.BINARY:
+                    payloads = self._zstd.feed(msg.data)
+                case aiohttp.WSMsgType.TEXT:
+                    payloads = [msg.data]
+                case (
+                    aiohttp.WSMsgType.CLOSE
+                    | aiohttp.WSMsgType.CLOSED
+                    | aiohttp.WSMsgType.ERROR
+                ):
+                    await self._heartbeat.stop()
+                    return None
+                case _:
+                    continue
+
+            for raw in payloads:
+                payload = orjson.loads(raw)
+                if (result := await self._handle(payload)) is not None:
+                    return result
+
+        await self._heartbeat.stop()
+        return None
+
+    async def _handle(self, payload: dict[str, Any]) -> dict[str, Any] | None:
+        op = int(payload["op"])
+        data = payload.get("d")
+        if (seq := payload.get("s")) is not None:
+            self._seq = seq
+
+        match op:
+            case GatewayOpcode.DISPATCH:
+                if payload.get("t") == "READY" and isinstance(data, dict):
+                    self._session_id = data["session_id"]
+                    self._resume_gateway_url = data["resume_gateway_url"]
+                return payload
+
+            case GatewayOpcode.HELLO:
+                if not isinstance(data, dict):
+                    return None
+                await self._heartbeat.start(data["heartbeat_interval"] / 1000)
+                if self._session_id is not None and self._seq is not None:
+                    await self.resume()
+                else:
+                    await self.identify()
+
+            case GatewayOpcode.HEARTBEAT:
+                await self.heartbeat()
+
+            case GatewayOpcode.HEARTBEAT_ACK:
+                self._heartbeat.ack()
+
+            case GatewayOpcode.RECONNECT:
+                await self._heartbeat.stop()
+                raise GatewayReconnectError()
+
+            case GatewayOpcode.INVALID_SESSION:
+                resumable = data is True
+                if not resumable:
+                    self._session_id = None
+                    self._seq = None
+                    self._resume_gateway_url = None
+                await self._heartbeat.stop()
+                raise GatewayReconnectError(resumable=resumable)
