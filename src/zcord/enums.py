@@ -741,7 +741,7 @@ class ActionType(IntEnum):
     """
 
     BLOCK_MESSAGE = 1
-    """Blocks a member’s message and prevents it from being posted.
+    """Blocks a member's message and prevents it from being posted.
     A custom explanation can be specified and shown to members whenever \
     their message is blocked."""
 
