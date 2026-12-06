@@ -680,3 +680,76 @@ class AuditLogEvent(IntEnum):
 
     VOICE_CHANNEL_STATUS_DELETE = 193
     """A voice channel status was deleted by a user."""
+
+
+class TriggerType(IntEnum):
+    """[`AutoModerationRule`][] trigger types.
+
+    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-types
+    """
+
+    KEYWORD = 1
+    """Check if content contains words from a user defined list of keywords."""
+
+    SPAM = 3
+    """Check if content represents generic spam."""
+
+    KEYWORD_PRESET = 4
+    """Check if content contains words from internal pre-defined wordsets."""
+
+    MENTION_SPAM = 5
+    """Check if content contains more unique mentions than allowed."""
+
+    MEMBER_PROFILE = 6
+    """Check if member profile contains words from a user defined \
+    list of keywords."""
+
+
+class KeywordPresetType(IntEnum):
+    """Auto moderation [`TriggerMetadata`][] keyword preset types.
+
+    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-keyword-preset-types
+    """
+
+    PROFANITY = 1
+    """Words that may be considered forms of swearing or cursing."""
+
+    SEXUAL_CONTENT = 2
+    """Words that refer to sexually explicit behavior or activity."""
+
+    SLURS = 3
+    """Personal insults or words that may be considered hate speech."""
+
+
+class EventType(IntEnum):
+    """[`AutoModerationRule`][] event types.
+
+    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-event-types
+    """
+
+    MESSAGE_SEND = 1
+    """When a member sends or edits a message in the guild."""
+
+    MEMBER_UPDATE = 2
+    """When a member edits their profile."""
+
+
+class ActionType(IntEnum):
+    """[`AutoModerationAction`] action types.
+
+    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types
+    """
+
+    BLOCK_MESSAGE = 1
+    """Blocks a member’s message and prevents it from being posted.
+    A custom explanation can be specified and shown to members whenever \
+    their message is blocked."""
+
+    SEND_ALERT_MESSAGE = 2
+    """Logs user content to a specified channel."""
+
+    TIMEOUT = 3
+    """Timeout user for a specified duration."""
+
+    BLOCK_MEMBER_INTERACTION = 4
+    """Prevents a member from using text, voice, or other interactions."""
