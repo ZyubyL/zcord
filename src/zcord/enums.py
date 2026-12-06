@@ -461,3 +461,222 @@ class ActivityLocationKind(StrEnum):
 
     PRIVATE_CHANNEL = "pc"
     """Location is a Private Channel, such as a DM or GDM."""
+
+
+class AuditLogEvent(IntEnum):
+    """
+    https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events
+    """
+
+    GUILD_UPDATE = 1
+    """Server settings were updated."""
+
+    CHANNEL_CREATE = 10
+    """Channel was created."""
+
+    CHANNEL_UPDATE = 11
+    """Channel settings were updated."""
+
+    CHANNEL_DELETE = 12
+    """Channel was deleted."""
+
+    CHANNEL_OVERWRITE_CREATE = 13
+    """Permission overwrite was added to a channel."""
+
+    CHANNEL_OVERWRITE_UPDATE = 14
+    """Permission overwrite was updated for a channel."""
+
+    CHANNEL_OVERWRITE_DELETE = 15
+    """Permission overwrite was deleted from a channel."""
+
+    CHANNEL_POSITION_UPDATE = 16
+    """Channels were reordered."""
+
+    MEMBER_KICK = 20
+    """Member was removed from server."""
+
+    MEMBER_PRUNE = 21
+    """Members were pruned from server."""
+
+    MEMBER_BAN_ADD = 22
+    """Member was banned from server."""
+
+    MEMBER_BAN_REMOVE = 23
+    """Server ban was lifted for a member."""
+
+    MEMBER_UPDATE = 24
+    """Member was updated in server."""
+
+    MEMBER_ROLE_UPDATE = 25
+    """Member was added or removed from a role."""
+
+    MEMBER_MOVE = 26
+    """Member was moved to a different voice channel."""
+
+    MEMBER_DISCONNECT = 27
+    """Member was disconnected from a voice channel."""
+
+    BOT_ADD = 28
+    """Bot user was added to server."""
+
+    ROLE_CREATE = 30
+    """Role was created."""
+
+    ROLE_UPDATE = 31
+    """Role was edited."""
+
+    ROLE_DELETE = 32
+    """Role was deleted."""
+
+    ROLE_POSITION_UPDATE = 33
+    """Roles were reordered."""
+
+    INVITE_CREATE = 40
+    """Server invite was created."""
+
+    INVITE_UPDATE = 41
+    """Server invite was updated."""
+
+    INVITE_DELETE = 42
+    """Server invite was deleted."""
+
+    WEBHOOK_CREATE = 50
+    """Webhook was created."""
+
+    WEBHOOK_UPDATE = 51
+    """Webhook properties or channel were updated."""
+
+    WEBHOOK_DELETE = 52
+    """Webhook was deleted."""
+
+    EMOJI_CREATE = 60
+    """Emoji was created."""
+
+    EMOJI_UPDATE = 61
+    """Emoji name was updated."""
+
+    EMOJI_DELETE = 62
+    """Emoji was deleted."""
+
+    MESSAGE_DELETE = 72
+    """Single message was deleted."""
+
+    MESSAGE_BULK_DELETE = 73
+    """Multiple messages were deleted."""
+
+    MESSAGE_PIN = 74
+    """Message was pinned to a channel."""
+
+    MESSAGE_UNPIN = 75
+    """Message was unpinned from a channel."""
+
+    INTEGRATION_CREATE = 80
+    """App was added to server."""
+
+    INTEGRATION_UPDATE = 81
+    """App was updated (as an example, its scopes were updated)."""
+
+    INTEGRATION_DELETE = 82
+    """App was removed from server."""
+
+    STAGE_INSTANCE_CREATE = 83
+    """Stage instance was created (stage channel becomes live)."""
+
+    STAGE_INSTANCE_UPDATE = 84
+    """Stage instance details were updated."""
+
+    STAGE_INSTANCE_DELETE = 85
+    """Stage instance was deleted (stage channel no longer live)."""
+
+    STICKER_CREATE = 90
+    """Sticker was created."""
+
+    STICKER_UPDATE = 91
+    """Sticker details were updated."""
+
+    STICKER_DELETE = 92
+    """Sticker was deleted."""
+
+    GUILD_SCHEDULED_EVENT_CREATE = 100
+    """Event was created."""
+
+    GUILD_SCHEDULED_EVENT_UPDATE = 101
+    """Event was updated."""
+
+    GUILD_SCHEDULED_EVENT_DELETE = 102
+    """Event was cancelled."""
+
+    THREAD_CREATE = 110
+    """Thread was created in a channel."""
+
+    THREAD_UPDATE = 111
+    """Thread was updated."""
+
+    THREAD_DELETE = 112
+    """Thread was deleted."""
+
+    APPLICATION_COMMAND_PERMISSION_UPDATE = 121
+    """Permissions were updated for a command."""
+
+    SOUNDBOARD_SOUND_CREATE = 130
+    """Soundboard sound was created."""
+
+    SOUNDBOARD_SOUND_UPDATE = 131
+    """Soundboard sound was updated."""
+
+    SOUNDBOARD_SOUND_DELETE = 132
+    """Soundboard sound was deleted."""
+
+    AUTO_MODERATION_RULE_CREATE = 140
+    """Auto Moderation rule was created."""
+
+    AUTO_MODERATION_RULE_UPDATE = 141
+    """Auto Moderation rule was updated."""
+
+    AUTO_MODERATION_RULE_DELETE = 142
+    """Auto Moderation rule was deleted."""
+
+    AUTO_MODERATION_BLOCK_MESSAGE = 143
+    """Message was blocked by Auto Moderation."""
+
+    AUTO_MODERATION_FLAG_TO_CHANNEL = 144
+    """Message was flagged by Auto Moderation."""
+
+    AUTO_MODERATION_USER_COMMUNICATION_DISABLED = 145
+    """Member was timed out by Auto Moderation."""
+
+    AUTO_MODERATION_QUARANTINE_USER = 146
+    """Member was quarantined by Auto Moderation."""
+
+    CREATOR_MONETIZATION_REQUEST_CREATED = 150
+    """Creator monetization request was created."""
+
+    CREATOR_MONETIZATION_TERMS_ACCEPTED = 151
+    """Creator monetization terms were accepted."""
+
+    ONBOARDING_PROMPT_CREATE = 163
+    """Guild Onboarding Question was created."""
+
+    ONBOARDING_PROMPT_UPDATE = 164
+    """Guild Onboarding Question was updated."""
+
+    ONBOARDING_PROMPT_DELETE = 165
+    """Guild Onboarding Question was deleted."""
+
+    ONBOARDING_CREATE = 166
+    """Guild Onboarding was created."""
+
+    ONBOARDING_UPDATE = 167
+    """Guild Onboarding was updated."""
+
+    HOME_SETTINGS_CREATE = 190
+    """Guild Server Guide was created."""
+
+    HOME_SETTINGS_UPDATE = 191
+    """Guild Server Guide was updated."""
+
+    VOICE_CHANNEL_STATUS_CREATE = 192
+    """A voice channel status was set by a user."""
+
+    VOICE_CHANNEL_STATUS_DELETE = 193
+    """A voice channel status was deleted by a user."""
