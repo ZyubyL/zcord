@@ -368,3 +368,84 @@ class RPCCloseEventCode(IntEnum):
 
     INVALID_ENCODING = 4005
     """The encoding specified in the connection string was not valid."""
+
+
+class DynamicFieldType(IntEnum):
+    """[`DynamicField`][] type that determines its value format.
+
+    https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object-dynamic-field-types
+    """
+
+    STRING = 1
+    """A text value."""
+
+    NUMBER = 2
+    """A numeric value."""
+
+    MEDIA = 3
+    """A media object (image URL)."""
+
+
+class ApplicationRoleConnectionMetadataType(IntEnum):
+    """
+    https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-type
+    """
+
+    INTEGER_LESS_THAN_OR_EQUAL = 1
+    """The metadata value (`int`) is less than or equal \
+    to the guild's configured value (`int`)."""
+
+    INTEGER_GREATER_THAN_OR_EQUAL = 2
+    """The metadata value (`int`) is greater than or equal \
+    to the guild's configured value (`int`)."""
+
+    INTEGER_EQUAL = 3
+    """The metadata value (`int`) is equal to \
+    the guild's configured value (`int`)."""
+
+    INTEGER_NOT_EQUAL = 4
+    """The metadata value (`int`) is not equal to \
+    the guild's configured value (`int`)."""
+
+    DATETIME_LESS_THAN_OR_EQUAL = 5
+    """The metadata value (`ISO8601 string`) is less than or equal \
+    to the guild's configured value (`integer`; `days before current date`)."""
+
+    DATETIME_GREATER_THAN_OR_EQUAL = 6
+    """The metadata value (`ISO8601 string`) is greater than or equal \
+    to the guild's configured value (`integer`; `days before current date`)."""
+
+    BOOLEAN_EQUAL = 7
+    """The metadata value (`int`) is equal to \
+    the guild's configured value (`int`; `1`)."""
+
+    BOOLEAN_NOT_EQUAL = 8
+    """The metadata value (`int`) is not equal to \
+    the guild's configured value (`int`; `1`)."""
+
+
+class ApplicationIntegrationType(IntEnum):
+    """
+    https://docs.discord.com/developers/resources/application#application-object-application-integration-types
+    """
+
+    GUILD_INSTALL = 0
+    """App is installable to servers."""
+
+    USER_INSTALL = 1
+    """App is installable to users."""
+
+
+class ApplicationEventWebhookStatus(IntEnum):
+    """
+    https://docs.discord.com/developers/resources/application#application-object-application-event-webhook-status
+    """
+
+    DISABLED = 1
+    """Webhook events are disabled by developer."""
+
+    ENABLED = 2
+    """Webhook events are enabled by developer."""
+
+    DISABLED_BY_DISCORD = 3
+    """Webhook events are disabled by Discord, usually due to inactivity."""
