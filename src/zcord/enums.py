@@ -1,6 +1,6 @@
 """Collection of Discord enum types."""
 
-from enum import IntEnum, StrEnum
+from enum import IntEnum, StrEnum, auto
 
 
 class PremiumType(IntEnum):
@@ -1007,3 +1007,86 @@ class PromptType(IntEnum):
 
     MULTIPLE_CHOICE = 0
     DROPDOWN = 1
+
+
+class GuildScheduledEventPrivacyLevel(IntEnum):
+    """[`GuildScheduledEvent`][] privacy levels.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level
+    """
+
+    GUILD_ONLY = 2
+    """The scheduled event is only accessible to guild members."""
+
+
+class GuildScheduledEventEntityType(IntEnum):
+    """[`GuildScheduledEvent`][] entity types.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types
+    """
+
+    STAGE_INSTANCE = 1
+    VOICE = 2
+    EXTERNAL = 3
+
+
+class GuildScheduledEventStatus(IntEnum):
+    """[`GuildScheduledEvent`][] statuses.
+
+    Once this is set to `COMPLETED` or `CANCELED`.
+    It can no longer be updated.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status
+    """
+
+    SCHEDULED = 1
+    ACTIVE = 2
+    COMPLETED = 3
+    CANCELED = 4
+
+
+class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
+    """[`GuildScheduledEventRecurrenceRule`][] frequency.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency
+    """
+
+    YEARLY = 0
+    MONTHLY = 1
+    WEEKLY = 2
+    DAILY = 3
+
+
+class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
+    """[`GuildScheduledEventRecurrenceRule`][] weekdays.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency
+    """
+
+    MONDAY = 0
+    TUESDAY = auto()
+    WEDNESDAY = auto()
+    THURSDAY = auto()
+    FRIDAY = auto()
+    SATURDAY = auto()
+    SUNDAY = auto()
+
+
+class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
+    """[`GuildScheduledEventRecurrenceRule`][] months.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-month
+    """
+
+    JANUARY = 1
+    FEBRUARY = auto()
+    MARCH = auto()
+    APRIL = auto()
+    MAY = auto()
+    JUNE = auto()
+    JULY = auto()
+    AUGUST = auto()
+    SEPTEMBER = auto()
+    OCTOBER = auto()
+    NOVEMBER = auto()
+    DECEMBER = auto()
