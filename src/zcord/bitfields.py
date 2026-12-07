@@ -225,3 +225,36 @@ class ApplicationFlag(IntFlag):
 
     APPLICATION_COMMAND_BADGE = 1 << 23
     """Indicates if an app has registered global application commands."""
+
+
+class ChannelFlag(IntFlag):
+    """[`Channel`][] bitflags.
+
+    https://docs.discord.com/developers/resources/channel#channel-object-channel-flags
+    """
+
+    PINNED = 1 << 1
+    """This thread is pinned to the top of its parent `GUILD_FORUM` or \
+    `GUILD_MEDIA` channel."""
+
+    REQUIRE_TAG = 1 << 4
+    """Whether a tag is required to be specified when creating a thread \
+    in a `GUILD_FORUM` or a `GUILD_MEDIA` channel.
+    Tags are specified in the `applied_tags` field."""
+
+    HIDE_MEDIA_DOWNLOAD_OPTIONS = 1 << 15
+    """When set hides the embedded media download options.
+    Available only for media channels."""
+
+    CHANNEL_OBFUSCATED = 1 << 17
+    """This channel's metadata has been obfuscated because the current user \
+    cannot view it.
+    Only ever set on channels received over the Gateway
+    The HTTP API never sets this flag."""
+
+    IS_SPOILER_CHANNEL = 1 << 21
+    """This channel is a Spoiler Channel i.e. users must opt in \
+    to view its contents.
+    Can be set on all textual guild channels and voice channels \
+    (not `GUILD_STAGE`).
+    Can only be set if channel's `nsfw` is [`False`][]."""
