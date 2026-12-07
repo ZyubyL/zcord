@@ -1,5 +1,6 @@
 """Zcord Discord API wrapper."""
 
+from zcord._version import __version__, version_info
 from zcord.errors import HTTPError, ZcordError
 from zcord.missing import MISSING
 from zcord.models.user import User
@@ -11,4 +12,6 @@ __all__ = [
     "Snowflake",
     "User",
     "ZcordError",
+    "__version__",
+    "version_info",
 ]
