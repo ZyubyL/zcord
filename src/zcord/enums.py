@@ -753,3 +753,97 @@ class ActionType(IntEnum):
 
     BLOCK_MEMBER_INTERACTION = 4
     """Prevents a member from using text, voice, or other interactions."""
+
+
+class ChannelType(IntEnum):
+    """[`Channel`][] types.
+
+    https://docs.discord.com/developers/resources/channel#channel-object-channel-types
+    """
+
+    GUILD_TEXT = 0
+    """A text channel within a server."""
+
+    DM = 1
+    """A direct message between users."""
+
+    GUILD_VOICE = 2
+    """A voice channel within a server."""
+
+    GROUP_DM = 3
+    """A direct message between multiple users."""
+
+    GUILD_CATEGORY = 4
+    """An organizational category that contains up to 50 channels."""
+
+    GUILD_ANNOUNCEMENT = 5
+    """A channel that users can follow and crosspost into their own server \
+    (formerly news channels)."""
+
+    ANNOUNCEMENT_THREAD = 10
+    """A temporary sub-channel within a [`GUILD_ANNOUNCEMENT`][] channel."""
+
+    PUBLIC_THREAD = 11
+    """A temporary sub-channel within a [`GUILD_TEXT`][] \
+    or [`GUILD_FORUM`][] channel."""
+
+    PRIVATE_THREAD = 12
+    """A temporary sub-channel within a [`GUILD_TEXT`][] channel \
+    that is only viewable by those invited \
+    and those with the [`MANAGE_THREADS`][] permission."""
+
+    GUILD_STAGE_VOICE = 13
+    """A voice channel for hosting events with an audience."""
+
+    GUILD_DIRECTORY = 14
+    """The channel in a hub containing the listed servers."""
+
+    GUILD_FORUM = 15
+    """Channel that can only contain threads."""
+
+    # TODO: Discord said this is unstable
+    # GUILD_MEDIA = 16
+    """Channel that can only contain threads, \
+    similar to [`GUILD_FORUM`] channels."""
+
+
+class VideoQualityMode(IntEnum):
+    """The camera video quality modes of the voice channel
+
+    https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes
+    """
+
+    AUTO = 1
+    """Discord chooses the quality for optimal performance."""
+
+    FULL = 2
+    """720p."""
+
+
+class SortOrderType(IntEnum):
+    """Forum [`Channel`][] sort order types.
+
+    https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types
+    """
+
+    LATEST_ACTIVITY = 0
+    """Sort forum posts by activity."""
+
+    CREATION_DATE = 1
+    """Sort forum posts by creation time (newest first)."""
+
+
+class ForumLayoutType(IntEnum):
+    """Forum [`Channel`][] layout types.
+
+    https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types
+    """
+
+    NOT_SET = 0
+    """No default has been set for forum channel."""
+
+    LIST_VIEW = 1
+    """Display posts as a list."""
+
+    GALLERY_VIEW = 2
+    """Display posts as a collection of tiles."""
