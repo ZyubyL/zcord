@@ -1273,3 +1273,13 @@ class SKUType(IntEnum):
 
     SUBSCRIPTION_GROUP = 6
     """System-generated group for each SUBSCRIPTION SKU created."""
+
+
+class PrivacyLevel(IntEnum):
+    """[`StageInstance`][] privacy levels.
+
+    https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level
+    """
+
+    GUILD_ONLY = 2
+    """The Stage instance is visible to only guild members."""
