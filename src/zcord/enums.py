@@ -1245,3 +1245,12 @@ class BaseThemeType(IntEnum):
     LIGHT = 2
     DARKER = 3
     MIDNIGHT = 4
+
+
+class LayoutType(IntEnum):
+    """[`Poll`][] layout types.
+
+    https://docs.discord.com/developers/resources/poll#layout-type
+    """
+
+    DEFAULT = 1
