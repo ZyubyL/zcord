@@ -455,3 +455,22 @@ class AttachmentFlag(IntFlag):
     CONTAINS_SELF_HARM_CONTENT = 1 << 7
     """This attachment was flagged as self-harm \
     by Discord's content scanning."""
+
+
+class SKUFlag(IntFlag):
+    """[`SKU`][] bitflags.
+
+    https://docs.discord.com/developers/resources/sku#sku-object-sku-flags
+    """
+
+    AVAILABLE = 1 << 2
+    """SKU is available for purchase."""
+
+    GUILD_SUBSCRIPTION = 1 << 7
+    """Recurring SKU that can be purchased by a user \
+    and applied to a single server.
+    Grants access to every user in that server."""
+
+    USER_SUBSCRIPTION = 1 << 8
+    """Recurring SKU purchased by a user for themselves.
+    Grants access to the purchasing user in every server."""
