@@ -1308,3 +1308,19 @@ class StickerFormatType(IntEnum):
     APNG = 2
     LOTTIE = 3
     GIF = 4
+
+
+class SubscriptionStatus(IntEnum):
+    """[`Subscription`] statuses.
+
+    https://docs.discord.com/developers/resources/subscription#subscription-statuses
+    """
+
+    ACTIVE = 0
+    """Subscription is active and scheduled to renew."""
+
+    INACTIVE = 1
+    """Subscription is inactive and not being charged."""
+
+    ENDING = 2
+    """Subscription is active but will not renew."""
