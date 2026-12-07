@@ -258,3 +258,66 @@ class ChannelFlag(IntFlag):
     Can be set on all textual guild channels and voice channels \
     (not `GUILD_STAGE`).
     Can only be set if channel's `nsfw` is [`False`][]."""
+
+
+class SystemChannelFlag(IntFlag):
+    """[`Guild`][]'s system channel flags.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags
+    """
+
+    SUPPRESS_JOIN_NOTIFICATIONS = 1 << 0
+    """Suppress member join notifications."""
+
+    SUPPRESS_PREMIUM_SUBSCRIPTIONS = 1 << 1
+    """Suppress server boost notifications."""
+
+    SUPPRESS_GUILD_REMINDER_NOTIFICATIONS = 1 << 2
+    """Suppress server setup tips."""
+
+    SUPPRESS_JOIN_NOTIFICATION_REPLIES = 1 << 3
+    """Hide member join sticker reply buttons."""
+
+    SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATIONS = 1 << 4
+    """Suppress role subscription purchase and renewal notifications."""
+
+    SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATION_REPLIES = 1 << 5
+    """Hide role subscription sticker reply buttons."""
+
+
+class GuildMemberFlag(IntFlag):
+    """[`GuildMember`][] bitflags.
+
+    https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags
+    """
+
+    DID_REJOIN = 1 << 0
+    """Member has left and rejoined the guild."""
+
+    COMPLETED_ONBOARDING = 1 << 1
+    """Member has completed onboarding."""
+
+    BYPASSES_VERIFICATION = 1 << 2
+    """Member is exempt from guild verification requirements."""
+
+    STARTED_ONBOARDING = 1 << 3
+    """Member has started onboarding."""
+
+    IS_GUEST = 1 << 4
+    """Member is a guest and can only access the voice channel \
+    they were invited to."""
+
+    STARTED_HOME_ACTIONS = 1 << 5
+    """Member has started Server Guide new member actions."""
+
+    COMPLETED_HOME_ACTIONS = 1 << 6
+    """Member has completed Server Guide new member actions."""
+
+    AUTOMOD_QUARANTINED_USERNAME = 1 << 7
+    """Member's username, display name, or nickname is blocked by AutoMod."""
+
+    DM_SETTINGS_UPSELL_ACKNOWLEDGED = 1 << 9
+    """Member has dismissed the DM settings upsell."""
+
+    AUTOMOD_QUARANTINED_GUILD_TAG = 1 << 10
+    """Member's guild tag is blocked by AutoMod."""
