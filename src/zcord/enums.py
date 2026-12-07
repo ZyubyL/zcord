@@ -3,22 +3,6 @@
 from enum import IntEnum, StrEnum, auto
 
 
-class PremiumType(IntEnum):
-    """Nitro subscription level of a user."""
-
-    NONE = 0
-    """No Nitro."""
-
-    NITRO_CLASSIC = 1
-    """Nitro Classic."""
-
-    NITRO = 2
-    """Nitro."""
-
-    NITRO_BASIC = 3
-    """Nitro Basic."""
-
-
 class GatewayOpcode(IntEnum):
     """Gateway opcode sent/receive by Discord to denote the payload type.
 
@@ -1324,3 +1308,86 @@ class SubscriptionStatus(IntEnum):
 
     ENDING = 2
     """Subscription is active but will not renew."""
+
+
+class PremiumType(IntEnum):
+    """[`User`][]'s nitro subscription levels.
+
+    https://docs.discord.com/developers/resources/user#user-object-premium-types
+    """
+
+    NONE = 0
+    """No Nitro."""
+
+    NITRO_CLASSIC = 1
+    """Nitro Classic."""
+
+    NITRO = 2
+    """Nitro."""
+
+    NITRO_BASIC = 3
+    """Nitro Basic."""
+
+
+class NameplatePalette(StrEnum):
+    """[`Nameplate`][] `palette`s.
+
+    https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure
+    """
+
+    CRIMSON = "crimson"
+    BERRY = "berry"
+    SKY = "sky"
+    TEAL = "teal"
+    FOREST = "forest"
+    BUBBLE_GUM = "bubble_gum"
+    VIOLET = "violet"
+    COBALT = "cobalt"
+    CLOVER = "clover"
+    LEMON = "lemon"
+    WHITE = "white"
+
+
+class Service(StrEnum):
+    """[`Connection`][] services.
+
+    https://docs.discord.com/developers/resources/user#connection-object-services
+    """
+
+    AMAZON_MUSIC = "amazon-music"
+    BUNGIE = "bungie"
+    BLUESKY = "bluesky"
+    CRUNCHYROLL = "crunchyroll"
+    DOMAIN = "domain"
+    EBAY = "ebay"
+    EPIC_GAMES = "epicgames"
+    FACEBOOK = "facebook"
+    GITHUB = "github"
+    INSTAGRAM = "instagram"
+    MASTODON = "mastodon"
+    PAYPAL = "paypal"
+    PLAYSTATION = "playstation"
+    REDDIT = "reddit"
+    ROBLOX = "roblox"
+    SPOTIFY = "spotify"
+    SKYPE = "skype"
+    STEAM = "steam"
+    TIKTOK = "tiktok"
+    TWITCH = "twitch"
+    TWITTER = "twitter"
+    X = TWITTER
+    XBOX = "xbox"
+    YOUTUBE = "youtube"
+
+
+class VisibilityType(IntEnum):
+    """[`Connection`][] visibility types.
+
+    https://docs.discord.com/developers/resources/user#connection-object-visibility-types
+    """
+
+    NONE = 0
+    """Invisible to everyone except the user themselves."""
+
+    EVERYONE = 1
+    """Visible to everyone."""
