@@ -331,3 +331,13 @@ class GuildInviteFlag(IntFlag):
 
     IS_GUEST_INVITE = 1 << 0
     """This invite is a guest invite for a voice channel."""
+
+
+class LobbyMemberFlag(IntFlag):
+    """[`LobbyMember`][] bitflags.
+
+    https://docs.discord.com/developers/resources/lobby#lobby-member-object-lobby-member-flags
+    """
+
+    CAN_LINK_LOBBY = 1 << 0
+    """User can link a text channel to a lobby."""
