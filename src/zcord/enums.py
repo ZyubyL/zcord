@@ -1090,3 +1090,24 @@ class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
     OCTOBER = auto()
     NOVEMBER = auto()
     DECEMBER = auto()
+
+
+class InviteType(IntEnum):
+    """[`Invite`][] types.
+
+    https://docs.discord.com/developers/resources/invite#invite-object-invite-types
+    """
+
+    GUILD = 0
+    GROUP_DM = 1
+    FRIEND = 2
+
+
+class InviteTargetType(IntEnum):
+    """[`Invite`][] target types.
+
+    https://docs.discord.com/developers/resources/invite#invite-object-invite-target-types
+    """
+
+    STREAM = 1
+    EMBEDDED_APPLICATION = 2

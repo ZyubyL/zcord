@@ -321,3 +321,13 @@ class GuildMemberFlag(IntFlag):
 
     AUTOMOD_QUARANTINED_GUILD_TAG = 1 << 10
     """Member's guild tag is blocked by AutoMod."""
+
+
+class GuildInviteFlag(IntFlag):
+    """[`Guild`][] [`Invite`][] bitflags.
+
+    https://docs.discord.com/developers/resources/invite#invite-object-guild-invite-flags
+    """
+
+    IS_GUEST_INVITE = 1 << 0
+    """This invite is a guest invite for a voice channel."""
