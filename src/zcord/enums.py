@@ -878,3 +878,132 @@ class EntitlementType(IntEnum):
 
     APPLICATION_SUBSCRIPTION = 8
     """Entitlement was purchased as an app subscription."""
+
+
+class DefaultMessageNotificationLevel(IntEnum):
+    """[`Guild`][] default message notification levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level
+    """
+
+    ALL_MESSAGES = 0
+    """Members will receive notifications for all messages by default."""
+
+    ONLY_MENTIONS = 1
+    """Members will receive notifications only for messages \
+    that `@mention` them by default."""
+
+
+class ExplicitContentFilterLevel(IntEnum):
+    """[`Guild`][] explicit content filter levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level
+    """
+
+    DISABLED = 0
+    """Media content will not be scanned."""
+
+    MEMBERS_WITHOUT_ROLES = 1
+    """Media content sent by members without roles will be scanned."""
+
+    ALL_MEMBERS = 2
+    """Media content sent by all members will be scanned."""
+
+
+class MFALevel(IntEnum):
+    """[`Guild`][] multi factor authentication levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-mfa-level
+    """
+
+    NONE = 0
+    """Guild has no MFA/2FA requirement for moderation actions."""
+
+    ELEVATED = 1
+    """Guild has a 2FA requirement for moderation actions."""
+
+
+class VerificationLevel(IntEnum):
+    """[`Guild`][] verification levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-verification-level
+    """
+
+    NONE = 0
+    """Unrestricted."""
+
+    LOW = 1
+    """Must have verified email on account."""
+
+    MEDIUM = 2
+    """Must be registered on Discord for longer than 5 minutes."""
+
+    HIGH = 3
+    """Must be a member of the server for longer than 10 minutes."""
+
+    VERY_HIGH = 4
+    """Must have a verified phone number."""
+
+
+class GuildAgeRestrictionLevel(IntEnum):
+    """[`Guild`][] age-restriction levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level
+    """
+
+    DEFAULT = 0
+    EXPLICIT = 1
+    SAFE = 2
+    AGE_RESTRICTED = 3
+
+
+class PremiumTier(IntEnum):
+    """[`Guild`][] server boost levels.
+
+    https://docs.discord.com/developers/resources/guild#guild-object-premium-tier
+    """
+
+    NONE = 0
+    """Guild has not unlocked any Server Boost perks."""
+
+    TIER_1 = 1
+    """Guild has unlocked Server Boost level 1 perks."""
+
+    TIER_2 = 2
+    """Guild has unlocked Server Boost level 2 perks."""
+
+    TIER_3 = 3
+    """Guild has unlocked Server Boost level 3 perks."""
+
+
+class IntegrationExpireBehavior(IntEnum):
+    """[`Integration`][] expiring subscribers behaviors.
+
+    https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors
+    """
+
+    REMOVE_ROLE = 0
+    KICK = 1
+
+
+class OnboardingMode(IntEnum):
+    """[`GuildOnboarding`][] onboarding modes.
+
+    https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode
+    """
+
+    ONBOARDING_DEFAULT = 0
+    """Counts only Default Channels towards constraints."""
+
+    ONBOARDING_ADVANCED = 1
+    """Counts Default Channels and Questions towards constraints."""
+
+
+class PromptType(IntEnum):
+    """[`GuildOnboarding`][] prompt types.
+
+    https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types
+    """
+
+    MULTIPLE_CHOICE = 0
+    DROPDOWN = 1
