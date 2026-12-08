@@ -1,3 +1,5 @@
+"""https://docs.discord.com/developers/resources/auto-moderation"""
+
 from dataclasses import dataclass
 from typing import ClassVar
 
@@ -11,7 +13,7 @@ from zcord.snowflake import Snowflake
 class ActionMetadata(Model):
     """[`AutoModerationAction`][] `metadata`.
 
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-metadata
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-metadata)
     """
 
     channel_id: Snowflake | MISSING = MISSING
@@ -32,7 +34,7 @@ class ActionMetadata(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AutoModerationAction(Model):
     """
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-auto-moderation-action-structure
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-auto-moderation-action-structure)
     """
 
     type: enums.ActionType
@@ -51,7 +53,7 @@ class AutoModerationAction(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class TriggerMetadata(Model):
     """
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-metadata
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-metadata)
     """
 
     keyword_filter: tuple[str, ...] | MISSING = MISSING
@@ -81,7 +83,7 @@ class TriggerMetadata(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AutoModerationRule(Model):
     """
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-auto-moderation-rule-structure
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-auto-moderation-rule-structure)
     """
 
     id: Snowflake

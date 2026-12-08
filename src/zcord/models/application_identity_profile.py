@@ -23,7 +23,7 @@ def _dynamic_field_value(data):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Media(Model):
     """
-    https://docs.discord.com/developers/resources/application-identity-profile#media-object
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#media-object)
     """
 
     url: str
@@ -33,7 +33,7 @@ class Media(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DynamicField(Model):
     """
-    https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object)
     """
 
     type: enums.DynamicFieldType
@@ -53,7 +53,7 @@ class DynamicField(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class PrimaryProfileData(Model):
     """
-    https://docs.discord.com/developers/resources/application-identity-profile#primary-profile-data-object
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#primary-profile-data-object)
     """
 
     season: str | MISSING = MISSING
@@ -134,7 +134,7 @@ class ProfileData(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ApplicationIdentityProfile(Model):
     """
-    https://docs.discord.com/developers/resources/application-identity-profile#application-identity-profile-object
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#application-identity-profile-object)
     """
 
     username: str | None = None
@@ -155,7 +155,7 @@ class ApplicationIdentityProfile(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ApplicationIdentity(Model):
     """
-    https://docs.discord.com/developers/resources/application-identity-profile#application-identity-object-application-identity-structure
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#application-identity-object-application-identity-structure)
     """
 
     user_id: Snowflake

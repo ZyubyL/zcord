@@ -6,7 +6,7 @@ from enum import IntEnum, StrEnum, auto
 class Locale(StrEnum):
     """Discord available locales.
 
-    https://docs.discord.com/developers/reference#locales
+    [Official docs](https://docs.discord.com/developers/reference#locales)
     """
 
     INDONESIAN = "id"
@@ -109,7 +109,7 @@ class Locale(StrEnum):
 class GatewayOpcode(IntEnum):
     """Gateway opcode sent/receive by Discord to denote the payload type.
 
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#gateway-gateway-opcodes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#gateway-gateway-opcodes)
     """
 
     DISPATCH = 0
@@ -158,7 +158,7 @@ class GatewayOpcode(IntEnum):
 class GatewayCloseEventCode(IntEnum):
     """Close code sent by the gateway on disconnecting.
 
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#gateway-gateway-close-event-codes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#gateway-gateway-close-event-codes)
     """
 
     UNKNOWN_ERROR = 4000
@@ -234,7 +234,7 @@ class GatewayCloseEventCode(IntEnum):
 class VoiceOpcode(IntEnum):
     """Voice gateway has its own opcodes.
 
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-opcodes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-opcodes)
     """
 
     IDENTIFY = 0
@@ -316,7 +316,7 @@ class VoiceOpcode(IntEnum):
 class VoiceCloseEventCode(IntEnum):
     """Close code sent by the voice gateway on disconnecting.
 
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-close-event-codes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#voice-voice-close-event-codes)
     """
 
     UNKNOWN_OPCODE = 4001
@@ -375,7 +375,7 @@ class VoiceCloseEventCode(IntEnum):
 
 class RPCErrorCode(IntEnum):
     """
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#rpc-rpc-error-codes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#rpc-rpc-error-codes)
     """
 
     UNKNOWN_ERROR = 1000
@@ -434,7 +434,7 @@ class RPCErrorCode(IntEnum):
 
 class RPCCloseEventCode(IntEnum):
     """
-    https://docs.discord.com/developers/topics/opcodes-and-status-codes#rpc-rpc-close-event-codes
+    [Official docs](https://docs.discord.com/developers/topics/opcodes-and-status-codes#rpc-rpc-close-event-codes)
     """
 
     INVALID_CLIENT_ID = 4000
@@ -460,7 +460,7 @@ class RPCCloseEventCode(IntEnum):
 class DynamicFieldType(IntEnum):
     """[`DynamicField`][] type that determines its value format.
 
-    https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object-dynamic-field-types
+    [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object-dynamic-field-types)
     """
 
     STRING = 1
@@ -475,7 +475,7 @@ class DynamicFieldType(IntEnum):
 
 class ApplicationRoleConnectionMetadataType(IntEnum):
     """
-    https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-type
+    [Official docs](https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-type)
     """
 
     INTEGER_LESS_THAN_OR_EQUAL = 1
@@ -513,7 +513,7 @@ class ApplicationRoleConnectionMetadataType(IntEnum):
 
 class ApplicationIntegrationType(IntEnum):
     """
-    https://docs.discord.com/developers/resources/application#application-object-application-integration-types
+    [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-integration-types)
     """
 
     GUILD_INSTALL = 0
@@ -525,7 +525,7 @@ class ApplicationIntegrationType(IntEnum):
 
 class ApplicationEventWebhookStatus(IntEnum):
     """
-    https://docs.discord.com/developers/resources/application#application-object-application-event-webhook-status
+    [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-event-webhook-status)
     """
 
     DISABLED = 1
@@ -540,7 +540,7 @@ class ApplicationEventWebhookStatus(IntEnum):
 
 class ActivityLocationKind(StrEnum):
     """
-    https://docs.discord.com/developers/resources/application#get-application-activity-instance-activity-location-kind-enum
+    [Official docs](https://docs.discord.com/developers/resources/application#get-application-activity-instance-activity-location-kind-enum)
     """
 
     GUILD_CHANNEL = "gc"
@@ -552,7 +552,7 @@ class ActivityLocationKind(StrEnum):
 
 class AuditLogEvent(IntEnum):
     """
-    https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events
+    [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events)
     """
 
     GUILD_UPDATE = 1
@@ -772,7 +772,7 @@ class AuditLogEvent(IntEnum):
 class TriggerType(IntEnum):
     """[`AutoModerationRule`][] trigger types.
 
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-types
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-types)
     """
 
     KEYWORD = 1
@@ -795,7 +795,7 @@ class TriggerType(IntEnum):
 class KeywordPresetType(IntEnum):
     """Auto moderation [`TriggerMetadata`][] keyword preset types.
 
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-keyword-preset-types
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-keyword-preset-types)
     """
 
     PROFANITY = 1
@@ -811,7 +811,7 @@ class KeywordPresetType(IntEnum):
 class EventType(IntEnum):
     """[`AutoModerationRule`][] event types.
 
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-event-types
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-event-types)
     """
 
     MESSAGE_SEND = 1
@@ -824,7 +824,7 @@ class EventType(IntEnum):
 class ActionType(IntEnum):
     """[`AutoModerationAction`][] action types.
 
-    https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types
+    [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types)
     """
 
     BLOCK_MESSAGE = 1
@@ -845,7 +845,7 @@ class ActionType(IntEnum):
 class ChannelType(IntEnum):
     """[`Channel`][] types.
 
-    https://docs.discord.com/developers/resources/channel#channel-object-channel-types
+    [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-types)
     """
 
     GUILD_TEXT = 0
@@ -897,7 +897,7 @@ class ChannelType(IntEnum):
 class VideoQualityMode(IntEnum):
     """The camera video quality modes of the voice channel
 
-    https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes
+    [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes)
     """
 
     AUTO = 1
@@ -910,7 +910,7 @@ class VideoQualityMode(IntEnum):
 class SortOrderType(IntEnum):
     """Forum [`Channel`][] sort order types.
 
-    https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types
+    [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types)
     """
 
     LATEST_ACTIVITY = 0
@@ -923,7 +923,7 @@ class SortOrderType(IntEnum):
 class ForumLayoutType(IntEnum):
     """Forum [`Channel`][] layout types.
 
-    https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types
+    [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types)
     """
 
     NOT_SET = 0
@@ -939,7 +939,7 @@ class ForumLayoutType(IntEnum):
 class EntitlementType(IntEnum):
     """[`Entitlement`][] types.
 
-    https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-types
+    [Official docs](https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-types)
     """
 
     PURCHASE = 1
@@ -970,7 +970,7 @@ class EntitlementType(IntEnum):
 class DefaultMessageNotificationLevel(IntEnum):
     """[`Guild`][] default message notification levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level)
     """
 
     ALL_MESSAGES = 0
@@ -984,7 +984,7 @@ class DefaultMessageNotificationLevel(IntEnum):
 class ExplicitContentFilterLevel(IntEnum):
     """[`Guild`][] explicit content filter levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level)
     """
 
     DISABLED = 0
@@ -1000,7 +1000,7 @@ class ExplicitContentFilterLevel(IntEnum):
 class MFALevel(IntEnum):
     """[`Guild`][] multi factor authentication levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-mfa-level
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level)
     """
 
     NONE = 0
@@ -1013,7 +1013,7 @@ class MFALevel(IntEnum):
 class VerificationLevel(IntEnum):
     """[`Guild`][] verification levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-verification-level
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-verification-level)
     """
 
     NONE = 0
@@ -1035,7 +1035,7 @@ class VerificationLevel(IntEnum):
 class GuildAgeRestrictionLevel(IntEnum):
     """[`Guild`][] age-restriction levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level)
     """
 
     DEFAULT = 0
@@ -1047,7 +1047,7 @@ class GuildAgeRestrictionLevel(IntEnum):
 class PremiumTier(IntEnum):
     """[`Guild`][] server boost levels.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-premium-tier
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier)
     """
 
     NONE = 0
@@ -1066,7 +1066,7 @@ class PremiumTier(IntEnum):
 class IntegrationExpireBehavior(IntEnum):
     """[`Integration`][] expiring subscribers behaviors.
 
-    https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors
+    [Official docs](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors)
     """
 
     REMOVE_ROLE = 0
@@ -1076,7 +1076,7 @@ class IntegrationExpireBehavior(IntEnum):
 class OnboardingMode(IntEnum):
     """[`GuildOnboarding`][] onboarding modes.
 
-    https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode)
     """
 
     ONBOARDING_DEFAULT = 0
@@ -1089,7 +1089,7 @@ class OnboardingMode(IntEnum):
 class PromptType(IntEnum):
     """[`GuildOnboarding`][] prompt types.
 
-    https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types)
     """
 
     MULTIPLE_CHOICE = 0
@@ -1099,7 +1099,7 @@ class PromptType(IntEnum):
 class GuildScheduledEventPrivacyLevel(IntEnum):
     """[`GuildScheduledEvent`][] privacy levels.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level)
     """
 
     GUILD_ONLY = 2
@@ -1109,7 +1109,7 @@ class GuildScheduledEventPrivacyLevel(IntEnum):
 class GuildScheduledEventEntityType(IntEnum):
     """[`GuildScheduledEvent`][] entity types.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types)
     """
 
     STAGE_INSTANCE = 1
@@ -1123,7 +1123,7 @@ class GuildScheduledEventStatus(IntEnum):
     Once this is set to `COMPLETED` or `CANCELED`.
     It can no longer be updated.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-status)
     """
 
     SCHEDULED = 1
@@ -1135,7 +1135,7 @@ class GuildScheduledEventStatus(IntEnum):
 class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
     """[`GuildScheduledEventRecurrenceRule`][] frequency.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
     """
 
     YEARLY = 0
@@ -1147,7 +1147,7 @@ class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
 class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
     """[`GuildScheduledEventRecurrenceRule`][] weekdays.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
     """
 
     MONDAY = 0
@@ -1162,7 +1162,7 @@ class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
 class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
     """[`GuildScheduledEventRecurrenceRule`][] months.
 
-    https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-month
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-month)
     """
 
     JANUARY = 1
@@ -1182,7 +1182,7 @@ class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
 class InviteType(IntEnum):
     """[`Invite`][] types.
 
-    https://docs.discord.com/developers/resources/invite#invite-object-invite-types
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-types)
     """
 
     GUILD = 0
@@ -1193,7 +1193,7 @@ class InviteType(IntEnum):
 class InviteTargetType(IntEnum):
     """[`Invite`][] target types.
 
-    https://docs.discord.com/developers/resources/invite#invite-object-invite-target-types
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-target-types)
     """
 
     STREAM = 1
@@ -1203,7 +1203,7 @@ class InviteTargetType(IntEnum):
 class MessageType(IntEnum):
     """[`Message`][] types.
 
-    https://docs.discord.com/developers/resources/message#message-object-message-types
+    [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-types)
     """
 
     DEFAULT = 0
@@ -1248,7 +1248,7 @@ class MessageType(IntEnum):
 class MessageActivityType(IntEnum):
     """[`MessageActivity`][] types.
 
-    https://docs.discord.com/developers/resources/message#message-object-message-activity-types
+    [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-activity-types)
     """
 
     JOIN = 1
@@ -1261,7 +1261,7 @@ class MessageActivityType(IntEnum):
 class MessageReferenceType(IntEnum):
     """[`MessageReference`][] types.
 
-    https://docs.discord.com/developers/resources/message#message-reference-types
+    [Official docs](https://docs.discord.com/developers/resources/message#message-reference-types)
     """
 
     DEFAULT = 0
@@ -1274,7 +1274,7 @@ class MessageReferenceType(IntEnum):
 class EmbedType(StrEnum):
     """[`Embed`][] types.
 
-    https://docs.discord.com/developers/resources/message#embed-object-embed-types
+    [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-types)
     """
 
     RICH = "rich"
@@ -1308,7 +1308,7 @@ class EmbedType(StrEnum):
 class AllowedMentionType(StrEnum):
     """[`AllowMention`][] types.
 
-    https://docs.discord.com/developers/resources/message#allowed-mentions-object-allowed-mention-types
+    [Official docs](https://docs.discord.com/developers/resources/message#allowed-mentions-object-allowed-mention-types)
     """
 
     ROLE_MENTIONS = "roles"
@@ -1324,7 +1324,7 @@ class AllowedMentionType(StrEnum):
 class BaseThemeType(IntEnum):
     """[`SharedClientTheme`][] base theme types.
 
-    https://docs.discord.com/developers/resources/message#base-theme-types
+    [Official docs](https://docs.discord.com/developers/resources/message#base-theme-types)
     """
 
     UNSET = 0
@@ -1337,7 +1337,7 @@ class BaseThemeType(IntEnum):
 class LayoutType(IntEnum):
     """[`Poll`][] layout types.
 
-    https://docs.discord.com/developers/resources/poll#layout-type
+    [Official docs](https://docs.discord.com/developers/resources/poll#layout-type)
     """
 
     DEFAULT = 1
@@ -1346,7 +1346,7 @@ class LayoutType(IntEnum):
 class SKUType(IntEnum):
     """[`SKU`][] types.
 
-    https://docs.discord.com/developers/resources/sku#sku-object-sku-types
+    [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-types)
     """
 
     DURABLE = 2
@@ -1365,7 +1365,7 @@ class SKUType(IntEnum):
 class PrivacyLevel(IntEnum):
     """[`StageInstance`][] privacy levels.
 
-    https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level
+    [Official docs](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level)
     """
 
     GUILD_ONLY = 2
@@ -1375,7 +1375,7 @@ class PrivacyLevel(IntEnum):
 class StickerType(IntEnum):
     """[`Sticker`][] types.
 
-    https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types
+    [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types)
     """
 
     STANDARD = 1
@@ -1388,7 +1388,7 @@ class StickerType(IntEnum):
 class StickerFormatType(IntEnum):
     """[`Sticker`][] format types.
 
-    https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types
+    [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types)
     """
 
     PNG = 1
@@ -1400,7 +1400,7 @@ class StickerFormatType(IntEnum):
 class SubscriptionStatus(IntEnum):
     """[`Subscription`] statuses.
 
-    https://docs.discord.com/developers/resources/subscription#subscription-statuses
+    [Official docs](https://docs.discord.com/developers/resources/subscription#subscription-statuses)
     """
 
     ACTIVE = 0
@@ -1416,7 +1416,7 @@ class SubscriptionStatus(IntEnum):
 class PremiumType(IntEnum):
     """[`User`][]'s nitro subscription levels.
 
-    https://docs.discord.com/developers/resources/user#user-object-premium-types
+    [Official docs](https://docs.discord.com/developers/resources/user#user-object-premium-types)
     """
 
     NONE = 0
@@ -1435,7 +1435,7 @@ class PremiumType(IntEnum):
 class NameplatePalette(StrEnum):
     """[`Nameplate`][] `palette`s.
 
-    https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure
+    [Official docs](https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure)
     """
 
     CRIMSON = "crimson"
@@ -1454,7 +1454,7 @@ class NameplatePalette(StrEnum):
 class Service(StrEnum):
     """[`Connection`][] services.
 
-    https://docs.discord.com/developers/resources/user#connection-object-services
+    [Official docs](https://docs.discord.com/developers/resources/user#connection-object-services)
     """
 
     AMAZON_MUSIC = "amazon-music"
@@ -1486,7 +1486,7 @@ class Service(StrEnum):
 class VisibilityType(IntEnum):
     """[`Connection`][] visibility types.
 
-    https://docs.discord.com/developers/resources/user#connection-object-visibility-types
+    [Official docs](https://docs.discord.com/developers/resources/user#connection-object-visibility-types)
     """
 
     NONE = 0
@@ -1499,7 +1499,7 @@ class VisibilityType(IntEnum):
 class WebhookType(IntEnum):
     """[`Webhook`][] types.
 
-    https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types
+    [Official docs](https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types)
     """
 
     INCOMING = 1
@@ -1517,8 +1517,8 @@ class WebhookType(IntEnum):
 class GatewayEvent(StrEnum):
     """Gateway send/receive events.
 
-    https://docs.discord.com/developers/events/gateway-events#send-events
-    https://docs.discord.com/developers/events/gateway-events#receive-events
+    [Official docs](https://docs.discord.com/developers/events/gateway-events#send-events)
+    [Official docs](https://docs.discord.com/developers/events/gateway-events#receive-events)
     """
 
     IDENTIFY = "IDENTIFY"
@@ -1802,7 +1802,7 @@ class GatewayEvent(StrEnum):
 class WebhookEventType(IntEnum):
     """[`WebhookEventPayload`][] types.
 
-    https://docs.discord.com/developers/events/webhook-events#webhook-types
+    [Official docs](https://docs.discord.com/developers/events/webhook-events#webhook-types)
     """
 
     PING = 0
@@ -1815,7 +1815,7 @@ class WebhookEventType(IntEnum):
 class WebhookEventBodyType(StrEnum):
     """[`WebhookEventBody`][] types.
 
-    https://docs.discord.com/developers/events/webhook-events#event-types
+    [Official docs](https://docs.discord.com/developers/events/webhook-events#event-types)
     """
 
     APPLICATION_AUTHORIZED = "APPLICATION_AUTHORIZED"

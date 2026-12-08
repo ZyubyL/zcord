@@ -1,3 +1,5 @@
+"""https://docs.discord.com/developers/resources/audit-log"""
+
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
@@ -13,7 +15,7 @@ from zcord.snowflake import Snowflake
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditLogChange(Model):
     """
-    https://docs.discord.com/developers/resources/audit-log#audit-log-change-object-audit-log-change-exceptions#audit-log-change-object-audit-log-change-structure
+    [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-change-object-audit-log-change-exceptions#audit-log-change-object-audit-log-change-structure)
     """
 
     new_value: Any | MISSING = MISSING
@@ -29,7 +31,7 @@ class AuditLogChange(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class OptionalAuditEntryInfo(Model):
     """
-    https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-optional-audit-entry-info
+    [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-optional-audit-entry-info)
     """
 
     application_id: Snowflake
@@ -84,7 +86,7 @@ class OptionalAuditEntryInfo(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditLogEntry(Model):
     """
-    https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-entry-structure
+    [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-entry-structure)
     """
 
     target_id: str | None = None
@@ -120,7 +122,7 @@ class AuditLogEntry(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class AuditLog(Model):
     """
-    https://docs.discord.com/developers/resources/audit-log#audit-log-object-audit-log-structure
+    [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-object-audit-log-structure)
     """
 
     # application_commands: tuple[ApplicationCommand, ...]

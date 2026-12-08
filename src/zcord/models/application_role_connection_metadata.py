@@ -12,7 +12,7 @@ from zcord.models.base import Model
 class ApplicationRoleConnectionMetadata(Model):
     """A representation of role connection metadata for an [`Application`].
 
-    https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-structure
+    [Official docs](https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-structure)
     """
 
     type: enums.ApplicationRoleConnectionMetadataType

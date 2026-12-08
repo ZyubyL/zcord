@@ -18,9 +18,9 @@ Welcome to Zcord documentation page.
 
     [:octicons-arrow-right-24: See examples](#example)
 
-<!--- :material-api:{ .lg .middle } **Usage**
+- :material-api:{ .lg .middle } **Usage**
 
-    [:octicons-arrow-right-24: See API references](api/zcord.md)-->
+    [:octicons-arrow-right-24: See API references](api/zcord.md)
 
 - :material-update:{ .lg .middle } **News and update**
 
@@ -114,18 +114,17 @@ Detailed examples are available in the [examples directory](https://github.com/z
 
     # Start the bot
     bot.run()
-    ```
+    ``` -->
 
 ## Usage
 
 Zcord is split into submodules:
 
-- [`zcord`](api/zcord.md) - Contains the core classes.
+- [`zcord`](api/zcord.md) - Contains the core objects and helpers.
 - [`zcord.errors`](api/errors.md) - Contains error from the library.
 - [`zcord.models`](api/models.md) - Contains all API models.
 - [`zcord.bitfields`](api/bitfields.md) - Contains bitfield flag types.
 - [`zcord.enums`](api/enums.md) - Contains enum types.
-- [`zcord.types`](api/types.md) - Contains zcord's type aliases.-->
 
 ## Changelog
 

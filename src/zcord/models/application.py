@@ -13,7 +13,7 @@ from zcord.snowflake import Snowflake
 @dataclass(frozen=True, slots=True, kw_only=True)
 class InstallParams(Model):
     """
-    https://docs.discord.com/developers/resources/application#install-params-object-install-params-structure
+    [Official docs](https://docs.discord.com/developers/resources/application#install-params-object-install-params-structure)
     """
 
     scopes: tuple[str, ...]
@@ -30,7 +30,7 @@ class InstallParams(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ApplicationIntegrationTypeConfiguration(Model):
     """
-    https://docs.discord.com/developers/resources/application#application-object-application-integration-type-configuration-object
+    [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-integration-type-configuration-object)
     """
 
     oauth2_install_params: InstallParams | MISSING = MISSING
@@ -42,7 +42,7 @@ class ApplicationIntegrationTypeConfiguration(Model):
 class Application(Model):
     """The "APP" part of the [`Bot`][zcord.Bot].
 
-    https://docs.discord.com/developers/resources/application#application-object
+    [Official docs](https://docs.discord.com/developers/resources/application#application-object)
     """
 
     id: Snowflake
@@ -80,7 +80,8 @@ class Application(Model):
     """Partial user object for the owner of the app."""
 
     verify_key: str
-    """Hex encoded key for verification in interactions and the GameSDK's [GetTicket](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Applications.md#getticket)"""
+    """Hex encoded key for verification in interactions \
+    and the GameSDK's GetTicket"""
 
     # team: Team | None = None
     team: Any | None = None

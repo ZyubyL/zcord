@@ -6,7 +6,7 @@ from enum import IntFlag
 class Permission(IntFlag):
     """Discord Permission Flags
 
-    https://docs.discord.com/developers/topics/permissions#permissions-bitwise-permission-flags
+    [Official docs](https://docs.discord.com/developers/topics/permissions#permissions-bitwise-permission-flags)
     """
 
     CREATE_INSTANT_INVITE = 1 << 0
@@ -184,7 +184,7 @@ class Permission(IntFlag):
 class ApplicationFlag(IntFlag):
     """[`Application`][] bitflags.
 
-    https://docs.discord.com/developers/resources/application#application-object-application-flags
+    [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-flags)
     """
 
     APPLICATION_AUTO_MODERATION_RULE_CREATE_BADGE = 1 << 6
@@ -230,7 +230,7 @@ class ApplicationFlag(IntFlag):
 class ChannelFlag(IntFlag):
     """[`Channel`][] bitflags.
 
-    https://docs.discord.com/developers/resources/channel#channel-object-channel-flags
+    [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-flags)
     """
 
     PINNED = 1 << 1
@@ -263,7 +263,7 @@ class ChannelFlag(IntFlag):
 class SystemChannelFlag(IntFlag):
     """[`Guild`][]'s system channel flags.
 
-    https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags)
     """
 
     SUPPRESS_JOIN_NOTIFICATIONS = 1 << 0
@@ -288,7 +288,7 @@ class SystemChannelFlag(IntFlag):
 class GuildMemberFlag(IntFlag):
     """[`GuildMember`][] bitflags.
 
-    https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags
+    [Official docs](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags)
     """
 
     DID_REJOIN = 1 << 0
@@ -326,7 +326,7 @@ class GuildMemberFlag(IntFlag):
 class GuildInviteFlag(IntFlag):
     """[`Guild`][] [`Invite`][] bitflags.
 
-    https://docs.discord.com/developers/resources/invite#invite-object-guild-invite-flags
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-guild-invite-flags)
     """
 
     IS_GUEST_INVITE = 1 << 0
@@ -336,7 +336,7 @@ class GuildInviteFlag(IntFlag):
 class LobbyMemberFlag(IntFlag):
     """[`LobbyMember`][] bitflags.
 
-    https://docs.discord.com/developers/resources/lobby#lobby-member-object-lobby-member-flags
+    [Official docs](https://docs.discord.com/developers/resources/lobby#lobby-member-object-lobby-member-flags)
     """
 
     CAN_LINK_LOBBY = 1 << 0
@@ -346,7 +346,7 @@ class LobbyMemberFlag(IntFlag):
 class MessageFlag(IntFlag):
     """[`Message`][] bitflags.
 
-    https://docs.discord.com/developers/resources/message#message-object-message-flags
+    [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-flags)
     """
 
     CROSSPOSTED = 1 << 0
@@ -399,7 +399,7 @@ class MessageFlag(IntFlag):
 class EmbedFlag(IntFlag):
     """[`Embed`][] bitflags.
 
-    https://docs.discord.com/developers/resources/message#embed-object-embed-flags
+    [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-flags)
     """
 
     CONTAINS_EXPLICIT_CONTENT = 1 << 4
@@ -420,7 +420,7 @@ class EmbedFlag(IntFlag):
 class EmbedMediaFlag(IntFlag):
     """[`Embed`][] media bitflags.
 
-    https://docs.discord.com/developers/resources/message#embed-object-embed-media-flags
+    [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-media-flags)
     """
 
     IS_ANIMATED = 1 << 5
@@ -430,7 +430,7 @@ class EmbedMediaFlag(IntFlag):
 class AttachmentFlag(IntFlag):
     """[`Attachment`][] bitflags.
 
-    https://docs.discord.com/developers/resources/message#attachment-object-attachment-flags
+    [Official docs](https://docs.discord.com/developers/resources/message#attachment-object-attachment-flags)
     """
 
     IS_CLIP = 1 << 0
@@ -460,7 +460,7 @@ class AttachmentFlag(IntFlag):
 class SKUFlag(IntFlag):
     """[`SKU`][] bitflags.
 
-    https://docs.discord.com/developers/resources/sku#sku-object-sku-flags
+    [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-flags)
     """
 
     AVAILABLE = 1 << 2
@@ -479,7 +479,7 @@ class SKUFlag(IntFlag):
 class UserFlag(IntFlag):
     """[`User`][] bitflags.
 
-    https://docs.discord.com/developers/resources/user#user-object-user-flags
+    [Official docs](https://docs.discord.com/developers/resources/user#user-object-user-flags)
     """
 
     STAFF = 1 << 0
@@ -529,7 +529,7 @@ class UserFlag(IntFlag):
 class Intent(IntFlag):
     """Gateway intent bitflags.
 
-    https://docs.discord.com/developers/events/gateway#list-of-intents
+    [Official docs](https://docs.discord.com/developers/events/gateway#list-of-intents)
     """
 
     GUILDS = 1 << 0
