@@ -1,0 +1,181 @@
+"""https://docs.discord.com/developers/resources/application"""
+
+from dataclasses import dataclass
+from typing import Any, ClassVar
+
+from zcord import bitfields, enums
+from zcord.missing import MISSING
+from zcord.models.base import Model
+from zcord.models.user import User
+from zcord.snowflake import Snowflake
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class InstallParams(Model):
+    """
+    https://docs.discord.com/developers/resources/application#install-params-object-install-params-structure
+    """
+
+    scopes: tuple[str, ...]
+    """Scopes to add the application to the server with."""
+
+    permissions: bitfields.Permission
+    """Permissions to request for the bot role."""
+
+    _transforms: ClassVar = {
+        "permissions": bitfields.Permission,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ApplicationIntegrationTypeConfiguration(Model):
+    """
+    https://docs.discord.com/developers/resources/application#application-object-application-integration-type-configuration-object
+    """
+
+    oauth2_install_params: InstallParams | MISSING = MISSING
+    """Install params for each installation context's default \
+    in-app authorization link."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Application(Model):
+    """The "APP" part of the [`Bot`][zcord.Bot].
+
+    https://docs.discord.com/developers/resources/application#application-object
+    """
+
+    id: Snowflake
+    """ID of the app."""
+
+    name: str
+    """Name of the app"""
+
+    icon: str | None = None
+    """Icon hash of the app."""
+
+    description: str
+    """Description of the app."""
+
+    rpc_origins: tuple[str, ...] | MISSING = MISSING
+    """List of RPC origin URLs, if RPC is enabled."""
+
+    bot_public: bool
+    """Whether anyone can add the app to guilds."""
+
+    bot_require_code_grant: bool
+    """Whether the app's bot will only join upon completion of the full OAuth2 \
+    code grant flow."""
+
+    bot: User | MISSING = MISSING
+    """Partial user object for the bot user associated with the app."""
+
+    terms_of_service_url: str | MISSING = MISSING
+    """URL of the app's Terms of Service."""
+
+    privacy_policy_url: str | MISSING = MISSING
+    """URL of the app's Privacy Policy."""
+
+    owner: User | MISSING = MISSING
+    """Partial user object for the owner of the app."""
+
+    verify_key: str
+    """Hex encoded key for verification in interactions and the GameSDK's [GetTicket](https://github.com/discord/discord-api-docs/blob/legacy-gamesdk/docs/game_sdk/Applications.md#getticket)"""
+
+    # team: Team | None = None
+    team: Any | None = None
+    """If the app belongs to a team, \
+    this will be a list of the members of that team."""
+
+    guild_id: Snowflake | MISSING = MISSING
+    """Guild associated with the app. \
+    For example, a developer support server."""
+
+    # guild: Guild | MISSING = MISSING
+    guild: Any | MISSING = MISSING
+    """Partial object of the associated guild."""
+
+    primary_sku_id: Snowflake | MISSING = MISSING
+    """If this app is a game sold on Discord, \
+    this field will be the id of the "Game SKU" that is created, if exists."""
+
+    slug: str | MISSING = MISSING
+    """If this app is a game sold on Discord, \
+    this field will be the URL slug that links to the store page."""
+
+    cover_image: str | MISSING = MISSING
+    """App's default rich presence invite cover image hash."""
+
+    flags_new: bitfields.ApplicationFlag | MISSING = MISSING
+    """App's public flags."""
+
+    approximate_guild_count: int | MISSING = MISSING
+    """Approximate count of guilds the app has been added to."""
+
+    approximate_user_install_count: int | MISSING = MISSING
+    """Approximate count of users that have installed the app \
+    (authorized with `application.commands` as a scope)."""
+
+    approximate_user_authorization_count: int | MISSING = MISSING
+    """Approximate count of users that have OAuth2 \
+    authorizations for the app."""
+
+    redirect_uris: tuple[str, ...] | MISSING = MISSING
+    """Tuple of redirect URIs for the app."""
+
+    interactions_endpoint_url: str | None | MISSING = MISSING
+    """Interactions endpoint URL for the app."""
+
+    role_connections_verification_url: str | None | MISSING = MISSING
+    """Role connection verification URL for the app."""
+
+    event_webhooks_url: str | None | MISSING = MISSING
+    """Event webhooks URL for the app to receive webhook events."""
+
+    event_webhooks_status: enums.ApplicationEventWebhookStatus | MISSING = (
+        MISSING
+    )
+    """If webhook events are enabled for the app."""
+
+    event_webhooks_types: tuple[enums.WebhookEventBodyType, ...] | MISSING = (
+        MISSING
+    )
+    """List of Webhook event types the app subscribes to."""
+
+    tags: tuple[str, ...] | MISSING = MISSING
+    """List of tags describing the content and functionality of the app."""
+
+    install_params: InstallParams | MISSING = MISSING
+    """Settings for the app's default in-app authorization link."""
+
+    integration_types_config: (
+        dict[
+            enums.ApplicationIntegrationType,
+            ApplicationIntegrationTypeConfiguration,
+        ]
+        | MISSING
+    ) = MISSING
+    """Default scopes and permissions \
+    for each supported installation context."""
+
+    custom_install_url: str | MISSING = MISSING
+    """Default custom authorization URL for the app."""
+
+    _transforms: ClassVar = {
+        "id": Snowflake,
+        "bot": User,
+        "owner": User,
+        # "team": Team,
+        "guild_id": Snowflake,
+        # "guild": Guild,
+        "primary_sku_id": Snowflake,
+        "flags": bitfields.ApplicationFlag,
+        "flags_new": bitfields.ApplicationFlag,
+        "event_webhooks_status": enums.ApplicationEventWebhookStatus,
+        "event_webhooks_types": enums.WebhookEventBodyType,
+        "install_params": InstallParams,
+    }
+
+    @property
+    def flags(self) -> bitfields.ApplicationFlag | MISSING:
+        return self.flags_new
