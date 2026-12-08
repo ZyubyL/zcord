@@ -33,8 +33,6 @@ def _dump_value(value: Any) -> Any:
         return value._to_payload()
     if isinstance(value, datetime):
         return value.isoformat()
-    if isinstance(value, IntFlag):
-        return str(value.value)
     if isinstance(value, Enum):
         return value.value
     if isinstance(value, (tuple, list)):

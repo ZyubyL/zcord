@@ -5,7 +5,7 @@ from typing import Any, ClassVar
 
 from zcord import bitfields, enums
 from zcord.missing import MISSING
-from zcord.models.base import Model
+from zcord.models.base import Model, Payload
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -176,6 +176,10 @@ class Application(Model):
         "event_webhooks_types": enums.WebhookEventBodyType,
         "install_params": InstallParams,
     }
+
+    def _check_after(self, payload: Payload) -> Payload:
+        payload["flags_new"] = str(payload["flags_new"])
+        return payload
 
     @property
     def flags(self) -> bitfields.ApplicationFlag | MISSING:
