@@ -822,7 +822,7 @@ class EventType(IntEnum):
 
 
 class ActionType(IntEnum):
-    """[`AutoModerationAction`] action types.
+    """[`AutoModerationAction`][] action types.
 
     https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types
     """
