@@ -27,7 +27,6 @@ theme:
     - navigation.instant.prefetch
     - navigation.instant.preview
     - navigation.instant.progress
-    - navigation.top
     - navigation.tracking
     - navigation.expand
     - navigation.path
@@ -65,6 +64,9 @@ plugins:
           inventories:
             - https://docs.python.org/3/objects.inv
           options:
+            show_docstring_attributes: false
+            unwrap_annotated: true
+            type_parameter_headings: true
             show_source: false
             show_signature_annotations: true
             show_root_heading: false
@@ -82,7 +84,12 @@ plugins:
             annotations_path: source
             members_order: source
             docstring_style: google
-            docstring_section_style: spacy
+            docstring_section_style: list
+            # NOTE: I wanted to make this usable but now really for now
+            # summary:
+            #   attributes: true
+            #   functions: true
+            #   modules: false
 
 markdown_extensions:
   - toc:
