@@ -228,7 +228,7 @@ class ApplicationFlag(IntFlag):
 
 
 class ChannelFlag(IntFlag):
-    """[`Channel`][] bitflags.
+    """[`Channel`][zcord.models.Channel] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-flags)
     """

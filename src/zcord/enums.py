@@ -843,7 +843,7 @@ class ActionType(IntEnum):
 
 
 class ChannelType(IntEnum):
-    """[`Channel`][] types.
+    """[`Channel`][zcord.models.Channel] types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-types)
     """
@@ -894,6 +894,13 @@ class ChannelType(IntEnum):
     similar to [`GUILD_FORUM`] channels."""
 
 
+class OverwriteType(IntEnum):
+    """[`Overwrite`][zcord.models.Overwrite] types."""
+
+    ROLE = 0
+    MEMBER = 1
+
+
 class VideoQualityMode(IntEnum):
     """The camera video quality modes of the voice channel
 
@@ -908,7 +915,7 @@ class VideoQualityMode(IntEnum):
 
 
 class SortOrderType(IntEnum):
-    """Forum [`Channel`][] sort order types.
+    """Forum [`Channel`][zcord.models.Channel] sort order types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types)
     """
@@ -921,7 +928,7 @@ class SortOrderType(IntEnum):
 
 
 class ForumLayoutType(IntEnum):
-    """Forum [`Channel`][] layout types.
+    """Forum [`Channel`][zcord.models.Channel] layout types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types)
     """

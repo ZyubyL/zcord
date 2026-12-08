@@ -1,9 +1,6 @@
 from zcord.enums import DynamicFieldType
 from zcord.missing import MISSING
-from zcord.models.application_identity_profile import (
-    ApplicationIdentityProfile,
-    Media,
-)
+from zcord.models import ApplicationIdentityProfile, Media
 
 DATA = {
     "username": "johndoe123",

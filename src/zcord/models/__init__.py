@@ -28,6 +28,15 @@ from zcord.models.auto_moderation import (
     AutoModerationRule,
     TriggerMetadata,
 )
+from zcord.models.channel import (
+    Channel,
+    DefaultReaction,
+    FollowedChannel,
+    ForumTag,
+    Overwrite,
+    ThreadMember,
+    ThreadMetadata,
+)
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -43,12 +52,19 @@ __all__ = [
     "AutoModerationAction",
     "AutoModerationRule",
     "AvatarDecorationData",
+    "Channel",
+    "DefaultReaction",
     "DynamicField",
+    "FollowedChannel",
+    "ForumTag",
     "InstallParams",
     "Media",
     "OptionalAuditEntryInfo",
+    "Overwrite",
     "PrimaryProfileData",
     "ProfileData",
+    "ThreadMember",
+    "ThreadMetadata",
     "TriggerMetadata",
     "User",
 ]

@@ -1,5 +1,5 @@
 from zcord.missing import MISSING
-from zcord.models.application import Application
+from zcord.models import Application, User
 
 DATA = {
     "bot_public": True,
@@ -67,6 +67,7 @@ DATA = {
 def test_application_serialize():
     serialized = Application._from_payload(DATA)
     assert serialized.integration_types_config is not MISSING
+    assert isinstance(serialized.owner, User)
 
     deserialized = serialized._to_payload()
     assert deserialized == DATA

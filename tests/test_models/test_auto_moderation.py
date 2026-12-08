@@ -1,4 +1,4 @@
-from zcord.models.auto_moderation import (
+from zcord.models import (
     AutoModerationAction,
     AutoModerationRule,
 )

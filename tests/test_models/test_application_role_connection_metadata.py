@@ -1,6 +1,6 @@
 from zcord.enums import Locale
 from zcord.missing import MISSING
-from zcord.models.application_role_connection_metadata import (
+from zcord.models import (
     ApplicationRoleConnectionMetadata,
 )
 

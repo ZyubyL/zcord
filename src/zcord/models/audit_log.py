@@ -6,6 +6,7 @@ from typing import Any, ClassVar
 from zcord import enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.channel import Channel
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -140,7 +141,7 @@ class AuditLog(Model):
     # integrations: tuple[Integration, ...]
     """List of partial integration objects."""
 
-    # threads: tuple[Channel, ...]
+    threads: tuple[Channel, ...]
     """List of threads referenced in the audit log."""
 
     users: tuple[User, ...]
@@ -155,7 +156,7 @@ class AuditLog(Model):
         # "auto_moderation_rules": AutoModerationRule,
         # "guild_scheduled_events": GuildScheduledEvent,
         # "integrations": Integration,
-        # "threads": Channel,
+        "threads": Channel,
         "users": User,
         # "webhooks": Webhook,
     }
