@@ -20,4 +20,4 @@ jobs:
       - name: Build docs
         run: |
           uv sync --locked --extra speed --dev
-          uv run mkdocs build
+          uv run zensical build
