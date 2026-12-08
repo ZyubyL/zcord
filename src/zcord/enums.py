@@ -3,6 +3,109 @@
 from enum import IntEnum, StrEnum, auto
 
 
+class Locale(StrEnum):
+    """Discord available locales.
+
+    https://docs.discord.com/developers/reference#locales
+    """
+
+    INDONESIAN = "id"
+    """Bahasa Indonesia"""
+
+    DANISH = "da"
+    """Dansk"""
+
+    GERMAN = "de"
+    """Deutsch"""
+
+    ENGLISH_UK = "en-GB"
+    """English (UK)"""
+
+    ENGLISH_US = "en-US"
+    """English (US)"""
+
+    SPANISH = "es-ES"
+    """Español (Spanish)"""
+
+    SPANISH_LATAM = "es-419"
+    """Español, LATAM (Spanish in Latin America)"""
+
+    FRENCH = "fr"
+    """Français"""
+
+    CROATIAN = "hr"
+    """Hrvatski"""
+
+    ITALIAN = "it"
+    """Italiano"""
+
+    LITHUANIAN = "lt"
+    """Lietuviškai"""
+
+    HUNGARIAN = "hu"
+    """Magyar"""
+
+    DUTCH = "nl"
+    """Nederlands"""
+
+    NORWEGIAN = "no"
+    """Norsk"""
+
+    POLISH = "pl"
+    """Polski"""
+
+    PORTUGESE_BRAZILIAN = "pt-BR"
+    """Português do Brasil"""
+
+    ROMANIAN = "ro"
+    """Română"""
+
+    FINNISH = "fi"
+    """Suomi"""
+
+    SWEDISH = "sv-SE"
+    """Svenska"""
+
+    VIETNAMESE = "vi"
+    """Tiếng Việt"""
+
+    TURKISH = "tr"
+    """Türkçe"""
+
+    CZECH = "cs"
+    """Čeština"""
+
+    GREEK = "el"
+    """Ελληνικά"""
+
+    BULGARIAN = "bg"
+    """български"""
+
+    RUSSIAN = "ru"
+    """Pусский"""  # noqa: RUF001
+
+    Ukrainian = "uk"
+    """Українська"""
+
+    HINDI = "hi"
+    """हिन्दी"""
+
+    THAI = "th"
+    """ไทย"""
+
+    SIMPLIFIED_CHINESE = "zh-CH"
+    """中文"""
+
+    JAPANESE = "ja"
+    """日本語"""
+
+    TRADITIONAL_CHINESE = "zh-TW"
+    """繁體中文"""
+
+    KOREAN = "ko"
+    """한국어"""
+
+
 class GatewayOpcode(IntEnum):
     """Gateway opcode sent/receive by Discord to denote the payload type.
 
