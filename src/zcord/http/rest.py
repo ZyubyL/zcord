@@ -1,20 +1,27 @@
-"""Shared helpers for REST functions."""
+"""Discord REST API."""
 
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from zcord import errors
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.user import User
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
     from zcord.http.transport import Transport
+    from zcord.snowflake import Snowflake
+
+__all__ = (
+    "get_current_user",
+    "get_user",
+)
 
 T = TypeVar("T", bound=Model)
 
 
-async def request_dict(
+async def _request_dict(
     transport: Transport,
     method: str,
     path: str,
@@ -32,9 +39,19 @@ async def request_dict(
     return body
 
 
-async def fetch_model[T: Model](
+async def _get_model[T: Model](
     transport: Transport, model: type[T], method: str, path: str, **kwargs
 ) -> T:
     """Perform a request and parse the body into a model."""
-    body = await request_dict(transport, method, path, **kwargs)
+    body = await _request_dict(transport, method, path, **kwargs)
     return model._from_payload(body)
+
+
+async def get_current_user(transport: Transport) -> User:
+    """Get the user object of the requester's account."""
+    return await _get_model(transport, User, "GET", "/users/@me")
+
+
+async def get_user(transport: Transport, user_id: int | Snowflake) -> User:
+    """Get a user object for a given user ID."""
+    return await _get_model(transport, User, "GET", f"/users/{user_id}")

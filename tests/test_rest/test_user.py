@@ -1,6 +1,6 @@
 from zcord import MISSING
 from zcord.enums import PremiumType
-from zcord.http.rest import user as rest_user
+from zcord.http.rest import get_current_user, get_user
 from zcord.snowflake import Snowflake
 
 USER_PAYLOAD = {
@@ -36,7 +36,7 @@ class FakeTransport:
 async def test_fetch_current_user_parses_user_object():
     transport = FakeTransport(USER_PAYLOAD)
 
-    user = await rest_user.fetch_current_user(transport)  # ty: ignore[invalid-argument-type]
+    user = await get_current_user(transport)  # ty: ignore[invalid-argument-type]
 
     assert isinstance(user.id, Snowflake)
     assert user.id == 80351110224678912
@@ -53,7 +53,7 @@ async def test_fetch_current_user_parses_user_object():
 
 async def test_fetch_user_builds_path_from_id():
     transport = FakeTransport(USER_PAYLOAD)
-    user = await rest_user.fetch_user(transport, 80351110224678912)  # ty: ignore[invalid-argument-type]
+    user = await get_user(transport, 80351110224678912)  # ty: ignore[invalid-argument-type]
 
     assert user.id == 80351110224678912
     assert transport.last is not None
