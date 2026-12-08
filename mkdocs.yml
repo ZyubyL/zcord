@@ -10,7 +10,7 @@ theme:
   font:
     text: Inter
     code: Jetbrains Mono
-  name: materialx
+  # name: mkdocs
   palette:
     - scheme: slate
       toggle:
