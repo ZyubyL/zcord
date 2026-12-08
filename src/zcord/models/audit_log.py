@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from typing import Any, ClassVar
 
-from src.zcord.missing import MISSING
 from zcord import enums
+from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
