@@ -1857,3 +1857,8 @@ class WebhookEventBodyType(StrEnum):
     GAME_DIRECT_MESSAGE_DELETE = "GAME_DIRECT_MESSAGE_DELETE"
     """Sent when a direct message is deleted \
     during an active Social SDK session."""
+
+
+class OptionalAuditEntryInfoType(StrEnum):
+    ROLE = "0"
+    MEMBER = "1"
