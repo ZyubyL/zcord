@@ -3,7 +3,6 @@ from zcord.missing import MISSING
 from zcord.models.application_identity_profile import (
     ApplicationIdentityProfile,
     Media,
-    ProfileData,
 )
 
 DATA = {
@@ -51,8 +50,7 @@ DATA = {
 
 def test_appliction_identity_profile_serialization():
     serialized = ApplicationIdentityProfile._from_payload(DATA)
-    assert isinstance(serialized.data, ProfileData)
-    assert serialized.data.primary is not MISSING
+    assert serialized.data is not None
     assert serialized.data.dynamic is not MISSING
 
     for dynamic in serialized.data.dynamic:

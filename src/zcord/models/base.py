@@ -2,7 +2,7 @@ import dataclasses
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
-from enum import Enum
+from enum import Enum, IntFlag
 from typing import Any, ClassVar, Self
 
 from zcord.missing import MISSING
@@ -33,6 +33,8 @@ def _dump_value(value: Any) -> Any:
         return value._to_payload()
     if isinstance(value, datetime):
         return value.isoformat()
+    if isinstance(value, IntFlag):
+        return str(value.value)
     if isinstance(value, Enum):
         return value.value
     if isinstance(value, (tuple, list)):
@@ -91,6 +93,8 @@ def _compile_loader(transform: Any) -> Loader:
     def load_value(value: Any) -> Any:
         if isinstance(value, (tuple, list)):
             return tuple(transform(item) for item in value)
+        if isinstance(transform, type) and issubclass(transform, IntFlag):
+            return transform(int(value))
         return transform(value)
 
     return load_value
