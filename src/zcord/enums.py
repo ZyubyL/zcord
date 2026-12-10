@@ -458,7 +458,8 @@ class RPCCloseEventCode(IntEnum):
 
 
 class DynamicFieldType(IntEnum):
-    """[`DynamicField`][] type that determines its value format.
+    """[`DynamicField`][zcord.models.DynamicField] types.
+    its value format.
 
     [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object-dynamic-field-types)
     """
@@ -474,9 +475,11 @@ class DynamicFieldType(IntEnum):
 
 
 class ApplicationRoleConnectionMetadataType(IntEnum):
-    """
+    """[ApplicationRoleConnectionMetadata][zcord.models.ApplicationRoleConnectionMetadata] \
+    metadata types.
+
     [Official docs](https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-type)
-    """
+    """  # noqa: E501
 
     INTEGER_LESS_THAN_OR_EQUAL = 1
     """The metadata value (`int`) is less than or equal \
@@ -551,7 +554,8 @@ class ActivityLocationKind(StrEnum):
 
 
 class AuditLogEvent(IntEnum):
-    """
+    """[AuditLogEntry][zcord.models.AuditLogEntry] action types.
+
     [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events)
     """
 
@@ -770,7 +774,7 @@ class AuditLogEvent(IntEnum):
 
 
 class TriggerType(IntEnum):
-    """[`AutoModerationRule`][] trigger types.
+    """[`AutoModerationRule`][zcord.models.AutoModerationRule] trigger types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-types)
     """
@@ -793,7 +797,8 @@ class TriggerType(IntEnum):
 
 
 class KeywordPresetType(IntEnum):
-    """Auto moderation [`TriggerMetadata`][] keyword preset types.
+    """Auto moderation [`TriggerMetadata`][zcord.models.TriggerMetadata] \
+    keyword preset types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-keyword-preset-types)
     """
@@ -809,7 +814,7 @@ class KeywordPresetType(IntEnum):
 
 
 class EventType(IntEnum):
-    """[`AutoModerationRule`][] event types.
+    """[`AutoModerationRule`][zcord.models.AutoModerationRule] event types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-event-types)
     """
@@ -822,7 +827,7 @@ class EventType(IntEnum):
 
 
 class ActionType(IntEnum):
-    """[`AutoModerationAction`][] action types.
+    """[`AutoModerationAction`][zcord.models.AutoModerationAction] action types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types)
     """
@@ -868,16 +873,16 @@ class ChannelType(IntEnum):
     (formerly news channels)."""
 
     ANNOUNCEMENT_THREAD = 10
-    """A temporary sub-channel within a [`GUILD_ANNOUNCEMENT`][] channel."""
+    """A temporary sub-channel within a `GUILD_ANNOUNCEMENT` channel."""
 
     PUBLIC_THREAD = 11
-    """A temporary sub-channel within a [`GUILD_TEXT`][] \
-    or [`GUILD_FORUM`][] channel."""
+    """A temporary sub-channel within a `GUILD_TEXT` or `GUILD_FORUM` \
+    channel."""
 
     PRIVATE_THREAD = 12
-    """A temporary sub-channel within a [`GUILD_TEXT`][] channel \
-    that is only viewable by those invited \
-    and those with the [`MANAGE_THREADS`][] permission."""
+    """A temporary sub-channel within a `GUILD_TEXT` channel \
+    that is only viewable by those invited and those with the \
+    [`MANAGE_THREADS`][zcord.bitfields.Permission] permission."""
 
     GUILD_STAGE_VOICE = 13
     """A voice channel for hosting events with an audience."""
@@ -890,8 +895,8 @@ class ChannelType(IntEnum):
 
     # TODO: Discord said this is unstable
     # GUILD_MEDIA = 16
-    """Channel that can only contain threads, \
-    similar to [`GUILD_FORUM`] channels."""
+    """Channel that can only contain threads, similar to `GUILD_FORUM` \
+    channels."""
 
 
 class OverwriteType(IntEnum):
@@ -944,7 +949,7 @@ class ForumLayoutType(IntEnum):
 
 
 class EntitlementType(IntEnum):
-    """[`Entitlement`][] types.
+    """[`Entitlement`][zcord.models.Entitlement] types.
 
     [Official docs](https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-types)
     """
@@ -1421,7 +1426,7 @@ class SubscriptionStatus(IntEnum):
 
 
 class PremiumType(IntEnum):
-    """[`User`][]'s nitro subscription levels.
+    """[`User`][zcord.models.User]'s nitro subscription levels.
 
     [Official docs](https://docs.discord.com/developers/resources/user#user-object-premium-types)
     """

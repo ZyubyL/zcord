@@ -64,7 +64,7 @@ class OptionalAuditEntryInfo(Model):
 
     role_name: str | MISSING = MISSING
     """Name of the role if type is \
-    [`enums.OptionalAuditEntryIntoType.ROLE`][]."""
+    [`ROLE`][zcord.enums.OptionalAuditEntryInfoType.ROLE]."""
 
     type: enums.OptionalAuditEntryInfoType
     """Type of overwritten entity."""
