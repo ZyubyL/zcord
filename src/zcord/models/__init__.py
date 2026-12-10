@@ -39,6 +39,22 @@ from zcord.models.channel import (
 )
 from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
+from zcord.models.guild import (
+    Ban,
+    Guild,
+    GuildMember,
+    GuildOnboarding,
+    GuildPreview,
+    GuildWidget,
+    GuildWidgetSettings,
+    Integration,
+    IntegrationAccount,
+    IntegrationApplication,
+    OnboardingPrompt,
+    PromptOption,
+    WelcomeScreen,
+    WelcomeScreenChannel,
+)
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -54,6 +70,7 @@ __all__ = [
     "AutoModerationAction",
     "AutoModerationRule",
     "AvatarDecorationData",
+    "Ban",
     "Channel",
     "DefaultReaction",
     "DynamicField",
@@ -61,14 +78,27 @@ __all__ = [
     "Entitlement",
     "FollowedChannel",
     "ForumTag",
+    "Guild",
+    "GuildMember",
+    "GuildOnboarding",
+    "GuildPreview",
+    "GuildWidget",
+    "GuildWidgetSettings",
     "InstallParams",
+    "Integration",
+    "IntegrationAccount",
+    "IntegrationApplication",
     "Media",
+    "OnboardingPrompt",
     "OptionalAuditEntryInfo",
     "Overwrite",
     "PrimaryProfileData",
     "ProfileData",
+    "PromptOption",
     "ThreadMember",
     "ThreadMetadata",
     "TriggerMetadata",
     "User",
+    "WelcomeScreen",
+    "WelcomeScreenChannel",
 ]

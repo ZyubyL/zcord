@@ -554,7 +554,7 @@ class ActivityLocationKind(StrEnum):
 
 
 class AuditLogEvent(IntEnum):
-    """[AuditLogEntry][zcord.models.AuditLogEntry] action types.
+    """[`AuditLogEntry`][zcord.models.AuditLogEntry] action types.
 
     [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events)
     """
@@ -980,7 +980,7 @@ class EntitlementType(IntEnum):
 
 
 class DefaultMessageNotificationLevel(IntEnum):
-    """[`Guild`][] default message notification levels.
+    """[`Guild`][zcord.models.Guild] default message notification levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level)
     """
@@ -994,7 +994,7 @@ class DefaultMessageNotificationLevel(IntEnum):
 
 
 class ExplicitContentFilterLevel(IntEnum):
-    """[`Guild`][] explicit content filter levels.
+    """[`Guild`][zcord.models.Guild] explicit content filter levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level)
     """
@@ -1010,7 +1010,7 @@ class ExplicitContentFilterLevel(IntEnum):
 
 
 class MFALevel(IntEnum):
-    """[`Guild`][] multi factor authentication levels.
+    """[`Guild`][zcord.models.Guild] multi factor authentication levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level)
     """
@@ -1023,7 +1023,7 @@ class MFALevel(IntEnum):
 
 
 class VerificationLevel(IntEnum):
-    """[`Guild`][] verification levels.
+    """[`Guild`][zcord.models.Guild] verification levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-verification-level)
     """
@@ -1045,7 +1045,7 @@ class VerificationLevel(IntEnum):
 
 
 class GuildAgeRestrictionLevel(IntEnum):
-    """[`Guild`][] age-restriction levels.
+    """[`Guild`][zcord.models.Guild] age-restriction levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level)
     """
@@ -1057,7 +1057,7 @@ class GuildAgeRestrictionLevel(IntEnum):
 
 
 class PremiumTier(IntEnum):
-    """[`Guild`][] server boost levels.
+    """[`Guild`][zcord.models.Guild] server boost levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier)
     """
@@ -1076,7 +1076,8 @@ class PremiumTier(IntEnum):
 
 
 class IntegrationExpireBehavior(IntEnum):
-    """[`Integration`][] expiring subscribers behaviors.
+    """[`Integration`][zcord.models.Integration] \
+    expiring subscribers behaviors.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors)
     """
@@ -1086,7 +1087,7 @@ class IntegrationExpireBehavior(IntEnum):
 
 
 class OnboardingMode(IntEnum):
-    """[`GuildOnboarding`][] onboarding modes.
+    """[`GuildOnboarding`][zcord.models.GuildOnboarding] onboarding modes.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode)
     """
@@ -1099,7 +1100,7 @@ class OnboardingMode(IntEnum):
 
 
 class PromptType(IntEnum):
-    """[`GuildOnboarding`][] prompt types.
+    """[`GuildOnboarding`][zcord.models.GuildOnboarding] prompt types.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types)
     """

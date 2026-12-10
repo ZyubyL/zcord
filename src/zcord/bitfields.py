@@ -182,7 +182,7 @@ class Permission(IntFlag):
 
 
 class ApplicationFlag(IntFlag):
-    """[`Application`][] bitflags.
+    """[`Application`][zcord.models.Applicationn] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-flags)
     """
@@ -261,7 +261,7 @@ class ChannelFlag(IntFlag):
 
 
 class SystemChannelFlag(IntFlag):
-    """[`Guild`][]'s system channel flags.
+    """[`Guild`][zcord.models.Guild]'s system channel flags.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags)
     """
@@ -286,10 +286,12 @@ class SystemChannelFlag(IntFlag):
 
 
 class GuildMemberFlag(IntFlag):
-    """[`GuildMember`][] bitflags.
+    """[`GuildMember`][zcord.models.GuildMember] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags)
     """
+
+    DEFAULT = 0
 
     DID_REJOIN = 1 << 0
     """Member has left and rejoined the guild."""
@@ -324,7 +326,7 @@ class GuildMemberFlag(IntFlag):
 
 
 class GuildInviteFlag(IntFlag):
-    """[`Guild`][] [`Invite`][] bitflags.
+    """[`Guild`][zcord.models.Guild] [`Invite`][] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-guild-invite-flags)
     """

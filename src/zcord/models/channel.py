@@ -15,7 +15,7 @@ class ForumTag(Model):
     """An object that represents a tag that is able to be applied \
     to a thread in a `GUILD_FORUM` or `GUILD_MEDIA` channel.
 
-    https://docs.discord.com/developers/resources/channel#forum-tag-object-forum-tag-structure
+    [Official docs](https://docs.discord.com/developers/resources/channel#forum-tag-object-forum-tag-structure)
     """
 
     id: Snowflake
@@ -46,7 +46,7 @@ class DefaultReaction(Model):
     """An object that specifies the emoji to use as the default way \
     to react to a `GUILD_FORUM` or `GUILD_MEDIA` channel post.
 
-    https://docs.discord.com/developers/resources/channel#default-reaction-object-default-reaction-structure
+    [Official docs](https://docs.discord.com/developers/resources/channel#default-reaction-object-default-reaction-structure)
     """
 
     emoji_id: Snowflake | None
@@ -63,7 +63,7 @@ class DefaultReaction(Model):
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ThreadMember(Model):
     """
-    https://docs.discord.com/developers/resources/channel#thread-member-object-thread-member-structure
+    [Official docs](https://docs.discord.com/developers/resources/channel#thread-member-object-thread-member-structure)
     """
 
     id: Snowflake | MISSING = MISSING

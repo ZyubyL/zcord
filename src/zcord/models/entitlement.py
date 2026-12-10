@@ -14,7 +14,7 @@ from zcord.snowflake import Snowflake
 class Entitlement(Model):
     """Represent that a user or guild has access to a premium offering.
 
-    https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-structure
+    [Official docs](https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-structure)
     """
 
     id: Snowflake

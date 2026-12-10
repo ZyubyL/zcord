@@ -6,6 +6,7 @@ from typing import Any, ClassVar
 from zcord import bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
+from zcord.models.guild import Guild
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -92,8 +93,7 @@ class Application(Model):
     """Guild associated with the app. \
     For example, a developer support server."""
 
-    # guild: Guild | MISSING = MISSING
-    guild: Any | MISSING = MISSING
+    guild: Guild | MISSING = MISSING
     """Partial object of the associated guild."""
 
     primary_sku_id: Snowflake | MISSING = MISSING
@@ -168,7 +168,7 @@ class Application(Model):
         "owner": User,
         # "team": Team,
         "guild_id": Snowflake,
-        # "guild": Guild,
+        "guild": Guild,
         "primary_sku_id": Snowflake,
         "flags": bitfields.ApplicationFlag,
         "flags_new": bitfields.ApplicationFlag,
