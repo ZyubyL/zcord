@@ -1,0 +1,24 @@
+from zcord.models import Entitlement
+
+DATA = {
+    "id": "1019653849998299136",
+    "sku_id": "1019475255913222144",
+    "application_id": "1019370614521200640",
+    "user_id": "771129655544643584",
+    "promotion_id": None,
+    "type": 8,
+    "deleted": False,
+    "gift_code_flags": 0,
+    "consumed": False,
+    "starts_at": "2022-09-14T17:00:18.704163+00:00",
+    "ends_at": "2022-10-14T17:00:18.704163+00:00",
+    "guild_id": "1015034326372454400",
+    "subscription_id": "1019653835926409216",
+}
+
+
+def test_entitlement_serialization():
+    serialized = Entitlement._from_payload(DATA)
+
+    deserialized = serialized._to_payload()
+    assert deserialized == DATA

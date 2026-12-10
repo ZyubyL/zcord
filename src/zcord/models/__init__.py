@@ -38,6 +38,7 @@ from zcord.models.channel import (
     ThreadMetadata,
 )
 from zcord.models.emoji import Emoji
+from zcord.models.entitlement import Entitlement
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -57,6 +58,7 @@ __all__ = [
     "DefaultReaction",
     "DynamicField",
     "Emoji",
+    "Entitlement",
     "FollowedChannel",
     "ForumTag",
     "InstallParams",
