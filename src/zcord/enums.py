@@ -1110,7 +1110,7 @@ class PromptType(IntEnum):
 
 
 class GuildScheduledEventPrivacyLevel(IntEnum):
-    """[`GuildScheduledEvent`][] privacy levels.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] privacy levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level)
     """
@@ -1120,7 +1120,7 @@ class GuildScheduledEventPrivacyLevel(IntEnum):
 
 
 class GuildScheduledEventEntityType(IntEnum):
-    """[`GuildScheduledEvent`][] entity types.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] entity types.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types)
     """
@@ -1131,7 +1131,7 @@ class GuildScheduledEventEntityType(IntEnum):
 
 
 class GuildScheduledEventStatus(IntEnum):
-    """[`GuildScheduledEvent`][] statuses.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] statuses.
 
     Once this is set to `COMPLETED` or `CANCELED`.
     It can no longer be updated.

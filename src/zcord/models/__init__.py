@@ -55,6 +55,12 @@ from zcord.models.guild import (
     WelcomeScreen,
     WelcomeScreenChannel,
 )
+from zcord.models.guild_scheduled_event import (
+    GuildScheduledEvent,
+    GuildScheduledEventEntityMetadata,
+    GuildScheduledEventRecurrenceRule,
+    GuildScheduledEventRecurrenceRuleNWeekday,
+)
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -82,6 +88,10 @@ __all__ = [
     "GuildMember",
     "GuildOnboarding",
     "GuildPreview",
+    "GuildScheduledEvent",
+    "GuildScheduledEventEntityMetadata",
+    "GuildScheduledEventRecurrenceRule",
+    "GuildScheduledEventRecurrenceRuleNWeekday",
     "GuildWidget",
     "GuildWidgetSettings",
     "InstallParams",

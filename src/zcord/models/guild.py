@@ -262,8 +262,13 @@ class Integration(Model):
     type: Literal["twitch", "youtube", "discord", "guild_subscription"]
     """Integration type."""
 
-    enabled: bool
-    """Whether this integration is enabled."""
+    enabled: bool | MISSING = MISSING
+    """Whether this integration is enabled.
+
+    Notes:
+        Can be [`MISSING`][] when retrieved through \
+        [`AuditLog`][zcord.models.AuditLog].
+    """
 
     syncing: bool | MISSING = MISSING
     """Whether this integration is syncing."""
@@ -303,6 +308,13 @@ class Integration(Model):
     scopes: tuple[str, ...] | MISSING = MISSING
     """The scopes the application has been authorized for."""
 
+    application_id: Snowflake | MISSING = MISSING
+    """The OAuth2 application for Discord integrations.
+
+    Notes:
+        Only present when retrieved through [`AuditLog`][zcord.models.AuditLog].
+    """
+
     _transforms: ClassVar = {
         "id": Snowflake,
         "role_id": Snowflake,
@@ -311,6 +323,7 @@ class Integration(Model):
         "account": IntegrationAccount,
         "synced_at": datetime.fromisoformat,
         "application": IntegrationApplication,
+        "application_id": Snowflake,
     }
 
 
