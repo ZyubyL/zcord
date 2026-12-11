@@ -18,8 +18,13 @@ class GuildScheduledEventRecurrenceRuleNWeekday(Model):
 
     n: Literal[1, 2, 3, 4, 5]
     """The week to reoccur on."""
+
     day: enums.GuildScheduledEventRecurrenceRuleWeekday
     """The day within the week to reoccur on."""
+
+    _transforms: ClassVar = {
+        "day": enums.GuildScheduledEventRecurrenceRuleWeekday,
+    }
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
