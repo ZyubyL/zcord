@@ -893,8 +893,7 @@ class ChannelType(IntEnum):
     GUILD_FORUM = 15
     """Channel that can only contain threads."""
 
-    # TODO: Discord said this is unstable
-    # GUILD_MEDIA = 16
+    GUILD_MEDIA = 16
     """Channel that can only contain threads, similar to `GUILD_FORUM` \
     channels."""
 
@@ -903,7 +902,10 @@ class OverwriteType(IntEnum):
     """[`Overwrite`][zcord.models.Overwrite] types."""
 
     ROLE = 0
+    """Permissions based on a role."""
+
     MEMBER = 1
+    """Permissions for a specific member."""
 
 
 class VideoQualityMode(IntEnum):
@@ -1051,9 +1053,17 @@ class GuildAgeRestrictionLevel(IntEnum):
     """
 
     DEFAULT = 0
+    """Guild is not yet rated by Discord."""
+
     EXPLICIT = 1
+    """Guild has mature content only suitable for users over 18."""
+
     SAFE = 2
+    """Guild is safe for work."""
+
     AGE_RESTRICTED = 3
+    """Guild has mildly mature content that may not be suitable \
+    for users under 18."""
 
 
 class PremiumTier(IntEnum):
@@ -1083,7 +1093,10 @@ class IntegrationExpireBehavior(IntEnum):
     """
 
     REMOVE_ROLE = 0
+    """Remove the subscriber role from the user on expiration."""
+
     KICK = 1
+    """Remove the user from the guild on expiration."""
 
 
 class OnboardingMode(IntEnum):
@@ -1106,7 +1119,10 @@ class PromptType(IntEnum):
     """
 
     MULTIPLE_CHOICE = 0
+    """Prompt offers multiple options to select from."""
+
     DROPDOWN = 1
+    """Prompt offers a dropdown menu to select from."""
 
 
 class GuildScheduledEventPrivacyLevel(IntEnum):
@@ -1126,8 +1142,13 @@ class GuildScheduledEventEntityType(IntEnum):
     """
 
     STAGE_INSTANCE = 1
+    """The scheduled event is in a stage channel."""
+
     VOICE = 2
+    """The scheduled event is in a voice channel."""
+
     EXTERNAL = 3
+    """The scheduled event is somewhere else not associated with Discord."""
 
 
 class GuildScheduledEventStatus(IntEnum):
@@ -1140,9 +1161,16 @@ class GuildScheduledEventStatus(IntEnum):
     """
 
     SCHEDULED = 1
+    """The scheduled event has not started yet."""
+
     ACTIVE = 2
+    """The scheduled event is currently active."""
+
     COMPLETED = 3
+    """The scheduled event has ended."""
+
     CANCELED = 4
+    """The scheduled event was canceled."""
 
 
 class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
@@ -1199,8 +1227,13 @@ class InviteType(IntEnum):
     """
 
     GUILD = 0
+    """Joins the user to a guild."""
+
     GROUP_DM = 1
+    """Joins the user to a GDM."""
+
     FRIEND = 2
+    """Adds the user as a friend."""
 
 
 class InviteTargetType(IntEnum):
@@ -1210,7 +1243,10 @@ class InviteTargetType(IntEnum):
     """
 
     STREAM = 1
+    """The invite is for a stream in a voice channel."""
+
     EMBEDDED_APPLICATION = 2
+    """The invite is for an Activity in a voice channel."""
 
 
 class MessageType(IntEnum):
@@ -1220,42 +1256,157 @@ class MessageType(IntEnum):
     """
 
     DEFAULT = 0
+    """A default message.
+
+    Deletable: True
+    """
+
     RECIPIENT_ADD = 1
+    """A message sent when a user is added to a group DM or thread.
+
+    Deletable: False
+    """
+
     RECIPIENT_REMOVE = 2
+    """A message sent when a user is removed from a group DM or thread.
+
+    Deletable: False
+    """
+
     CALL = 3
+    """A message sent when a user creates a call in a private channel.
+
+    Deletable: False
+    """
+
     CHANNEL_NAME_CHANGE = 4
+    """A message sent when a group DM or thread's name is changed.
+
+    Deletable: False
+    """
+
     CHANNEL_ICON_CHANGE = 5
+    """A message sent when a group DM's icon is changed.
+
+    Deletable: False
+    """
+
     CHANNEL_PINNED_MESSAGE = 6
+    """A message sent when a message is pinned in a channel.
+
+    Deletable: True
+    """
+
     USER_JOIN = 7
+    """A message sent when a user joins a guild.
+
+    Deletable: True
+    """
+
     GUILD_BOOST = 8
+    """A message sent when a user subscribes to (boosts) a guild.
+
+    Deletable: true
+    """
+
     GUILD_BOOST_TIER_1 = 9
+    """A message sent when a user subscribes to (boosts) a guild to tier 1.
+
+    Deletable: True
+    """
+
     GUILD_BOOST_TIER_2 = 10
+    """A message sent when a user subscribes to (boosts) a guild to tier 2.
+
+    Deletable: True
+    """
+
     GUILD_BOOST_TIER_3 = 11
+    """A message sent when a user subscribes to (boosts) a guild to tier 3.
+
+    Deletable: True
+    """
+
     CHANNEL_FOLLOW_ADD = 12
+    """A message sent when a news channel is followed.
+
+    Deletable: True
+    """
+
     GUILD_DISCOVERY_DISQUALIFIED = 14
+    """A message sent when a guild is disqualified from discovery."""
+
     GUILD_DISCOVERY_REQUALIFIED = 15
+    """A message sent when a guild requalifies for discovery."""
+
     GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = 16
+    """A message sent when a guild has failed discovery requirements for a week.
+    """
+
     GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = 17
+    """A message sent when a guild has failed discovery requirements \
+    for 3 weeks."""
+
     THREAD_CREATED = 18
+    """A message sent when a thread is created."""
+
     REPLY = 19
+    """A message sent when a user replies to a message."""
+
     CHAT_INPUT_COMMAND = 20
+    """A message sent when a user uses a slash command."""
+
     THREAD_STARTER_MESSAGE = 21
+    """A message sent when a thread starter message is added to a thread."""
+
     GUILD_INVITE_REMINDER = 22
+    """A message sent to remind users to invite friends to a guild."""
+
     CONTEXT_MENU_COMMAND = 23
+    """A message sent when a user uses a context menu command."""
+
     AUTO_MODERATION_ACTION = 24
+    """A message sent when auto moderation takes an action."""
+
     ROLE_SUBSCRIPTION_PURCHASE = 25
+    """A message sent when a user purchases or renews a role subscription."""
+
     INTERACTION_PREMIUM_UPSELL = 26
+    """A message sent when a user is upsold to a premium interaction."""
+
     STAGE_START = 27
+    """A message sent when a stage channel starts."""
+
     STAGE_END = 28
+    """A message sent when a stage channel ends."""
+
     STAGE_SPEAKER = 29
+    """A message sent when a user starts speaking in a stage channel."""
+
     STAGE_TOPIC = 31
+    """A message sent when a stage channel's topic is changed."""
+
     GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = 32
+    """A message sent when a user purchases an application premium subscription.
+    """
+
     GUILD_INCIDENT_ALERT_MODE_ENABLED = 36
+    """A message sent when a user enabled lockdown for the guild."""
+
     GUILD_INCIDENT_ALERT_MODE_DISABLED = 37
+    """A message sent when a user disables lockdown for the guild."""
+
     GUILD_INCIDENT_REPORT_RAID = 38
+    """A message sent when a user reports a raid for the guild."""
+
     GUILD_INCIDENT_REPORT_FALSE_ALARM = 39
+    """A message sent when a user reports a false alarm for the guild."""
+
     PURCHASE_NOTIFICATION = 44
+    """A message sent when a user purchases a guild product."""
+
     POLL_RESULT = 46
+    """A message sent when a poll is finalized."""
 
 
 class MessageActivityType(IntEnum):
@@ -1265,10 +1416,19 @@ class MessageActivityType(IntEnum):
     """
 
     JOIN = 1
+    """Allows others to join a game with the user."""
+
     SPECTATE = 2
+    """Allows others to spectate a game the user is playing."""
+
     LISTEN = 3
+    """Allows others to listen to a song with the user."""
+
     JOIN_REQUEST = 5
+    """Asks others to invite the user to a game."""
+
     STREAM_REQUEST = 6
+    """Asks others to stream the game."""
 
 
 class MessageReferenceType(IntEnum):
@@ -1341,10 +1501,23 @@ class BaseThemeType(IntEnum):
     """
 
     UNSET = 0
+    """Custom theme base them is not set.
+
+    Notes:
+        This is equivalent to `DARK`.
+    """
+
     DARK = 1
+    """Default Discord dark theme."""
+
     LIGHT = 2
+    """Discord light theme."""
+
     DARKER = 3
+    """Discord darker theme."""
+
     MIDNIGHT = 4
+    """Discord midnight (AMOLED) theme."""
 
 
 class LayoutType(IntEnum):
@@ -1354,6 +1527,7 @@ class LayoutType(IntEnum):
     """
 
     DEFAULT = 1
+    """The default layout type."""
 
 
 class SKUType(IntEnum):
@@ -1405,9 +1579,16 @@ class StickerFormatType(IntEnum):
     """
 
     PNG = 1
+    """PNG."""
+
     APNG = 2
+    """Animated PNG."""
+
     LOTTIE = 3
+    """JSON type."""
+
     GIF = 4
+    """GIF."""
 
 
 class SubscriptionStatus(IntEnum):
