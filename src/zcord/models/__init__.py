@@ -61,6 +61,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEventRecurrenceRule,
     GuildScheduledEventRecurrenceRuleNWeekday,
 )
+from zcord.models.guild_template import GuildTemplate
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -92,6 +93,7 @@ __all__ = [
     "GuildScheduledEventEntityMetadata",
     "GuildScheduledEventRecurrenceRule",
     "GuildScheduledEventRecurrenceRuleNWeekday",
+    "GuildTemplate",
     "GuildWidget",
     "GuildWidgetSettings",
     "InstallParams",
