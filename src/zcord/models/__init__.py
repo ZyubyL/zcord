@@ -87,6 +87,13 @@ from zcord.models.message import (
     RoleSubscriptionData,
     SharedClientTheme,
 )
+from zcord.models.poll import (
+    Poll,
+    PollAnswer,
+    PollAnswerCount,
+    PollMedia,
+    PollResults,
+)
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -151,6 +158,11 @@ __all__ = [
     "OnboardingPrompt",
     "OptionalAuditEntryInfo",
     "Overwrite",
+    "Poll",
+    "PollAnswer",
+    "PollAnswerCount",
+    "PollMedia",
+    "PollResults",
     "PrimaryProfileData",
     "ProfileData",
     "PromptOption",
