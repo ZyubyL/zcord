@@ -21,12 +21,11 @@ DATA = {
 
 
 def test_application_role_connection_metadata_serialization():
-    serialized = ApplicationRoleConnectionMetadata._from_payload(DATA)
-    assert serialized.name_localizations is not MISSING
+    d = ApplicationRoleConnectionMetadata._from_payload(DATA)
+    assert d.name_localizations is not MISSING
     assert (
-        serialized.name_localizations[Locale.VIETNAMESE]
+        d.name_localizations[Locale.VIETNAMESE]
         == DATA["name_localizations"]["vi"]  # ty: ignore[invalid-argument-type, not-subscriptable]
     )
 
-    deserialized = serialized._to_payload()
-    assert deserialized == DATA
+    assert d._to_payload() == DATA

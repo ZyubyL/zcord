@@ -22,13 +22,12 @@ EMOJI = {
 
 
 def test_emoji_serialization_is_unicode_emoji():
-    serialized = Emoji._from_payload(EMOJI)
-    assert isinstance(serialized.user, User)
-    assert serialized.name is not None
-    assert is_unicode_emoji(serialized.name) is False
+    d = Emoji._from_payload(EMOJI)
+    assert isinstance(d.user, User)
+    assert d.name is not None
+    assert is_unicode_emoji(d.name) is False
 
-    deserialized = serialized._to_payload()
-    assert deserialized == EMOJI
+    assert d._to_payload() == EMOJI
 
 
 UNICODE_EMOJI = {
@@ -38,11 +37,10 @@ UNICODE_EMOJI = {
 
 
 def test_unicode_emoji_serialization_to_string():
-    serialized = Emoji._from_payload(UNICODE_EMOJI)
-    assert serialized.to_string() == UNICODE_EMOJI["name"]
+    d = Emoji._from_payload(UNICODE_EMOJI)
+    assert d.to_string() == UNICODE_EMOJI["name"]
 
-    deserialized = serialized._to_payload()
-    assert deserialized == UNICODE_EMOJI
+    assert d._to_payload() == UNICODE_EMOJI
 
 
 CUSTOM_EMOJI = {
@@ -53,9 +51,8 @@ CUSTOM_EMOJI = {
 
 
 def test_custom_emoji_serialization_from_string():
-    serialized = Emoji._from_payload(CUSTOM_EMOJI)
+    d = Emoji._from_payload(CUSTOM_EMOJI)
     emoji = f"<a:{CUSTOM_EMOJI['name']}:{CUSTOM_EMOJI['id']}>"
-    assert Emoji.from_string(emoji) == serialized
+    assert Emoji.from_string(emoji) == d
 
-    deserialized = serialized._to_payload()
-    assert deserialized == CUSTOM_EMOJI
+    assert d._to_payload() == CUSTOM_EMOJI

@@ -18,7 +18,5 @@ DATA = {
 
 
 def test_entitlement_serialization():
-    serialized = Entitlement._from_payload(DATA)
-
-    deserialized = serialized._to_payload()
-    assert deserialized == DATA
+    d = Entitlement._from_payload(DATA)
+    assert d._to_payload() == DATA

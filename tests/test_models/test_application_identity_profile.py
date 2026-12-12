@@ -46,11 +46,11 @@ DATA = {
 
 
 def test_appliction_identity_profile_serialization():
-    serialized = ApplicationIdentityProfile._from_payload(DATA)
-    assert serialized.data is not None
-    assert serialized.data.dynamic is not MISSING
+    d = ApplicationIdentityProfile._from_payload(DATA)
+    assert d.data is not None
+    assert d.data.dynamic is not MISSING
 
-    for dynamic in serialized.data.dynamic:
+    for dynamic in d.data.dynamic:
         match dynamic.type:
             case DynamicFieldType.MEDIA:
                 assert isinstance(dynamic.value, Media)
@@ -59,5 +59,4 @@ def test_appliction_identity_profile_serialization():
             case DynamicFieldType.STRING:
                 assert isinstance(dynamic.value, str)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == DATA
+    assert d._to_payload() == DATA

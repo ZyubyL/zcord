@@ -34,10 +34,9 @@ GUILD_PREVIEW = {
 
 
 def test_guild_preview_serialization():
-    serialized = GuildPreview._from_payload(GUILD_PREVIEW)
+    d = GuildPreview._from_payload(GUILD_PREVIEW)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_PREVIEW
+    assert d._to_payload() == GUILD_PREVIEW
 
 
 GUILD = {
@@ -87,10 +86,9 @@ GUILD = {
 
 
 def test_guild_serialization():
-    serialized = Guild._from_payload(GUILD)
+    d = Guild._from_payload(GUILD)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD
+    assert d._to_payload() == GUILD
 
 
 GUILD_WIDGET = {
@@ -116,10 +114,9 @@ GUILD_WIDGET = {
 
 
 def test_guild_widget_serialization():
-    serialized = GuildWidget._from_payload(GUILD_WIDGET)
+    d = GuildWidget._from_payload(GUILD_WIDGET)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_WIDGET
+    assert d._to_payload() == GUILD_WIDGET
 
 
 BAN = {
@@ -135,10 +132,9 @@ BAN = {
 
 
 def test_ban_serialization():
-    serialized = Ban._from_payload(BAN)
+    d = Ban._from_payload(BAN)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == BAN
+    assert d._to_payload() == BAN
 
 
 WELCOME_SCREEN = {
@@ -183,13 +179,12 @@ WELCOME_SCREEN = {
 
 
 def test_welcome_screen_serialization():
-    serialized = WelcomeScreen._from_payload(WELCOME_SCREEN)
-    assert isinstance(serialized.welcome_channels, tuple)
-    for channel in serialized.welcome_channels:
+    d = WelcomeScreen._from_payload(WELCOME_SCREEN)
+    assert isinstance(d.welcome_channels, tuple)
+    for channel in d.welcome_channels:
         assert isinstance(channel, WelcomeScreenChannel)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == WELCOME_SCREEN
+    assert d._to_payload() == WELCOME_SCREEN
 
 
 GUILD_ONBOARDING = {
@@ -240,10 +235,9 @@ GUILD_ONBOARDING = {
 
 
 def test_guild_onboarding_serialization():
-    serialized = GuildOnboarding._from_payload(GUILD_ONBOARDING)
-    assert isinstance(serialized.prompts, tuple)
-    for prompt in serialized.prompts:
+    d = GuildOnboarding._from_payload(GUILD_ONBOARDING)
+    assert isinstance(d.prompts, tuple)
+    for prompt in d.prompts:
         assert isinstance(prompt.options, tuple)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_ONBOARDING
+    assert d._to_payload() == GUILD_ONBOARDING

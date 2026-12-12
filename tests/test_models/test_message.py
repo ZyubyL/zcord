@@ -50,14 +50,13 @@ MESSAGE = {
 
 
 def test_message_serialization():
-    serialized = Message._from_payload(MESSAGE)
-    assert isinstance(serialized.reactions, tuple)
-    for reaction in serialized.reactions:
+    d = Message._from_payload(MESSAGE)
+    assert isinstance(d.reactions, tuple)
+    for reaction in d.reactions:
         assert isinstance(reaction.emoji, Emoji)
         assert isinstance(reaction.count_details, ReactionCountDetails)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == MESSAGE
+    assert d._to_payload() == MESSAGE
 
 
 CROSSPOSTED_MESSAGE = {
@@ -94,9 +93,8 @@ CROSSPOSTED_MESSAGE = {
 
 
 def test_crossposted_message_serialization():
-    serialized = Message._from_payload(CROSSPOSTED_MESSAGE)
-    assert isinstance(serialized.message_reference, MessageReference)
-    assert serialized.message_reference.type == MessageReferenceType.DEFAULT
+    d = Message._from_payload(CROSSPOSTED_MESSAGE)
+    assert isinstance(d.message_reference, MessageReference)
+    assert d.message_reference.type == MessageReferenceType.DEFAULT
 
-    deserialized = serialized._to_payload()
-    assert deserialized == CROSSPOSTED_MESSAGE
+    assert d._to_payload() == CROSSPOSTED_MESSAGE

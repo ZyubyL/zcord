@@ -30,13 +30,12 @@ POLL = {
 
 
 def test_poll_serialization():
-    serialized = Poll._from_payload(POLL)
-    assert isinstance(serialized.question, PollMedia)
-    assert isinstance(serialized.answers, tuple)
-    for answer in serialized.answers:
+    d = Poll._from_payload(POLL)
+    assert isinstance(d.question, PollMedia)
+    assert isinstance(d.answers, tuple)
+    for answer in d.answers:
         assert isinstance(answer, PollAnswer)
         assert isinstance(answer.poll_media, PollMedia)
-    assert isinstance(serialized.results, PollResults)
+    assert isinstance(d.results, PollResults)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == POLL
+    assert d._to_payload() == POLL

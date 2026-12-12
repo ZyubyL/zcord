@@ -35,7 +35,6 @@ SCHEDULED_EVENT = {
 
 
 def test_guild_scheduled_event_serialization():
-    serialized = GuildScheduledEvent._from_payload(SCHEDULED_EVENT)
+    d = GuildScheduledEvent._from_payload(SCHEDULED_EVENT)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == SCHEDULED_EVENT
+    assert d._to_payload() == SCHEDULED_EVENT

@@ -16,7 +16,6 @@ LOBBY = {
 
 
 def test_lobby_serialization():
-    serialized = Lobby._from_payload(LOBBY)
+    d = Lobby._from_payload(LOBBY)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == LOBBY
+    assert d._to_payload() == LOBBY

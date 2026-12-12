@@ -34,9 +34,8 @@ DATA = {
 
 
 def test_auto_moderation_serialization():
-    serialized = AutoModerationRule._from_payload(DATA)
-    for action in serialized.actions:
+    d = AutoModerationRule._from_payload(DATA)
+    for action in d.actions:
         assert isinstance(action, AutoModerationAction)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == DATA
+    assert d._to_payload() == DATA

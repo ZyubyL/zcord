@@ -19,11 +19,10 @@ GUILD_CATEGORY_CHANNEL = {
 
 
 def test_category_channel_serialization():
-    serialized = Channel._from_payload(GUILD_CATEGORY_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_CATEGORY
+    d = Channel._from_payload(GUILD_CATEGORY_CHANNEL)
+    assert d.type == ChannelType.GUILD_CATEGORY
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_CATEGORY_CHANNEL
+    assert d._to_payload() == GUILD_CATEGORY_CHANNEL
 
 
 GUILD_TEXT_CHANNEL = {
@@ -46,11 +45,10 @@ GUILD_TEXT_CHANNEL = {
 
 
 def test_guild_text_channel_serialization():
-    serialized = Channel._from_payload(GUILD_TEXT_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_TEXT
+    d = Channel._from_payload(GUILD_TEXT_CHANNEL)
+    assert d.type == ChannelType.GUILD_TEXT
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_TEXT_CHANNEL
+    assert d._to_payload() == GUILD_TEXT_CHANNEL
 
 
 GUILD_ANNOUCEMENT_CHANNEL = {
@@ -72,11 +70,10 @@ GUILD_ANNOUCEMENT_CHANNEL = {
 
 
 def test_guild_news_channel_serialization():
-    serialized = Channel._from_payload(GUILD_ANNOUCEMENT_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_ANNOUNCEMENT
+    d = Channel._from_payload(GUILD_ANNOUCEMENT_CHANNEL)
+    assert d.type == ChannelType.GUILD_ANNOUNCEMENT
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_ANNOUCEMENT_CHANNEL
+    assert d._to_payload() == GUILD_ANNOUCEMENT_CHANNEL
 
 
 GUILD_VOICE_CHANNEL = {
@@ -98,11 +95,10 @@ GUILD_VOICE_CHANNEL = {
 
 
 def test_guild_voice_channel_serialization():
-    serialized = Channel._from_payload(GUILD_VOICE_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_VOICE
+    d = Channel._from_payload(GUILD_VOICE_CHANNEL)
+    assert d.type == ChannelType.GUILD_VOICE
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_VOICE_CHANNEL
+    assert d._to_payload() == GUILD_VOICE_CHANNEL
 
 
 GUILD_STAGE_CHANNEL = {
@@ -125,11 +121,10 @@ GUILD_STAGE_CHANNEL = {
 
 
 def test_guild_stage_channel_serialization():
-    serialized = Channel._from_payload(GUILD_STAGE_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_STAGE_VOICE
+    d = Channel._from_payload(GUILD_STAGE_CHANNEL)
+    assert d.type == ChannelType.GUILD_STAGE_VOICE
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_STAGE_CHANNEL
+    assert d._to_payload() == GUILD_STAGE_CHANNEL
 
 
 GUILD_FORUM_CHANNEL = {
@@ -166,15 +161,14 @@ GUILD_FORUM_CHANNEL = {
 
 
 def test_guild_forum_serialization():
-    serialized = Channel._from_payload(GUILD_FORUM_CHANNEL)
-    assert serialized.type == ChannelType.GUILD_FORUM
-    assert isinstance(serialized.available_tags, tuple)
-    for tag in serialized.available_tags:
+    d = Channel._from_payload(GUILD_FORUM_CHANNEL)
+    assert d.type == ChannelType.GUILD_FORUM
+    assert isinstance(d.available_tags, tuple)
+    for tag in d.available_tags:
         assert isinstance(tag, ForumTag)
-    assert isinstance(serialized.default_reaction_emoji, DefaultReaction)
+    assert isinstance(d.default_reaction_emoji, DefaultReaction)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GUILD_FORUM_CHANNEL
+    assert d._to_payload() == GUILD_FORUM_CHANNEL
 
 
 DM_CHANNEL = {
@@ -200,14 +194,10 @@ DM_CHANNEL = {
 
 
 def test_dm_channel_serialization():
-    serialized = Channel._from_payload(DM_CHANNEL)
-    assert serialized.type == ChannelType.DM
-    # assert isinstance(serialized.recipients, tuple)
-    # for user in serialized.recipients:
-    #     assert isinstance(user, User)
+    d = Channel._from_payload(DM_CHANNEL)
+    assert d.type == ChannelType.DM
 
-    deserialized = serialized._to_payload()
-    assert deserialized == DM_CHANNEL
+    assert d._to_payload() == DM_CHANNEL
 
 
 GDM_CHANNEL = {
@@ -248,14 +238,10 @@ GDM_CHANNEL = {
 
 
 def test_gdm_channel_serialization():
-    serialized = Channel._from_payload(GDM_CHANNEL)
-    assert serialized.type == ChannelType.GROUP_DM
-    # assert isinstance(serialized.recipients, tuple)
-    # for user in serialized.recipients:
-    #     assert isinstance(user, User)
+    d = Channel._from_payload(GDM_CHANNEL)
+    assert d.type == ChannelType.GROUP_DM
 
-    deserialized = serialized._to_payload()
-    assert deserialized == GDM_CHANNEL
+    assert d._to_payload() == GDM_CHANNEL
 
 
 THREAD = {
@@ -281,9 +267,8 @@ THREAD = {
 
 
 def test_thread_serialization():
-    serialized = Channel._from_payload(THREAD)
-    assert serialized.type == ChannelType.PUBLIC_THREAD
-    assert isinstance(serialized.thread_metadata, ThreadMetadata)
+    d = Channel._from_payload(THREAD)
+    assert d.type == ChannelType.PUBLIC_THREAD
+    assert isinstance(d.thread_metadata, ThreadMetadata)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == THREAD
+    assert d._to_payload() == THREAD

@@ -65,9 +65,8 @@ DATA = {
 
 
 def test_application_serialize():
-    serialized = Application._from_payload(DATA)
-    assert serialized.integration_types_config is not MISSING
-    assert isinstance(serialized.owner, User)
+    d = Application._from_payload(DATA)
+    assert d.integration_types_config is not MISSING
+    assert isinstance(d.owner, User)
 
-    deserialized = serialized._to_payload()
-    assert deserialized == DATA
+    assert d._to_payload() == DATA
