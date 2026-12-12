@@ -10,6 +10,7 @@ from zcord.models.application import Application
 from zcord.models.base import Model
 from zcord.models.channel import Channel
 from zcord.models.emoji import Emoji
+from zcord.models.poll import Poll
 from zcord.snowflake import Snowflake
 
 
@@ -688,8 +689,7 @@ class Message(Model):
     """Data for users, members, channels, and roles referenced in this message.
     """
 
-    # poll: Poll | MISSING = MISSING
-    poll: Any = MISSING
+    poll: Poll | MISSING = MISSING
     """A poll."""
 
     call: MessageCall | MISSING = MISSING
@@ -732,7 +732,7 @@ class Message(Model):
         # "stickers": Sticker,
         "role_subscription_data": RoleSubscriptionData,
         # "resolved": ResolvedData,
-        # "poll": Poll,
+        "poll": Poll,
         "call": MessageCall,
         "shared_client_theme": SharedClientTheme,
         # "actor": User,

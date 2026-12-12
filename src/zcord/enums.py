@@ -1472,14 +1472,14 @@ class EmbedType(StrEnum):
     """Link embed."""
 
     POLL_RESULT = "poll_result"
-    """[`Poll`][] result embed."""
+    """[`Poll`][zcord.models.Poll] result embed."""
 
     COMPONENTS = "components"
     """Link preview built from Discord components."""
 
 
 class AllowedMentionType(StrEnum):
-    """[`AllowMention`][] types.
+    """[`AllowedMention`][] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#allowed-mentions-object-allowed-mention-types)
     """
@@ -1521,7 +1521,7 @@ class BaseThemeType(IntEnum):
 
 
 class LayoutType(IntEnum):
-    """[`Poll`][] layout types.
+    """[`Poll`][zcord.models.Poll] layout types.
 
     [Official docs](https://docs.discord.com/developers/resources/poll#layout-type)
     """
