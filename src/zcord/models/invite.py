@@ -1,0 +1,136 @@
+"""https://docs.discord.com/developers/resources/invite"""
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Any, ClassVar
+from warnings import deprecated
+
+from src.zcord.models.guild import GuildMember
+from zcord import bitfields, enums
+from zcord.missing import MISSING
+from zcord.models.application import Application
+from zcord.models.base import Model
+from zcord.models.channel import Channel
+from zcord.models.guild import Guild
+from zcord.models.guild_scheduled_event import GuildScheduledEvent
+
+
+@deprecated("Discord has deprecated InviteStageInstance")
+@dataclass(frozen=True, slots=True, kw_only=True)
+class InviteStageInstance(Model):
+    """
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-stage-instance-object-invite-stage-instance-structure)
+    """
+
+    members: tuple[GuildMember, ...]
+    """The members speaking in the Stage."""
+
+    participant_count: int
+    """The number of users in the Stage."""
+
+    speaker_count: int
+    """The number of users speaking in the Stage."""
+
+    topic: str
+    """The topic of the Stage instance."""
+
+    _transforms: ClassVar = {
+        "members": GuildMember,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class InviteMetadata(Model):
+    """Extra information about an invite, will extend the invite object.
+
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-metadata-object-invite-metadata-structure)
+    """
+
+    uses: int
+    """Number of times this invite has been used."""
+
+    max_uses: int
+    """Max number of times this invite can be used."""
+
+    max_age: int
+    """Duration (in seconds) after which the invite expires."""
+
+    temporary: bool
+    """Whether this invite only grants temporary membership."""
+
+    created_at: datetime
+    """When this invite was created."""
+
+    _transforms: ClassVar = {
+        "created_at": datetime.fromisoformat,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class Invite(Model):
+    """Represents a code that when used, \
+    adds a user to a guild or group DM channel.
+
+    [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-structure)
+    """
+
+    type: enums.InviteType
+    """The type of invite."""
+
+    code: str
+    """The invite code (unique ID)."""
+
+    guild: Guild | MISSING = MISSING
+    """The guild this invite is for."""
+
+    channel: Channel | None = None
+    """The channel this invite is for."""
+
+    # inviter: User | MISSING = MISSING
+    inviter: Any = MISSING
+    """The user who created the invite."""
+
+    target_type: enums.InviteTargetType | MISSING = MISSING
+    """The type of target for this voice channel invite."""
+
+    # target_user: User | MISSING = MISSING
+    target_user: Any = MISSING
+    """The user whose stream to display for this voice channel stream invite."""
+
+    target_application: Application | MISSING = MISSING
+    """The embedded application to open for this voice channel \
+    embedded application invite."""
+
+    approximate_presence_count: int | MISSING = MISSING
+    """Approximate count of online members."""
+
+    approximate_member_count: int | MISSING = MISSING
+    """Approximate count of total members."""
+
+    expires_at: datetime | None = None
+    """The expiration date of this invite."""
+
+    guild_scheduled_event: GuildScheduledEvent | MISSING = MISSING
+    """Guild scheduled event data, only included if `guild_scheduled_event_id` \
+    contains a valid guild scheduled event id."""
+
+    flags: bitfields.GuildInviteFlag
+    """Guild invite flags for guild invites."""
+
+    # roles: tuple[Role, ...] | MISSING = MISSING
+    roles: Any = MISSING
+    """The roles assigned to the user upon accepting the invite."""
+
+    _transforms: ClassVar = {
+        "type": enums.InviteType,
+        "guild": Guild,
+        "channel": Channel,
+        # "inviter": User,
+        "target_type": enums.InviteTargetType,
+        # "target_user": User,
+        "target_application": Application,
+        "expires_at": datetime.fromisoformat,
+        "guild_scheduled_event": GuildScheduledEvent,
+        "flags": bitfields.GuildInviteFlag,
+        # "roles": Role,
+    }

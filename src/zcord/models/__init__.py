@@ -62,6 +62,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEventRecurrenceRuleNWeekday,
 )
 from zcord.models.guild_template import GuildTemplate
+from zcord.models.invite import Invite, InviteMetadata, InviteStageInstance  # ty: ignore[deprecated]
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -100,6 +101,9 @@ __all__ = [
     "Integration",
     "IntegrationAccount",
     "IntegrationApplication",
+    "Invite",
+    "InviteMetadata",
+    "InviteStageInstance",
     "Media",
     "OnboardingPrompt",
     "OptionalAuditEntryInfo",
