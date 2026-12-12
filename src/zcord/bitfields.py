@@ -336,7 +336,7 @@ class GuildInviteFlag(IntFlag):
 
 
 class LobbyMemberFlag(IntFlag):
-    """[`LobbyMember`][] bitflags.
+    """[`LobbyMember`][zcord.models.LobbyMessage] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/lobby#lobby-member-object-lobby-member-flags)
     """
@@ -346,7 +346,7 @@ class LobbyMemberFlag(IntFlag):
 
 
 class MessageFlag(IntFlag):
-    """[`Message`][] bitflags.
+    """[`Message`][zcord.models.Message] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-flags)
     """
@@ -399,7 +399,7 @@ class MessageFlag(IntFlag):
 
 
 class EmbedFlag(IntFlag):
-    """[`Embed`][] bitflags.
+    """[`Embed`][zcord.models.Embed] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-flags)
     """
@@ -420,7 +420,7 @@ class EmbedFlag(IntFlag):
 
 
 class EmbedMediaFlag(IntFlag):
-    """[`Embed`][] media bitflags.
+    """[`Embed`][zcord.models.Embed] media bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-media-flags)
     """

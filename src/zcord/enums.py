@@ -1250,7 +1250,7 @@ class InviteTargetType(IntEnum):
 
 
 class MessageType(IntEnum):
-    """[`Message`][] types.
+    """[`Message`][zcord.models.Message] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-types)
     """
@@ -1410,7 +1410,7 @@ class MessageType(IntEnum):
 
 
 class MessageActivityType(IntEnum):
-    """[`MessageActivity`][] types.
+    """[`MessageActivity`][zcord.models.MessageActivity] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-activity-types)
     """
@@ -1432,7 +1432,7 @@ class MessageActivityType(IntEnum):
 
 
 class MessageReferenceType(IntEnum):
-    """[`MessageReference`][] types.
+    """[`MessageReference`][zcord.models.MessageReference] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-reference-types)
     """
@@ -1445,7 +1445,7 @@ class MessageReferenceType(IntEnum):
 
 
 class EmbedType(StrEnum):
-    """[`Embed`][] types.
+    """[`Embed`][zcord.models.Embed] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-types)
     """
@@ -1495,7 +1495,7 @@ class AllowedMentionType(StrEnum):
 
 
 class BaseThemeType(IntEnum):
-    """[`SharedClientTheme`][] base theme types.
+    """[`SharedClientTheme`][zcord.models.SharedClientTheme] base theme types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#base-theme-types)
     """
@@ -2056,3 +2056,25 @@ class WebhookEventBodyType(StrEnum):
 class OptionalAuditEntryInfoType(StrEnum):
     ROLE = "0"
     MEMBER = "1"
+
+
+class InteractionType(IntEnum):
+    """[`Interaction`][] types.
+
+    [Official docs](https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-object-interaction-type)
+    """
+
+    PING = 1
+    """Discord is pinging the application """
+
+    APPLICATION_COMMAND = 2
+    """User uses an application command"""
+
+    MESSAGE_COMPONENT = 3
+    """User triggers a message component"""
+
+    APPLICATION_COMMAND_AUTOCOMPLETE = 4
+    """User is requesting an application command option to be auto-completed"""
+
+    MODAL_SUBMIT = 5
+    """User submits a modal"""
