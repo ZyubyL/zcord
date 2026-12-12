@@ -1550,10 +1550,13 @@ class SkuType(IntEnum):
 
 
 class PrivacyLevel(IntEnum):
-    """[`StageInstance`][] privacy levels.
+    """[`StageInstance`][zcord.models.StageInstance] privacy levels.
 
     [Official docs](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level)
     """
+
+    PUBLIC = 1
+    """The Stage instance is visible publicly. (deprecated)"""
 
     GUILD_ONLY = 2
     """The Stage instance is visible to only guild members."""

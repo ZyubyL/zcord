@@ -96,6 +96,7 @@ from zcord.models.poll import (
 )
 from zcord.models.sku import Sku
 from zcord.models.soundboard import SoundboardSound
+from zcord.models.stage_instance import StageInstance
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -174,6 +175,7 @@ __all__ = [
     "SharedClientTheme",
     "Sku",
     "SoundboardSound",
+    "StageInstance",
     "ThreadMember",
     "ThreadMetadata",
     "TriggerMetadata",
