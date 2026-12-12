@@ -1530,8 +1530,8 @@ class LayoutType(IntEnum):
     """The default layout type."""
 
 
-class SKUType(IntEnum):
-    """[`SKU`][] types.
+class SkuType(IntEnum):
+    """[`Sku`][zcord.models.Sku] types.
 
     [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-types)
     """

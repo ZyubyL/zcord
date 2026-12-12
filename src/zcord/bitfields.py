@@ -459,8 +459,8 @@ class AttachmentFlag(IntFlag):
     by Discord's content scanning."""
 
 
-class SKUFlag(IntFlag):
-    """[`SKU`][] bitflags.
+class SkuFlag(IntFlag):
+    """[`Sku`][zcord.models.Sku] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-flags)
     """
