@@ -63,6 +63,7 @@ from zcord.models.guild_scheduled_event import (
 )
 from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import Invite, InviteMetadata, InviteStageInstance  # ty: ignore[deprecated]
+from zcord.models.lobby import Lobby, LobbyMember
 from zcord.models.user import AvatarDecorationData, User
 
 __all__ = [
@@ -104,6 +105,8 @@ __all__ = [
     "Invite",
     "InviteMetadata",
     "InviteStageInstance",
+    "Lobby",
+    "LobbyMember",
     "Media",
     "OnboardingPrompt",
     "OptionalAuditEntryInfo",

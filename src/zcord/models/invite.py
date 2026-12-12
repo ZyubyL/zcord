@@ -5,13 +5,12 @@ from datetime import datetime
 from typing import Any, ClassVar
 from warnings import deprecated
 
-from src.zcord.models.guild import GuildMember
 from zcord import bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.application import Application
 from zcord.models.base import Model
 from zcord.models.channel import Channel
-from zcord.models.guild import Guild
+from zcord.models.guild import Guild, GuildMember
 from zcord.models.guild_scheduled_event import GuildScheduledEvent
 
 
