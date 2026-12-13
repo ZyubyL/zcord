@@ -2081,3 +2081,13 @@ class InteractionType(IntEnum):
 
     MODAL_SUBMIT = 5
     """User submits a modal"""
+
+
+class MembershipState(IntEnum):
+    """[`TeamMember`][zcord.models.TeamMember] membership states.
+
+    [Official docs](https://docs.discord.com/developers/topics/teams#data-models-membership-state-enum)
+    """
+
+    INVITED = 1
+    ACCEPTED = 2

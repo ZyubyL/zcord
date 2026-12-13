@@ -1,12 +1,13 @@
 """https://docs.discord.com/developers/resources/application"""
 
 from dataclasses import dataclass
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from zcord import bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.models.guild import Guild
+from zcord.models.team import Team
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -84,8 +85,7 @@ class Application(Model):
     """Hex encoded key for verification in interactions \
     and the GameSDK's GetTicket"""
 
-    # team: Team | None = None
-    team: Any | None = None
+    team: Team | None = None
     """If the app belongs to a team, \
     this will be a list of the members of that team."""
 
@@ -166,7 +166,7 @@ class Application(Model):
         "id": Snowflake,
         "bot": User,
         "owner": User,
-        # "team": Team,
+        "team": Team,
         "guild_id": Snowflake,
         "guild": Guild,
         "primary_sku_id": Snowflake,

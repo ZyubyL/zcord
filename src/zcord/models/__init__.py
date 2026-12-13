@@ -99,6 +99,7 @@ from zcord.models.soundboard import SoundboardSound
 from zcord.models.stage_instance import StageInstance
 from zcord.models.sticker import Sticker, StickerItem, StickerPack
 from zcord.models.subscription import Subscription
+from zcord.models.team import Team, TeamMember
 from zcord.models.user import (
     ApplicationRoleConnection,
     AvatarDecorationData,
@@ -196,6 +197,8 @@ __all__ = [
     "StickerItem",
     "StickerPack",
     "Subscription",
+    "Team",
+    "TeamMember",
     "ThreadMember",
     "ThreadMetadata",
     "TriggerMetadata",
