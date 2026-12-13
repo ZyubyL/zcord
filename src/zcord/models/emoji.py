@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, ClassVar
 
 import regex
 
+from zcord import _cdn
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
@@ -113,3 +114,27 @@ class Emoji(Model):
         if emoji is not None:
             return emoji
         raise ValueError(f"{self!r} is not a valid emoji")
+
+    def url(
+        self, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The emoji URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096. Default to 4096.
+
+        Returns:
+            - [`None`][] if the emoji doesn't have id (unicode emoji or partial)
+            - Emoji CDN URL otherwise.
+        """
+        if self.id is None:
+            return None
+        return _cdn.custom_emoji(
+            emoji_id=self.id,
+            ext=".gif" if self.animated is True else ext,
+            size=size,
+        )
