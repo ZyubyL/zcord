@@ -181,6 +181,18 @@ class Permission(IntFlag):
     """Allows bypassing slowmode restrictions."""
 
 
+class RoleFlag(IntFlag):
+    """[`Role`][zcord.models.Role] bitflags.
+
+    [Official docs](https://docs.discord.com/developers/topics/permissions#role-object-role-flags)
+    """
+
+    NONE = 0
+
+    IN_PROMPT = 1 << 0
+    """Role can be selected by members in an onboarding prompt."""
+
+
 class ApplicationFlag(IntFlag):
     """[`Application`][zcord.models.Applicationn] bitflags.
 

@@ -9,6 +9,7 @@ from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.channel import Channel, ThreadMember
 from zcord.models.emoji import Emoji
+from zcord.models.role import Role
 from zcord.models.sticker import Sticker
 from zcord.models.user import (
     AvatarDecorationData,
@@ -560,8 +561,7 @@ class Guild(Model):
     explicit_content_filter: enums.ExplicitContentFilterLevel
     """Explicit content filter level of the guild."""
 
-    # roles: tuple[Role, ...]
-    roles: Any
+    roles: tuple[Role, ...]
     """Roles in the guild."""
 
     emojis: tuple[Emoji, ...]
@@ -658,7 +658,7 @@ class Guild(Model):
         "verification_level": enums.VerificationLevel,
         "default_message_notifications": enums.DefaultMessageNotificationLevel,
         "explicit_content_filter": enums.ExplicitContentFilterLevel,
-        # "roles": Role,
+        "roles": Role,
         "emojis": Emoji,
         "mfa_level": enums.MFALevel,
         "application_id": Snowflake,

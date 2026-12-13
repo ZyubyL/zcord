@@ -85,7 +85,7 @@ class Application(Model):
     """Hex encoded key for verification in interactions \
     and the GameSDK's GetTicket"""
 
-    team: Team | None = None
+    team: Team | None | MISSING = MISSING
     """If the app belongs to a team, \
     this will be a list of the members of that team."""
 
@@ -106,6 +106,9 @@ class Application(Model):
 
     cover_image: str | MISSING = MISSING
     """App's default rich presence invite cover image hash."""
+
+    flags: bitfields.ApplicationFlag | MISSING = MISSING
+    """*(Deprecated)* App's public flags."""
 
     flags_new: bitfields.ApplicationFlag | MISSING = MISSING
     """App's public flags."""
@@ -178,9 +181,6 @@ class Application(Model):
     }
 
     def _check_after(self, payload: Payload) -> Payload:
-        payload["flags_new"] = str(payload["flags_new"])
+        if payload.get("flags_new") is not None:
+            payload["flags_new"] = str(payload["flags_new"])
         return payload
-
-    @property
-    def flags(self) -> bitfields.ApplicationFlag | MISSING:
-        return self.flags_new

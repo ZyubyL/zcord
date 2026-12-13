@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar
+from typing import ClassVar
 from warnings import deprecated
 
 from zcord import bitfields, enums
@@ -12,6 +12,7 @@ from zcord.models.base import Model
 from zcord.models.channel import Channel
 from zcord.models.guild import Guild, GuildMember
 from zcord.models.guild_scheduled_event import GuildScheduledEvent
+from zcord.models.role import Role
 from zcord.models.user import User
 
 
@@ -115,8 +116,7 @@ class Invite(Model):
     flags: bitfields.GuildInviteFlag
     """Guild invite flags for guild invites."""
 
-    # roles: tuple[Role, ...] | MISSING = MISSING
-    roles: Any = MISSING
+    roles: tuple[Role, ...] | MISSING = MISSING
     """The roles assigned to the user upon accepting the invite."""
 
     _transforms: ClassVar = {
@@ -130,5 +130,5 @@ class Invite(Model):
         "expires_at": datetime.fromisoformat,
         "guild_scheduled_event": GuildScheduledEvent,
         "flags": bitfields.GuildInviteFlag,
-        # "roles": Role,
+        "roles": Role,
     }
