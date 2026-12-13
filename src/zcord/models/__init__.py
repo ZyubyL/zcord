@@ -108,6 +108,7 @@ from zcord.models.user import (
     User,
     UserPrimaryGuild,
 )
+from zcord.models.voice import VoiceState
 
 __all__ = [
     "ActionMetadata",
@@ -199,6 +200,7 @@ __all__ = [
     "TriggerMetadata",
     "User",
     "UserPrimaryGuild",
+    "VoiceState",
     "WelcomeScreen",
     "WelcomeScreenChannel",
 ]
