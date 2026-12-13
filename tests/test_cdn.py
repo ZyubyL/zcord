@@ -1,0 +1,58 @@
+import pytest
+
+from zcord import _cdn
+
+
+@pytest.mark.parametrize(
+    ("asset_hash", "ext", "size", "expected_ext", "expected_size"),
+    [
+        pytest.param(
+            "a_abc",
+            ".webp",
+            128,
+            ".webp",
+            128,
+            id="everything-preserved",
+        ),
+        pytest.param(
+            "a_abc",
+            None,
+            None,
+            ".gif",
+            4096,
+            id="animated-none-none-to-gif-4096",
+        ),
+        pytest.param(
+            "abc",
+            None,
+            None,
+            ".png",
+            4096,
+            id="static-none-none-to-png-4096",
+        ),
+        pytest.param(
+            "abc",
+            "gif",
+            256,
+            ".gif",
+            256,
+            id="auto-insert-leading-dot-to-ext",
+        ),
+    ],
+)
+def test_cdn(asset_hash, ext, size, expected_ext, expected_size):
+    if size:
+        guild_icon = _cdn.guild_icon(
+            guild_id=1, asset_hash=asset_hash, ext=ext, size=size
+        )
+    else:
+        guild_icon = _cdn.guild_icon(guild_id=1, asset_hash=asset_hash, ext=ext)
+    assert expected_ext in guild_icon
+    assert f"size={expected_size}" in guild_icon
+
+
+def test_cdn_guards():
+    with pytest.raises(ValueError, match=r"ext must be one of.*found '\.no'"):
+        _cdn.guild_icon(guild_id=1, asset_hash="a_abc", ext="no")
+    with pytest.raises(ValueError, match=r"size must be one of.*found '67'"):
+        _cdn.guild_icon(guild_id=1, asset_hash="a_abc", size=67)  # ty: ignore[invalid-argument-type]
