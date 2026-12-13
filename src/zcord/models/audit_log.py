@@ -11,6 +11,7 @@ from zcord.models.channel import Channel
 from zcord.models.guild import Integration
 from zcord.models.guild_scheduled_event import GuildScheduledEvent
 from zcord.models.user import User
+from zcord.models.webhook import Webhook
 from zcord.snowflake import Snowflake
 
 
@@ -149,7 +150,7 @@ class AuditLog(Model):
     users: tuple[User, ...]
     """List of users referenced in the audit log."""
 
-    # webhooks: tuple[Webhook, ...]
+    webhooks: tuple[Webhook, ...]
     """List of webhooks referenced in the audit log."""
 
     _transforms: ClassVar = {
@@ -160,5 +161,5 @@ class AuditLog(Model):
         "integrations": Integration,
         "threads": Channel,
         "users": User,
-        # "webhooks": Webhook,
+        "webhooks": Webhook,
     }

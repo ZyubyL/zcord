@@ -487,14 +487,14 @@ class GuildPreview(Model):
     description: str | None = None
     """The description for the guild."""
 
-    # stickers: tuple[Sticker, ...]
+    stickers: tuple[Sticker, ...]
     stickers: Any
     """Custom guild stickers."""
 
     _transforms: ClassVar = {
         "id": Snowflake,
         "emojis": Emoji,
-        # "stickers": Sticker,
+        "stickers": Sticker,
     }
 
 

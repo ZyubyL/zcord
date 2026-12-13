@@ -11,7 +11,7 @@ from zcord.models.base import Model
 from zcord.models.channel import Channel
 from zcord.models.emoji import Emoji
 from zcord.models.poll import Poll
-from zcord.models.sticker import StickerItem
+from zcord.models.sticker import Sticker, StickerItem
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -666,8 +666,7 @@ class Message(Model):
     """Sent if the message contains stickers."""
 
     # WARN: deprecated in favor of sticker_items
-    # stickers: tuple[Sticker, ...] | MISSING = MISSING
-    stickers: Any = MISSING
+    stickers: tuple[Sticker, ...] | MISSING = MISSING
     """The stickers sent with the message."""
 
     position: int | MISSING = MISSING
@@ -724,7 +723,7 @@ class Message(Model):
         # "components": MessageComponent,
         "sticker_items": StickerItem,
         # WARN: deprecated in favor of sticker_items
-        # "stickers": Sticker,
+        "stickers": Sticker,
         "role_subscription_data": RoleSubscriptionData,
         # "resolved": ResolvedData,
         "poll": Poll,

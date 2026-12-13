@@ -1174,10 +1174,10 @@ class GuildScheduledEventStatus(IntEnum):
 
 
 class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] frequency.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrennceRule] frequency.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
-    """
+    """  # noqa: E501
 
     YEARLY = 0
     MONTHLY = 1
@@ -1186,10 +1186,10 @@ class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
 
 
 class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] weekdays.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrenceRule] weekdays.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
-    """
+    """  # noqa: E501
 
     MONDAY = 0
     TUESDAY = auto()
@@ -1201,10 +1201,10 @@ class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
 
 
 class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] months.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrenceRule] months.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-month)
-    """
+    """  # noqa: E501
 
     JANUARY = 1
     FEBRUARY = auto()
@@ -1221,7 +1221,7 @@ class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
 
 
 class InviteType(IntEnum):
-    """[`Invite`][] types.
+    """[`Invite`][zcord.models.Invite] types.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-types)
     """
@@ -1237,7 +1237,7 @@ class InviteType(IntEnum):
 
 
 class InviteTargetType(IntEnum):
-    """[`Invite`][] target types.
+    """[`Invite`][zcord.models.Invite] target types.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-target-types)
     """
@@ -1630,7 +1630,7 @@ class PremiumType(IntEnum):
 
 
 class NameplatePalette(StrEnum):
-    """[`Nameplate`][] `palette`s.
+    """[`Nameplate`][zcord.models.Nameplate] `palette`s.
 
     [Official docs](https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure)
     """
@@ -1649,7 +1649,7 @@ class NameplatePalette(StrEnum):
 
 
 class Service(StrEnum):
-    """[`Connection`][] services.
+    """[`Connection`][zcord.models.Connection] services.
 
     [Official docs](https://docs.discord.com/developers/resources/user#connection-object-services)
     """
@@ -1681,7 +1681,7 @@ class Service(StrEnum):
 
 
 class VisibilityType(IntEnum):
-    """[`Connection`][] visibility types.
+    """[`Connection`][zcord.models.Connection] visibility types.
 
     [Official docs](https://docs.discord.com/developers/resources/user#connection-object-visibility-types)
     """
@@ -1694,7 +1694,7 @@ class VisibilityType(IntEnum):
 
 
 class WebhookType(IntEnum):
-    """[`Webhook`][] types.
+    """[`Webhook`][zcord.models.Webhook] types.
 
     [Official docs](https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types)
     """
