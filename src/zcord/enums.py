@@ -1563,7 +1563,7 @@ class PrivacyLevel(IntEnum):
 
 
 class StickerType(IntEnum):
-    """[`Sticker`][] types.
+    """[`Sticker`][zcord.models.Sticker] types.
 
     [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types)
     """
@@ -1576,7 +1576,7 @@ class StickerType(IntEnum):
 
 
 class StickerFormatType(IntEnum):
-    """[`Sticker`][] format types.
+    """[`Sticker`][zcord.models.Sticker] format types.
 
     [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types)
     """
@@ -1595,7 +1595,7 @@ class StickerFormatType(IntEnum):
 
 
 class SubscriptionStatus(IntEnum):
-    """[`Subscription`] statuses.
+    """[`Subscription`][zcord.models.Subscription] statuses.
 
     [Official docs](https://docs.discord.com/developers/resources/subscription#subscription-statuses)
     """
