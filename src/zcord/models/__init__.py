@@ -94,6 +94,7 @@ from zcord.models.poll import (
     PollMedia,
     PollResults,
 )
+from zcord.models.role import Role, RoleColors, RoleTags
 from zcord.models.sku import Sku
 from zcord.models.soundboard import SoundboardSound
 from zcord.models.stage_instance import StageInstance
@@ -188,7 +189,10 @@ __all__ = [
     "PromptOption",
     "Reaction",
     "ReactionCountDetails",
+    "Role",
+    "RoleColors",
     "RoleSubscriptionData",
+    "RoleTags",
     "SharedClientTheme",
     "Sku",
     "SoundboardSound",
