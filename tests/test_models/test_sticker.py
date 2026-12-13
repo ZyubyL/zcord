@@ -1,0 +1,41 @@
+from zcord.models import Sticker, StickerPack
+
+STICKER = {
+    "id": "749054660769218631",
+    "name": "Wave",
+    "tags": (
+        "wumpus, hello, sup, hi, oi, heyo, heya, yo, greetings, greet, "
+        "welcome, wave, :wave, :hello, :hi, :hey, hey, \ud83d\udc4b, "
+        "\ud83d\udc4b\ud83c\udffb, \ud83d\udc4b\ud83c\udffc, "
+        "\ud83d\udc4b\ud83c\udffd, \ud83d\udc4b\ud83c\udffe, "
+        "\ud83d\udc4b\ud83c\udfff, goodbye, bye, see ya, later, laterz, cya"
+    ),
+    "type": 1,
+    "format_type": 3,
+    "description": "Wumpus waves hello",
+    "pack_id": "847199849233514549",
+    "sort_value": 12,
+}
+
+
+def test_sticker_serialization():
+    d = Sticker._from_payload(STICKER)
+
+    assert d._to_payload() == STICKER
+
+
+STICKER_PACK = {
+    "id": "847199849233514549",
+    "stickers": [],
+    "name": "Wumpus Beyond",
+    "sku_id": "847199849233514547",
+    "cover_sticker_id": "749053689419006003",
+    "description": "Say hello to Wumpus!",
+    "banner_asset_id": "761773777976819732",
+}
+
+
+def test_sticker_pack_serialization():
+    d = StickerPack._from_payload(STICKER_PACK)
+
+    assert d._to_payload() == STICKER_PACK

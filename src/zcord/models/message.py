@@ -11,6 +11,7 @@ from zcord.models.base import Model
 from zcord.models.channel import Channel
 from zcord.models.emoji import Emoji
 from zcord.models.poll import Poll
+from zcord.models.sticker import StickerItem
 from zcord.snowflake import Snowflake
 
 
@@ -665,8 +666,7 @@ class Message(Model):
     """Sent if the message contains components like buttons, \
     action rows, or other interactive components."""
 
-    # sticker_items: tuple[MessageStickerItem, ...] | MISSING = MISSING
-    sticker_items: Any = MISSING
+    sticker_items: tuple[StickerItem, ...] | MISSING = MISSING
     """Sent if the message contains stickers."""
 
     # WARN: deprecated in favor of sticker_items
@@ -727,7 +727,7 @@ class Message(Model):
         # "interaction": MessageInteraction,
         "thread": Channel,
         # "components": MessageComponent,
-        # "sticker_items": MessageStickerItem,
+        "sticker_items": StickerItem,
         # WARN: deprecated in favor of sticker_items
         # "stickers": Sticker,
         "role_subscription_data": RoleSubscriptionData,
