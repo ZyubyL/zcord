@@ -9,6 +9,7 @@ from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.channel import Channel, ThreadMember
 from zcord.models.emoji import Emoji
+from zcord.models.sticker import Sticker
 from zcord.models.user import (
     AvatarDecorationData,
     Collectibles,
@@ -516,10 +517,10 @@ class Guild(Model):
     icon_hash: str | None | MISSING = MISSING
     """The guild's icon hash, returned when in the template object."""
 
-    splash: str | None = None
+    splash: str | None | MISSING = MISSING
     """The guild's splash hash."""
 
-    discovery_splash: str | None = None
+    discovery_splash: str | None | MISSING = MISSING
     """The guild's discovery splash hash."""
 
     owner: bool | MISSING = MISSING
@@ -538,7 +539,7 @@ class Guild(Model):
     region: str | None | MISSING = MISSING
     """Voice region id for the guild (deprecated)."""
 
-    afk_channel_id: Snowflake | None = None
+    afk_channel_id: Snowflake | None | MISSING = MISSING
     """ID of the guild's afk channel."""
 
     afk_timeout: Literal[60, 300, 1800, 3600]
@@ -575,17 +576,17 @@ class Guild(Model):
     mfa_level: enums.MFALevel
     """Required MFA level for the guild."""
 
-    application_id: Snowflake | None = None
+    application_id: Snowflake | None | MISSING = MISSING
     """Application ID of the guild creator if it is bot-created."""
 
-    system_channel_id: Snowflake | None = None
+    system_channel_id: Snowflake | None | MISSING = MISSING
     """The ID of the channel where guild notices such as welcome messages \
     and boost events are posted."""
 
     system_channel_flags: bitfields.SystemChannelFlag
     """System channel flags."""
 
-    rules_channel_id: Snowflake | None = None
+    rules_channel_id: Snowflake | None | MISSING = MISSING
     """The ID of the channel where Community guilds \
     can display rules and/or guidelines."""
 
@@ -595,13 +596,13 @@ class Guild(Model):
     max_members: int | MISSING = MISSING
     """The maximum number of members for the guild."""
 
-    vanity_url_code: str | None = None
+    vanity_url_code: str | None | MISSING = MISSING
     """The vanity url code for the guild."""
 
-    description: str | None = None
+    description: str | None | MISSING = MISSING
     """The description of the guild."""
 
-    banner: str | None = None
+    banner: str | None | MISSING = MISSING
     """The guild's banner hash."""
 
     premium_tier: enums.PremiumTier
@@ -613,7 +614,7 @@ class Guild(Model):
     preferred_locale: enums.Locale
     """The preferred locale of a Community guild."""
 
-    public_updates_channel_id: Snowflake | None = None
+    public_updates_channel_id: Snowflake | None | MISSING = MISSING
     """The ID of the channel where admins and moderators of Community guilds \
     receive notices from Discord."""
 
@@ -635,14 +636,13 @@ class Guild(Model):
     nsfw_level: enums.GuildAgeRestrictionLevel
     """Guild age-restriction level."""
 
-    # stickers: tuple[Sticker, ...] | MISSING = MISSING
-    stickers: Any = MISSING
+    stickers: tuple[Sticker, ...] | MISSING = MISSING
     """Custom guild stickers."""
 
     premium_progress_bar_enabled: bool
     """Whether the guild has the boost progress bar enabled."""
 
-    safety_alerts_channel_id: Snowflake | None = None
+    safety_alerts_channel_id: Snowflake | None | MISSING = MISSING
     """The ID of the channel where admins and moderators of Community guilds \
     receive safety alerts from Discord."""
 
@@ -670,7 +670,7 @@ class Guild(Model):
         "public_updates_channel_id": Snowflake,
         "welcome_screen": WelcomeScreen,
         "nsfw_level": enums.GuildAgeRestrictionLevel,
-        # "stickers": Sticker,
+        "stickers": Sticker,
         "safety_alerts_channel_id": Snowflake,
         "incidents_data": IncidentsData,
     }

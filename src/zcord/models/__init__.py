@@ -108,7 +108,8 @@ from zcord.models.user import (
     User,
     UserPrimaryGuild,
 )
-from zcord.models.voice import VoiceState
+from zcord.models.voice import VoiceRegion, VoiceState
+from zcord.models.webhook import Webhook
 
 __all__ = [
     "ActionMetadata",
@@ -200,7 +201,9 @@ __all__ = [
     "TriggerMetadata",
     "User",
     "UserPrimaryGuild",
+    "VoiceRegion",
     "VoiceState",
+    "Webhook",
     "WelcomeScreen",
     "WelcomeScreenChannel",
 ]
