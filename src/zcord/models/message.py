@@ -12,6 +12,7 @@ from zcord.models.channel import Channel
 from zcord.models.emoji import Emoji
 from zcord.models.poll import Poll
 from zcord.models.sticker import StickerItem
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
@@ -141,8 +142,7 @@ class Attachment(Model):
     flags: bitfields.AttachmentFlag | MISSING = MISSING
     """Attachment flags combined as a bitfield."""
 
-    # clip_participants: tuple[User, ...] | MISSING = MISSING
-    clip_participants: Any = MISSING
+    clip_participants: tuple[User, ...] | MISSING = MISSING
     """For Clips, array of users who were in the stream."""
 
     clip_created_at: datetime | MISSING = MISSING
@@ -154,7 +154,7 @@ class Attachment(Model):
     _transforms: ClassVar = {
         "id": Snowflake,
         "flags": bitfields.AttachmentFlag,
-        # "clip_participants": User,
+        "clip_participants": User,
         "clip_created_at": datetime.fromisoformat,
         "application": Application,
     }
@@ -502,8 +502,7 @@ class InteractionMetadata(Model):
     type: enums.InteractionType
     """Type of interaction."""
 
-    # user: User
-    user: Any
+    user: User
     """User who triggered the interaction."""
 
     authorizing_integration_owners: dict[enums.ApplicationIntegrationType, Any]
@@ -513,8 +512,7 @@ class InteractionMetadata(Model):
     """ID of the original response message, \
     present only on follow-up messages."""
 
-    # target_user: User | MISSING = MISSING
-    target_user: Any = MISSING
+    target_user: User | MISSING = MISSING
     """The user the command was run on, \
     present only on user command interactions."""
 
@@ -533,9 +531,9 @@ class InteractionMetadata(Model):
     _transforms: ClassVar = {
         "id": Snowflake,
         "type": enums.InteractionType,
-        # "user": User,
+        "user": User,
         "original_response_message_id": Snowflake,
-        # "target_user": User,
+        "target_user": User,
         "target_message_id": Snowflake,
         "interacted_message_id": Snowflake,
     }
@@ -576,8 +574,7 @@ class Message(Model):
     channel_id: Snowflake
     """ID of the channel the message was sent in."""
 
-    # author: User
-    author: Any
+    author: User
     """The author of this message."""
 
     content: str
@@ -595,8 +592,7 @@ class Message(Model):
     mention_everyone: bool
     """Whether this message mentions everyone."""
 
-    # mentions: tuple[User, ...]
-    mentions: Any
+    mentions: tuple[User, ...]
     """Users specifically mentioned in the message."""
 
     mention_roles: tuple[Snowflake, ...]
@@ -698,18 +694,17 @@ class Message(Model):
     shared_client_theme: SharedClientTheme | MISSING = MISSING
     """The custom client-side theme shared via the message."""
 
-    # actor: User | MISSING = MISSING
-    actor: Any = MISSING
+    actor: User | MISSING = MISSING
     """The user who triggered this message if not the author, \
     e.g. the user who added the bot for a bot join message."""
 
     _transforms: ClassVar = {
         "id": Snowflake,
         "channel_id": Snowflake,
-        # "author": User,
+        "author": User,
         "timestamp": datetime.fromisoformat,
         "edited_timestamp": datetime.fromisoformat,
-        # "mentions": User,
+        "mentions": User,
         "mention_roles": Snowflake,
         "mention_channels": ChannelMention,
         "attachments": Attachment,
@@ -735,7 +730,7 @@ class Message(Model):
         "poll": Poll,
         "call": MessageCall,
         "shared_client_theme": SharedClientTheme,
-        # "actor": User,
+        "actor": User,
     }
 
 

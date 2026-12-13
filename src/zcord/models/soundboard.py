@@ -1,10 +1,11 @@
 """https://docs.discord.com/developers/resources/soundboard"""
 
 from dataclasses import dataclass
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
@@ -36,13 +37,12 @@ class SoundboardSound(Model):
     """Whether this sound can be used, may be [`False`][] \
     due to loss of Server Boosts."""
 
-    # user: User | MISSING = MISSING
-    user: Any = MISSING
+    user: User | MISSING = MISSING
     """The user who created this sound."""
 
     _transforms: ClassVar = {
         "sound_id": Snowflake,
         "emoji_id": Snowflake,
         "guild_id": Snowflake,
-        # "user": User,
+        "user": User,
     }

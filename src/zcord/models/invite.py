@@ -12,6 +12,7 @@ from zcord.models.base import Model
 from zcord.models.channel import Channel
 from zcord.models.guild import Guild, GuildMember
 from zcord.models.guild_scheduled_event import GuildScheduledEvent
+from zcord.models.user import User
 
 
 @deprecated("Discord has deprecated InviteStageInstance")
@@ -85,15 +86,13 @@ class Invite(Model):
     channel: Channel | None = None
     """The channel this invite is for."""
 
-    # inviter: User | MISSING = MISSING
-    inviter: Any = MISSING
+    inviter: User | MISSING = MISSING
     """The user who created the invite."""
 
     target_type: enums.InviteTargetType | MISSING = MISSING
     """The type of target for this voice channel invite."""
 
-    # target_user: User | MISSING = MISSING
-    target_user: Any = MISSING
+    target_user: User | MISSING = MISSING
     """The user whose stream to display for this voice channel stream invite."""
 
     target_application: Application | MISSING = MISSING
@@ -124,9 +123,9 @@ class Invite(Model):
         "type": enums.InviteType,
         "guild": Guild,
         "channel": Channel,
-        # "inviter": User,
+        "inviter": User,
         "target_type": enums.InviteTargetType,
-        # "target_user": User,
+        "target_user": User,
         "target_application": Application,
         "expires_at": datetime.fromisoformat,
         "guild_scheduled_event": GuildScheduledEvent,

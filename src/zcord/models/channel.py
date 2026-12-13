@@ -2,12 +2,16 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar, Literal
+from typing import TYPE_CHECKING, ClassVar, Literal
 
 from zcord import bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord.models.guild import GuildMember
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -79,14 +83,13 @@ class ThreadMember(Model):
     flags: int
     """The user's thread flags."""
 
-    # member: GuildMember | MISSING = MISSING
+    member: GuildMember | MISSING = MISSING
     """The member object for the user."""
 
     _transforms: ClassVar = {
         "id": Snowflake,
         "user_id": Snowflake,
         "join_timestamp": datetime.fromisoformat,
-        # "member": GuildMember,
     }
 
 
@@ -227,8 +230,7 @@ class Channel(Model):
         are unaffected.
     """
 
-    # recipients: tuple[User, ...] | MISSING = MISSING
-    recipients: tuple[Any, ...] | MISSING = MISSING
+    recipients: tuple[User, ...] | MISSING = MISSING
     """The recipients of the private channel, excluding the requesting user."""
 
     icon: str | None | MISSING = MISSING
@@ -320,7 +322,7 @@ class Channel(Model):
         "guild_id": Snowflake,
         "permission_overwrites": Overwrite,
         "last_message_id": Snowflake,
-        # "recipients": User,
+        "recipients": User,
         "owner_id": Snowflake,
         "application_id": Snowflake,
         "parent_id": Snowflake,

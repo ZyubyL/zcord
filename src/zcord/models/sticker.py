@@ -1,11 +1,12 @@
 """https://docs.discord.com/developers/resources/sticker"""
 
 from dataclasses import dataclass
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from zcord import enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
@@ -65,8 +66,7 @@ class Sticker(Model):
     guild_id: Snowflake | MISSING = MISSING
     """ID of the guild that owns this sticker."""
 
-    # user: User | MISSING = MISSING
-    user: Any = MISSING
+    user: User | MISSING = MISSING
     """The user that uploaded the guild sticker."""
 
     sort_value: int | MISSING = MISSING
@@ -78,7 +78,7 @@ class Sticker(Model):
         "type": enums.StickerType,
         "format_type": enums.StickerFormatType,
         "guild_id": Snowflake,
-        # "user": User,
+        "user": User,
     }
 
 

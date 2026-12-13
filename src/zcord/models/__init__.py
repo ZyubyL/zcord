@@ -99,7 +99,15 @@ from zcord.models.soundboard import SoundboardSound
 from zcord.models.stage_instance import StageInstance
 from zcord.models.sticker import Sticker, StickerItem, StickerPack
 from zcord.models.subscription import Subscription
-from zcord.models.user import AvatarDecorationData, User
+from zcord.models.user import (
+    ApplicationRoleConnection,
+    AvatarDecorationData,
+    Collectibles,
+    Connection,
+    Nameplate,
+    User,
+    UserPrimaryGuild,
+)
 
 __all__ = [
     "ActionMetadata",
@@ -107,6 +115,7 @@ __all__ = [
     "ApplicationIdentity",
     "ApplicationIdentityProfile",
     "ApplicationIntegrationTypeConfiguration",
+    "ApplicationRoleConnection",
     "ApplicationRoleConnectionMetadata",
     "Attachment",
     "AuditLog",
@@ -118,6 +127,8 @@ __all__ = [
     "Ban",
     "Channel",
     "ChannelMention",
+    "Collectibles",
+    "Connection",
     "DefaultReaction",
     "DynamicField",
     "Embed",
@@ -160,6 +171,7 @@ __all__ = [
     "MessagePin",
     "MessageReference",
     "MessageSnapshot",
+    "Nameplate",
     "OnboardingPrompt",
     "OptionalAuditEntryInfo",
     "Overwrite",
@@ -186,6 +198,7 @@ __all__ = [
     "ThreadMetadata",
     "TriggerMetadata",
     "User",
+    "UserPrimaryGuild",
     "WelcomeScreen",
     "WelcomeScreenChannel",
 ]

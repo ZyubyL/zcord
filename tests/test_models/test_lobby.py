@@ -1,4 +1,4 @@
-from zcord.models import Lobby
+from zcord.models import Lobby, LobbyMember
 
 LOBBY = {
     "id": "96008815106887111",
@@ -17,5 +17,8 @@ LOBBY = {
 
 def test_lobby_serialization():
     d = Lobby._from_payload(LOBBY)
+    assert isinstance(d.members, tuple)
+    for member in d.members:
+        assert isinstance(member, LobbyMember)
 
     assert d._to_payload() == LOBBY

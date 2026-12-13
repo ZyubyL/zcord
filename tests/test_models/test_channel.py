@@ -4,6 +4,7 @@ from zcord.models import (
     DefaultReaction,
     ForumTag,
     ThreadMetadata,
+    User,
 )
 
 GUILD_CATEGORY_CHANNEL = {
@@ -196,6 +197,9 @@ DM_CHANNEL = {
 def test_dm_channel_serialization():
     d = Channel._from_payload(DM_CHANNEL)
     assert d.type == ChannelType.DM
+    assert isinstance(d.recipients, tuple)
+    for user in d.recipients:
+        assert isinstance(user, User)
 
     assert d._to_payload() == DM_CHANNEL
 
@@ -240,6 +244,9 @@ GDM_CHANNEL = {
 def test_gdm_channel_serialization():
     d = Channel._from_payload(GDM_CHANNEL)
     assert d.type == ChannelType.GROUP_DM
+    assert isinstance(d.recipients, tuple)
+    for user in d.recipients:
+        assert isinstance(user, User)
 
     assert d._to_payload() == GDM_CHANNEL
 

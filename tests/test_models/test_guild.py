@@ -4,9 +4,12 @@ from zcord.models import (
     GuildOnboarding,
     GuildPreview,
     GuildWidget,
+    PromptOption,
+    User,
     WelcomeScreen,
     WelcomeScreenChannel,
 )
+from zcord.models.emoji import Emoji
 
 GUILD_PREVIEW = {
     "id": "197038439483310086",
@@ -115,6 +118,9 @@ GUILD_WIDGET = {
 
 def test_guild_widget_serialization():
     d = GuildWidget._from_payload(GUILD_WIDGET)
+    assert isinstance(d.members, tuple)
+    for member in d.members:
+        assert isinstance(member, User)
 
     assert d._to_payload() == GUILD_WIDGET
 
@@ -133,6 +139,7 @@ BAN = {
 
 def test_ban_serialization():
     d = Ban._from_payload(BAN)
+    assert isinstance(d.user, User)
 
     assert d._to_payload() == BAN
 
@@ -239,5 +246,8 @@ def test_guild_onboarding_serialization():
     assert isinstance(d.prompts, tuple)
     for prompt in d.prompts:
         assert isinstance(prompt.options, tuple)
+        for option in prompt.options:
+            assert isinstance(option, PromptOption)
+            assert isinstance(option.emoji, Emoji)
 
     assert d._to_payload() == GUILD_ONBOARDING

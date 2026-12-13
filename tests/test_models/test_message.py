@@ -1,5 +1,11 @@
 from zcord.enums import MessageReferenceType
-from zcord.models import Emoji, Message, MessageReference, ReactionCountDetails
+from zcord.models import (
+    Emoji,
+    Message,
+    MessageReference,
+    ReactionCountDetails,
+    User,
+)
 
 MESSAGE = {
     "id": "1076229630052270231",
@@ -51,6 +57,7 @@ MESSAGE = {
 
 def test_message_serialization():
     d = Message._from_payload(MESSAGE)
+    assert isinstance(d.author, User)
     assert isinstance(d.reactions, tuple)
     for reaction in d.reactions:
         assert isinstance(reaction.emoji, Emoji)

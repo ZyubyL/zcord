@@ -7,9 +7,14 @@ from typing import Any, ClassVar, Literal
 from zcord import bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
-from zcord.models.channel import Channel
+from zcord.models.channel import Channel, ThreadMember
 from zcord.models.emoji import Emoji
-from zcord.models.user import AvatarDecorationData
+from zcord.models.user import (
+    AvatarDecorationData,
+    Collectibles,
+    Connection,
+    User,
+)
 from zcord.snowflake import Snowflake
 
 
@@ -197,12 +202,11 @@ class Ban(Model):
     reason: str | None = None
     """The reason for the ban."""
 
-    # user: User
-    user: Any
+    user: User
     """The banned user."""
 
     _transforms: ClassVar = {
-        # "user": User,
+        "user": User,
     }
 
 
@@ -224,13 +228,12 @@ class IntegrationApplication(Model):
     description: str
     """The description of the app."""
 
-    # bot: User | MISSING = MISSING
-    bot: Any = MISSING
+    bot: User | MISSING = MISSING
     """The bot associated with this application."""
 
     _transforms: ClassVar = {
         "id": Snowflake,
-        # "bot": User,
+        "bot": User,
     }
 
 
@@ -286,8 +289,7 @@ class Integration(Model):
     expire_grace_period: int | MISSING = MISSING
     """the grace period (in days) before expiring subscribers."""
 
-    # user: User | MISSING =  MISSING
-    user: Any = MISSING
+    user: User | MISSING = MISSING
     """User for this integration."""
 
     account: IntegrationAccount
@@ -319,12 +321,16 @@ class Integration(Model):
         "id": Snowflake,
         "role_id": Snowflake,
         "expire_behavior": enums.IntegrationExpireBehavior,
-        # "user": User,
+        "user": User,
         "account": IntegrationAccount,
         "synced_at": datetime.fromisoformat,
         "application": IntegrationApplication,
         "application_id": Snowflake,
     }
+
+
+# Circular import
+Connection._transforms["integrations"] = Integration
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -333,8 +339,7 @@ class GuildMember(Model):
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-structure)
     """
 
-    # user: User | MISSING = MISSING
-    user: Any = MISSING
+    user: User | MISSING = MISSING
     """The user this guild member represents."""
 
     nick: str | None | MISSING = MISSING
@@ -378,12 +383,11 @@ class GuildMember(Model):
     avatar_decoration_data: AvatarDecorationData | None | MISSING = MISSING
     """Data for the member's guild avatar decoration."""
 
-    # collectibles: Collectibles | None | MISSING = MISSING
-    collectibles: Any = MISSING
+    collectibles: Collectibles | None | MISSING = MISSING
     """Data for the member's collectibles."""
 
     _transforms: ClassVar = {
-        # "user": User,
+        "user": User,
         "roles": Snowflake,
         "joined_at": datetime.fromisoformat,
         "premium_since": datetime.fromisoformat,
@@ -391,8 +395,12 @@ class GuildMember(Model):
         "permissions": bitfields.Permission,
         "communication_disabled_until": datetime.fromisoformat,
         "avatar_decoration_data": AvatarDecorationData,
-        # "collectibles": Collectibles,
+        "collectibles": Collectibles,
     }
+
+
+# Circular import
+ThreadMember._transforms["member"] = GuildMember
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -430,8 +438,7 @@ class GuildWidget(Model):
     channels: tuple[Channel, ...]
     """Voice and stage channels which are accessible by `@everyone`."""
 
-    # members: tuple[User, ...]
-    members: Any
+    members: tuple[User, ...]
     """Special widget user objects that includes users presence."""
 
     presence_count: int
@@ -439,7 +446,7 @@ class GuildWidget(Model):
 
     _transforms: ClassVar = {
         "channels": Channel,
-        # "members": User,
+        "members": User,
     }
 
 

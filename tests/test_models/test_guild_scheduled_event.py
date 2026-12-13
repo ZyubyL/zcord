@@ -1,4 +1,4 @@
-from zcord.models import GuildScheduledEvent
+from zcord.models import GuildScheduledEvent, User
 
 SCHEDULED_EVENT = {
     "id": "1059954443799498922",
@@ -36,5 +36,6 @@ SCHEDULED_EVENT = {
 
 def test_guild_scheduled_event_serialization():
     d = GuildScheduledEvent._from_payload(SCHEDULED_EVENT)
+    assert isinstance(d.creator, User)
 
     assert d._to_payload() == SCHEDULED_EVENT

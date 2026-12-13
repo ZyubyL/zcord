@@ -7,6 +7,7 @@ from typing import Any, ClassVar, Literal
 from zcord import enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
@@ -135,8 +136,7 @@ class GuildScheduledEvent(Model):
     entity_metadata: GuildScheduledEventEntityMetadata | None = None
     """Additional metadata for the guild scheduled event."""
 
-    # creator: User | MISSING = MISSING
-    creator: Any = MISSING
+    creator: User | MISSING = MISSING
     """The user that created the scheduled event."""
 
     user_count: int | MISSING = MISSING
@@ -164,6 +164,6 @@ class GuildScheduledEvent(Model):
         "entity_type": enums.GuildScheduledEventEntityType,
         "entity_id": Snowflake,
         "entity_metadata": GuildScheduledEventEntityMetadata,
-        # "creator": User,
+        "creator": User,
         "recurrence_rule": GuildScheduledEventRecurrenceRule,
     }

@@ -2,10 +2,11 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from zcord.models.base import Model
 from zcord.models.guild import Guild
+from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
@@ -32,8 +33,7 @@ class GuildTemplate(Model):
     creator_id: Snowflake
     """The ID of the user who created the template."""
 
-    # creator: User
-    creator: Any
+    creator: User
     """The user who created the template."""
 
     created_at: datetime
@@ -53,7 +53,7 @@ class GuildTemplate(Model):
 
     _transforms: ClassVar = {
         "creator_id": Snowflake,
-        # "creator": User,
+        "creator": User,
         "created_at": datetime.fromisoformat,
         "updated_at": datetime.fromisoformat,
         "source_guild_id": Snowflake,

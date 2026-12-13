@@ -1,6 +1,7 @@
 from zcord.models import (
     AutoModerationAction,
     AutoModerationRule,
+    TriggerMetadata,
 )
 
 DATA = {
@@ -37,5 +38,6 @@ def test_auto_moderation_serialization():
     d = AutoModerationRule._from_payload(DATA)
     for action in d.actions:
         assert isinstance(action, AutoModerationAction)
+    assert isinstance(d.trigger_metadata, TriggerMetadata)
 
     assert d._to_payload() == DATA
