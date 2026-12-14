@@ -498,6 +498,63 @@ class GuildPreview(Model):
         "stickers": Sticker,
     }
 
+    def icon_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild icon URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.icon is None:
+            return None
+        return _cdn.guild_icon(
+            guild_id=self.id, asset_hash=self.icon, ext=ext, size=size
+        )
+
+    def splash_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild splash URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.splash is None:
+            return None
+        return _cdn.guild_splash(
+            guild_id=self.id, asset_hash=self.splash, ext=ext, size=size
+        )
+
+    def discovery_splash_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild discovery splash URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.discovery_splash is None:
+            return None
+        return _cdn.guild_discovery_splash(
+            guild_id=self.id,
+            asset_hash=self.discovery_splash,
+            ext=ext,
+            size=size,
+        )
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class Guild(Model):
