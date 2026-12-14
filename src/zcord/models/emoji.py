@@ -125,11 +125,7 @@ class Emoji(Model):
                 The file extension for this URL, or auto when omitted.
             size:
                 The image size for this URL, must be a power of 2 between \
-                16 and 4096. Default to 4096.
-
-        Returns:
-            - [`None`][] if the emoji doesn't have id (unicode emoji or partial)
-            - Emoji CDN URL otherwise.
+                16 and 4096.
         """
         if self.id is None:
             return None

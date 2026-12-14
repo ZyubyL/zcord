@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar, Literal
 
-from zcord import bitfields, enums
+from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.channel import Channel, ThreadMember
@@ -674,3 +674,78 @@ class Guild(Model):
         "safety_alerts_channel_id": Snowflake,
         "incidents_data": IncidentsData,
     }
+
+    def icon_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild icon URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.icon is None:
+            return None
+        return _cdn.guild_icon(
+            guild_id=self.id, asset_hash=self.icon, ext=ext, size=size
+        )
+
+    def splash_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild splash URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.splash is None or self.splash is MISSING:
+            return None
+        return _cdn.guild_splash(
+            guild_id=self.id, asset_hash=self.splash, ext=ext, size=size
+        )
+
+    def discovery_splash_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild discovery splash URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.discovery_splash is None or self.discovery_splash is MISSING:
+            return None
+        return _cdn.guild_discovery_splash(
+            guild_id=self.id,
+            asset_hash=self.discovery_splash,
+            ext=ext,
+            size=size,
+        )
+
+    def banner_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The guild banner URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.banner is None or self.banner is MISSING:
+            return None
+        return _cdn.guild_banner(
+            guild_id=self.id, asset_hash=self.banner, ext=ext, size=size
+        )
