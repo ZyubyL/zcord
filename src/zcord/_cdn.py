@@ -203,7 +203,7 @@ def achievement_icon(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"app-assets/{application_id}/achievements/{achievement_id}/",
+        f"app-assets/{application_id}/achievements/{achievement_id}/icons/",
         asset_hash,
         ext=ext,
         size=size,

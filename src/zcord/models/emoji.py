@@ -131,6 +131,6 @@ class Emoji(Model):
             return None
         return _cdn.custom_emoji(
             emoji_id=self.id,
-            ext=".gif" if self.animated is True else ext,
+            ext=ext or ".gif" if self.animated is True else ".png",
             size=size,
         )
