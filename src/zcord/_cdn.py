@@ -112,10 +112,10 @@ def user_banner(
 def default_user_avatar(
     *,
     user_id: SupportsInt,
-    discriminator: str | None = None,
+    discriminator: str = "0",
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    if discriminator is None:
+    if discriminator == "0":
         index = (int(user_id) >> 22) % 6
     else:
         index = int(discriminator) % 5
