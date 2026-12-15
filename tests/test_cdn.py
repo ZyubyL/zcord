@@ -59,11 +59,14 @@ def test_cdn_guards():
 
 
 def test_default_user_avatar():
-    assert _cdn.default_user_avatar(user_id=22 << 22).endswith(
-        "/embed/avatars/4.png?size=4096"
+    index_no_discriminator = (1234567890 >> 22) % 6
+    index_disciminator = 1234 % 5
+
+    assert _cdn.default_user_avatar(user_id=1234567890).endswith(
+        f"/embed/avatars/{index_no_discriminator}.png?size=4096"
     )
     assert _cdn.default_user_avatar(user_id=1, discriminator="1234").endswith(
-        "/embed/avatars/4.png?size=4096"
+        f"/embed/avatars/{index_disciminator}.png?size=4096"
     )
 
 
