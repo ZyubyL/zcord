@@ -31,24 +31,24 @@ from zcord import _cdn
             id="static-none-none-to-png-4096",
         ),
         pytest.param(
-            "abc",
-            "gif",
+            "a_abc",
+            ".avif",
             256,
-            ".gif",
+            ".avif",
             256,
-            id="auto-insert-leading-dot-to-ext",
+            id="animated-avif-has-trailing-animated-param",
         ),
     ],
 )
 def test_cdn(asset_hash, ext, size, expected_ext, expected_size):
+    kwargs = {"guild_id": 1, "asset_hash": asset_hash, "ext": ext}
     if size:
-        guild_icon = _cdn.guild_icon(
-            guild_id=1, asset_hash=asset_hash, ext=ext, size=size
-        )
-    else:
-        guild_icon = _cdn.guild_icon(guild_id=1, asset_hash=asset_hash, ext=ext)
-    assert expected_ext in guild_icon
-    assert f"size={expected_size}" in guild_icon
+        kwargs["size"] = size
+    url = _cdn.guild_icon(**kwargs)  # ty: ignore[invalid-argument-type]
+    expected = f"https://cdn.discordapp.com/icons/1/{asset_hash}{expected_ext}?size={expected_size}"
+    if expected_ext in (".avif", ".webp"):
+        expected += "&animated=true"
+    assert url == expected
 
 
 def test_cdn_guards():
