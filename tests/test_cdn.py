@@ -59,7 +59,7 @@ def test_cdn_guards():
 
 
 def test_default_user_avatar():
-    index_no_discriminator = (1234567890 >> 22) % 6
+    index_no_discriminator = (123456789 >> 22) % 6
     index_disciminator = 1234 % 5
 
     assert _cdn.default_user_avatar(user_id=1234567890).endswith(
