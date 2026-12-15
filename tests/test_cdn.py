@@ -56,3 +56,22 @@ def test_cdn_guards():
         _cdn.guild_icon(guild_id=1, asset_hash="a_abc", ext="no")
     with pytest.raises(ValueError, match=r"size must be one of.*found '67'"):
         _cdn.guild_icon(guild_id=1, asset_hash="a_abc", size=67)  # ty: ignore[invalid-argument-type]
+
+
+def test_default_user_avatar():
+    assert _cdn.default_user_avatar(user_id=22 << 22).endswith(
+        "/embed/avatars/4.png?size=4096"
+    )
+    assert _cdn.default_user_avatar(user_id=1, discriminator="1234").endswith(
+        "/embed/avatars/4.png?size=4096"
+    )
+
+
+def test_custom_emoji_animated_default():
+    url = _cdn.custom_emoji(emoji_id=1, animated=True)
+    assert url.endswith("/emojis/1.gif?size=4096")
+
+
+def test_webp_gets_animated_param():
+    url = _cdn.user_avatar(user_id=1, asset_hash="abc", ext="webp")
+    assert url.endswith(".webp?size=4096&animated=true")
