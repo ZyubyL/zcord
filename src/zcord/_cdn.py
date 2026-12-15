@@ -5,7 +5,7 @@ from typing import Final, Literal, SupportsInt, get_args
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
 VALID_CDN_SIZES: Final = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
 VALID_FORMATS: Final = Literal[
-    ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json", ".apng"
+    ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json"
 ]
 
 
@@ -21,8 +21,9 @@ def _build(
     *,
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
+    base: str = BASE_CDN_URL,
 ) -> str:
-    url = BASE_CDN_URL + path + asset_hash
+    url = base + path + asset_hash
     if ext is None:
         ext = _pick_best_format(asset_hash)
     else:
@@ -256,7 +257,11 @@ def sticker(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build("stickers/", str(sticker_id), ext=ext, size=size)
+    ext_norm = ("." + ext.lstrip(".").lower()) if ext is not None else None
+    base = BASE_CDN_URL
+    if ext_norm == ".gif":
+        base = "https://media.discordapp.net/"
+    return _build("stickers/", str(sticker_id), ext=ext, size=size, base=base)
 
 
 def role_icon(

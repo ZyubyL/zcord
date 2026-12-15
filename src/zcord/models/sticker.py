@@ -96,7 +96,7 @@ class Sticker(Model):
         if ext is None:
             ext = {
                 enums.StickerFormatType.GIF: ".gif",
-                enums.StickerFormatType.APNG: ".apng",
+                enums.StickerFormatType.APNG: ".png",
                 enums.StickerFormatType.LOTTIE: ".json",
                 enums.StickerFormatType.PNG: ".png",
             }.get(self.format_type, ".png")
@@ -144,8 +144,8 @@ class StickerPack(Model):
         *,
         ext: str | None = None,
         size: _cdn.VALID_CDN_SIZES = 4096,
-    ) -> str:
-        """The sticker pack asset URL.
+    ) -> str | None:
+        """The sticker pack banner URL.
 
         Args:
             ext:
@@ -154,4 +154,8 @@ class StickerPack(Model):
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
         """
-        return _cdn.sticker_pack_asset(id=self.id, ext=ext, size=size)
+        if self.banner_asset_id is MISSING:
+            return None
+        return _cdn.sticker_pack_asset(
+            id=self.banner_asset_id, ext=ext, size=size
+        )
