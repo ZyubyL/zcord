@@ -400,6 +400,22 @@ class GuildMember(Model):
         "collectibles": Collectibles,
     }
 
+    def avatar_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The member's guild avatar URL."""
+        raise NotImplementedError(
+            "GuildMember.avatar_url needs guild_id and user_id"
+        )
+
+    def banner_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The member's guild banner URL."""
+        raise NotImplementedError(
+            "GuildMember.banner_url needs guild_id and user_id"
+        )
+
 
 # Circular import
 ThreadMember._transforms["member"] = GuildMember

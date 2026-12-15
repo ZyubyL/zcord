@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import ClassVar
 
-from zcord import enums
+from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.channel import Channel
@@ -64,3 +64,21 @@ class Webhook(Model):
         "source_guild": Guild,
         "source_channel": Channel,
     }
+
+    def avatar_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The default avatar URL for this webhook.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.avatar is None:
+            return None
+        return _cdn.user_avatar(
+            user_id=self.id, asset_hash=self.avatar, ext=ext, size=size
+        )
