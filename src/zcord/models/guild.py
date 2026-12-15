@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar, Literal
+from typing import ClassVar, Literal
 
 from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
@@ -505,7 +505,6 @@ class GuildPreview(Model):
     """The description for the guild."""
 
     stickers: tuple[Sticker, ...]
-    stickers: Any
     """Custom guild stickers."""
 
     _transforms: ClassVar = {
