@@ -163,3 +163,26 @@ def test_guild_icon_url_falls_back_to_icon_hash():
     assert guild.icon_url(ext=".gif") == (
         "https://cdn.discordapp.com/icons/1/abc.gif?size=4096"
     )
+
+    no_icon = Guild._from_payload(
+        {
+            "id": "1",
+            "name": "g",
+            "icon": None,
+            "owner_id": "2",
+            "afk_timeout": 60,
+            "verification_level": 0,
+            "default_message_notifications": 0,
+            "explicit_content_filter": 0,
+            "roles": [],
+            "emojis": [],
+            "features": [],
+            "mfa_level": 0,
+            "system_channel_flags": 0,
+            "premium_tier": 0,
+            "preferred_locale": "en-US",
+            "nsfw_level": 0,
+            "premium_progress_bar_enabled": False,
+        }
+    )
+    assert no_icon.icon_url() is None
