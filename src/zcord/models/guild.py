@@ -760,10 +760,12 @@ class Guild(Model):
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
         """
-        if self.icon is None:
+        if (icon := self.icon) is None and self.icon_hash is not MISSING:
+            icon = self.icon_hash
+        if icon is None:
             return None
         return _cdn.guild_icon(
-            guild_id=self.id, asset_hash=self.icon, ext=ext, size=size
+            guild_id=self.id, asset_hash=icon, ext=ext, size=size
         )
 
     def splash_url(
