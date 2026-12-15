@@ -200,10 +200,7 @@ class Application(Model):
         if self.icon is None:
             return None
         return _cdn.application_icon(
-            application_id=self.id,
-            asset_hash=self.icon,
-            ext=ext,
-            size=size,
+            application_id=self.id, asset_hash=self.icon, ext=ext, size=size
         )
 
     def cover_url(
@@ -246,10 +243,7 @@ class Application(Model):
                 16 and 4096.
         """
         return _cdn.application_asset(
-            application_id=self.id,
-            asset_id=asset_id,
-            ext=ext,
-            size=size,
+            application_id=self.id, asset_id=asset_id, ext=ext, size=size
         )
 
     def store_page_asset_url(
@@ -271,8 +265,5 @@ class Application(Model):
                 16 and 4096.
         """
         return _cdn.store_page_asset(
-            application_id=self.id,
-            asset_id=asset_id,
-            ext=ext,
-            size=size,
+            application_id=self.id, asset_id=asset_id, ext=ext, size=size
         )

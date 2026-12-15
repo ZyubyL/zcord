@@ -189,9 +189,7 @@ def application_asset(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build(
-        f"app-assets/{application_id}/", asset_id, ext=ext, size=size
-    )
+    return _build(f"app-assets/{application_id}/", asset_id, ext=ext, size=size)
 
 
 def achievement_icon(

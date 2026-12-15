@@ -148,7 +148,5 @@ class StickerPack(Model):
                 16 and 4096.
         """
         return _cdn.sticker_pack_asset(
-            asset_id=str(self.id),
-            ext=ext,
-            size=size,
+            asset_id=str(self.id), ext=ext, size=size
         )

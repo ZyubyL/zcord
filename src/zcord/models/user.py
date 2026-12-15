@@ -148,10 +148,7 @@ class AvatarDecorationData(Model):
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
         """
-        return _cdn.avatar_decoration(
-            asset_hash=self.asset,
-            size=size,
-        )
+        return _cdn.avatar_decoration(asset_hash=self.asset, size=size)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

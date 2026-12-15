@@ -82,8 +82,5 @@ class Team(Model):
         if self.icon is None:
             return None
         return _cdn.team_icon(
-            team_id=self.id,
-            asset_hash=self.icon,
-            ext=ext,
-            size=size,
+            team_id=self.id, asset_hash=self.icon, ext=ext, size=size
         )
