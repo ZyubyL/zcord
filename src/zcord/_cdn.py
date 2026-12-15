@@ -30,6 +30,8 @@ def _build(
     url = base + path + asset_hash
     if ext is None:
         ext = _pick_best_format(asset_hash)
+        if ext not in allowed:
+            ext = ".png"
     else:
         ext = ("" if ext.startswith(".") else ".") + ext.lower()
         if ext not in allowed:
