@@ -131,3 +131,24 @@ class StickerPack(Model):
         "cover_sticker_id": Snowflake,
         "banner_asset_id": Snowflake,
     }
+
+    def url(
+        self,
+        *,
+        ext: str | None = None,
+        size: _cdn.VALID_CDN_SIZES = 4096,
+    ) -> str:
+        """The sticker pack asset URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        return _cdn.sticker_pack_asset(
+            asset_id=str(self.id),
+            ext=ext,
+            size=size,
+        )
