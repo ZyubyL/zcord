@@ -226,3 +226,53 @@ class Application(Model):
             ext=ext,
             size=size,
         )
+
+    def asset_url(
+        self,
+        asset_id: str,
+        *,
+        ext: str | None = None,
+        size: _cdn.VALID_CDN_SIZES = 4096,
+    ) -> str:
+        """The application's asset URL.
+
+        Args:
+            asset_id:
+                The asset ID to retrieve the URL.
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        return _cdn.application_asset(
+            application_id=self.id,
+            asset_id=asset_id,
+            ext=ext,
+            size=size,
+        )
+
+    def store_page_asset_url(
+        self,
+        asset_id: str,
+        *,
+        ext: str | None = None,
+        size: _cdn.VALID_CDN_SIZES = 4096,
+    ) -> str:
+        """The application's store page asset URL.
+
+        Args:
+            asset_id:
+                The asset ID to retrieve the URL.
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        return _cdn.store_page_asset(
+            application_id=self.id,
+            asset_id=asset_id,
+            ext=ext,
+            size=size,
+        )

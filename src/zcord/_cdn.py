@@ -185,12 +185,12 @@ def application_cover(
 def application_asset(
     *,
     application_id: SupportsInt,
-    asset_hash: str,
+    asset_id: str,
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"app-assets/{application_id}/", asset_hash, ext=ext, size=size
+        f"app-assets/{application_id}/", asset_id, ext=ext, size=size
     )
 
 
