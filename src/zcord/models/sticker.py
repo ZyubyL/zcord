@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import ClassVar
 
-from zcord import enums
+from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
@@ -81,6 +81,27 @@ class Sticker(Model):
         "user": User,
     }
 
+    def url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str:
+        """The sticker's URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if ext is None:
+            ext = {
+                enums.StickerFormatType.GIF: ".gif",
+                enums.StickerFormatType.APNG: ".png",
+                enums.StickerFormatType.LOTTIE: ".json",
+                enums.StickerFormatType.PNG: ".png",
+            }.get(self.format_type, ".png")
+        return _cdn.sticker(sticker_id=self.id, ext=ext, size=size)
+
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class StickerPack(Model):
@@ -117,3 +138,24 @@ class StickerPack(Model):
         "cover_sticker_id": Snowflake,
         "banner_asset_id": Snowflake,
     }
+
+    def url(
+        self,
+        *,
+        ext: str | None = None,
+        size: _cdn.VALID_CDN_SIZES = 4096,
+    ) -> str | None:
+        """The sticker pack banner URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.banner_asset_id is MISSING:
+            return None
+        return _cdn.sticker_pack_asset(
+            id=self.banner_asset_id, ext=ext, size=size
+        )

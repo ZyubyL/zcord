@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar, Literal
 
-from zcord import enums
+from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
@@ -167,3 +167,24 @@ class GuildScheduledEvent(Model):
         "creator": User,
         "recurrence_rule": GuildScheduledEventRecurrenceRule,
     }
+
+    def image_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The scheduled event cover image URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.image is None or self.image is MISSING:
+            return None
+        return _cdn.guild_scheduled_event_cover(
+            scheduled_event_id=self.id,
+            asset_hash=self.image,
+            ext=ext,
+            size=size,
+        )

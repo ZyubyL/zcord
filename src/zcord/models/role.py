@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import ClassVar, Self
 
-from zcord import bitfields
+from zcord import _cdn, bitfields
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.snowflake import Snowflake
@@ -143,3 +143,21 @@ class Role(Model):
     def _check_after(self, payload: Payload) -> Payload:
         payload["permissions"] = str(payload["permissions"])
         return payload
+
+    def icon_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The role's icon URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.icon is None or self.icon is MISSING:
+            return None
+        return _cdn.role_icon(
+            role_id=self.id, asset_hash=self.icon, ext=ext, size=size
+        )
