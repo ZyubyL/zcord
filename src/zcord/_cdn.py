@@ -4,6 +4,9 @@ from typing import Final, Literal, SupportsInt, get_args
 
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
 VALID_CDN_SIZES: Final = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+_IMG: Final = (".jpg", ".jpeg", ".png", ".webp", ".avif")
+_IMG_ANIM: Final = (*_IMG, ".gif")
+_STICKER: Final = (".png", ".json", ".gif")
 VALID_FORMATS: Final = Literal[
     ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json"
 ]
@@ -22,17 +25,16 @@ def _build(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
     base: str = BASE_CDN_URL,
+    allowed: tuple[str, ...] = _IMG_ANIM,
 ) -> str:
     url = base + path + asset_hash
     if ext is None:
         ext = _pick_best_format(asset_hash)
     else:
         ext = ("" if ext.startswith(".") else ".") + ext.lower()
-        if ext not in get_args(VALID_FORMATS):
+        if ext not in allowed:
             raise ValueError(
-                "ext must be one of "
-                f"{', '.join(get_args(VALID_FORMATS))}. "
-                f"found '{ext}'"
+                "ext must be one of " f"{', '.join(allowed)}. found '{ext}'"
             )
     if size not in get_args(VALID_CDN_SIZES):
         raise ValueError(
@@ -78,7 +80,9 @@ def guild_splash(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build(f"splashes/{guild_id}/", asset_hash, ext=ext, size=size)
+    return _build(
+        f"splashes/{guild_id}/", asset_hash, ext=ext, size=size, allowed=_IMG
+    )
 
 
 def guild_discovery_splash(
@@ -89,7 +93,11 @@ def guild_discovery_splash(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"discovery-splashes/{guild_id}/", asset_hash, ext=ext, size=size
+        f"discovery-splashes/{guild_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
     )
 
 
@@ -158,7 +166,11 @@ def avatar_decoration(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        "avatar-decoration-presets/", asset_hash, ext=".png", size=size
+        "avatar-decoration-presets/",
+        asset_hash,
+        ext=".png",
+        size=size,
+        allowed=(".png",),
     )
 
 
@@ -170,7 +182,11 @@ def application_icon(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"app-icons/{application_id}/", asset_hash, ext=ext, size=size
+        f"app-icons/{application_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
     )
 
 
@@ -182,7 +198,11 @@ def application_cover(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"app-icons/{application_id}/", asset_hash, ext=ext, size=size
+        f"app-icons/{application_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
     )
 
 
@@ -193,7 +213,13 @@ def application_asset(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build(f"app-assets/{application_id}/", asset_id, ext=ext, size=size)
+    return _build(
+        f"app-assets/{application_id}/",
+        asset_id,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
+    )
 
 
 def achievement_icon(
@@ -209,6 +235,7 @@ def achievement_icon(
         asset_hash,
         ext=ext,
         size=size,
+        allowed=_IMG,
     )
 
 
@@ -224,6 +251,7 @@ def store_page_asset(
         asset_id,
         ext=ext,
         size=size,
+        allowed=_IMG,
     )
 
 
@@ -238,6 +266,7 @@ def sticker_pack_asset(
         str(id),
         ext=ext,
         size=size,
+        allowed=_IMG,
     )
 
 
@@ -248,7 +277,13 @@ def team_icon(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build(f"team-icons/{team_id}/", asset_hash, ext=ext, size=size)
+    return _build(
+        f"team-icons/{team_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
+    )
 
 
 def sticker(
@@ -261,7 +296,14 @@ def sticker(
     base = BASE_CDN_URL
     if ext_norm == ".gif":
         base = "https://media.discordapp.net/"
-    return _build("stickers/", str(sticker_id), ext=ext, size=size, base=base)
+    return _build(
+        "stickers/",
+        str(sticker_id),
+        ext=ext,
+        size=size,
+        base=base,
+        allowed=_STICKER,
+    )
 
 
 def role_icon(
@@ -271,7 +313,13 @@ def role_icon(
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
-    return _build(f"role-icons/{role_id}/", asset_hash, ext=ext, size=size)
+    return _build(
+        f"role-icons/{role_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
+    )
 
 
 def guild_scheduled_event_cover(
@@ -282,7 +330,11 @@ def guild_scheduled_event_cover(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"guild-events/{scheduled_event_id}/", asset_hash, ext=ext, size=size
+        f"guild-events/{scheduled_event_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
     )
 
 
@@ -310,5 +362,9 @@ def guild_tag_badge(
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
-        f"guild-tag-badges/{guild_id}/", asset_hash, ext=ext, size=size
+        f"guild-tag-badges/{guild_id}/",
+        asset_hash,
+        ext=ext,
+        size=size,
+        allowed=_IMG,
     )
