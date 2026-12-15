@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import ClassVar
 
-from zcord import bitfields, enums
+from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.models.guild import Guild
@@ -184,3 +184,45 @@ class Application(Model):
         if payload.get("flags_new") is not None:
             payload["flags_new"] = str(payload["flags_new"])
         return payload
+
+    def icon_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The application's icon URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.icon is None:
+            return None
+        return _cdn.application_icon(
+            application_id=self.id,
+            asset_hash=self.icon,
+            ext=ext,
+            size=size,
+        )
+
+    def cover_url(
+        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The application's cover URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.cover_image is MISSING:
+            return None
+        return _cdn.application_cover(
+            application_id=self.id,
+            asset_hash=self.cover_image,
+            ext=ext,
+            size=size,
+        )
