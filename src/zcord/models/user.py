@@ -323,6 +323,10 @@ class User(Model):
             size:
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
+
+        Notes:
+            `ext` and `size` will be ignored \
+            if the avatar is gotten from `GuildWidget`
         """
         if self.avatar is None:
             if self.avatar_url is not MISSING:
