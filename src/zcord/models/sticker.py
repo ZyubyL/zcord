@@ -93,6 +93,13 @@ class Sticker(Model):
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
         """
+        if ext is None:
+            ext = {
+                enums.StickerFormatType.GIF: ".gif",
+                enums.StickerFormatType.APNG: ".apng",
+                enums.StickerFormatType.LOTTIE: ".json",
+                enums.StickerFormatType.PNG: ".png",
+            }.get(self.format_type, ".png")
         return _cdn.sticker(sticker_id=self.id, ext=ext, size=size)
 
 
@@ -147,6 +154,4 @@ class StickerPack(Model):
                 The image size for this URL, must be a power of 2 between \
                 16 and 4096.
         """
-        return _cdn.sticker_pack_asset(
-            asset_id=str(self.id), ext=ext, size=size
-        )
+        return _cdn.sticker_pack_asset(id=self.id, ext=ext, size=size)

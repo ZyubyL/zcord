@@ -5,7 +5,7 @@ from typing import Final, Literal, SupportsInt, get_args
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
 VALID_CDN_SIZES: Final = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
 VALID_FORMATS: Final = Literal[
-    ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"
+    ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json", ".apng"
 ]
 
 
@@ -51,9 +51,12 @@ def _build(
 def custom_emoji(
     *,
     emoji_id: SupportsInt,
+    animated: bool = False,
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
+    if ext is None:
+        ext = ".gif" if animated else ".png"
     return _build("emojis/", str(emoji_id), ext=ext, size=size)
 
 
@@ -225,13 +228,13 @@ def store_page_asset(
 
 def sticker_pack_asset(
     *,
-    asset_id: str,
+    id: SupportsInt,
     ext: str | None = None,
     size: VALID_CDN_SIZES = 4096,
 ) -> str:
     return _build(
         "app-assets/710982414301790216/store/",
-        asset_id,
+        str(id),
         ext=ext,
         size=size,
     )
