@@ -28,6 +28,7 @@ from zcord.models.auto_moderation import (
     AutoModerationRule,
     TriggerMetadata,
 )
+from zcord.models.base import Model
 from zcord.models.channel import (
     Channel,
     DefaultReaction,
@@ -175,6 +176,7 @@ __all__ = [
     "MessagePin",
     "MessageReference",
     "MessageSnapshot",
+    "Model",
     "Nameplate",
     "OnboardingPrompt",
     "OptionalAuditEntryInfo",
