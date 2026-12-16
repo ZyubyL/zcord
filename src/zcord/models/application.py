@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/resources/application"""
 
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
@@ -10,6 +10,9 @@ from zcord.models.guild import Guild
 from zcord.models.team import Team
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -186,7 +189,7 @@ class Application(Model):
         return payload
 
     def icon_url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The application's icon URL.
 
@@ -204,7 +207,7 @@ class Application(Model):
         )
 
     def cover_url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The application's cover URL.
 
@@ -229,7 +232,7 @@ class Application(Model):
         asset_id: str,
         *,
         ext: str | None = None,
-        size: _cdn.VALID_CDN_SIZES = 4096,
+        size: VALID_CDN_SIZES = 4096,
     ) -> str:
         """The application's asset URL.
 
@@ -251,7 +254,7 @@ class Application(Model):
         asset_id: str,
         *,
         ext: str | None = None,
-        size: _cdn.VALID_CDN_SIZES = 4096,
+        size: VALID_CDN_SIZES = 4096,
     ) -> str:
         """The application's store page asset URL.
 

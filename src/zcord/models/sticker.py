@@ -1,13 +1,16 @@
 """https://docs.discord.com/developers/resources/sticker"""
 
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -82,7 +85,7 @@ class Sticker(Model):
     }
 
     def url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str:
         """The sticker's URL.
 
@@ -143,7 +146,7 @@ class StickerPack(Model):
         self,
         *,
         ext: str | None = None,
-        size: _cdn.VALID_CDN_SIZES = 4096,
+        size: VALID_CDN_SIZES = 4096,
     ) -> str | None:
         """The sticker pack banner URL.
 

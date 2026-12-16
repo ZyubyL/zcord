@@ -1,12 +1,15 @@
 """https://docs.discord.com/developers/topics/permissions"""
 
 from dataclasses import dataclass
-from typing import ClassVar, Self
+from typing import TYPE_CHECKING, ClassVar, Self
 
 from zcord import _cdn, bitfields
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -145,7 +148,7 @@ class Role(Model):
         return payload
 
     def icon_url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The role's icon URL.
 

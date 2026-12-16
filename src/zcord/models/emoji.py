@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/resources/emoji"""
 
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 import regex
 
@@ -10,6 +10,9 @@ from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 CUSTOM_EMOJI_REGEX = regex.compile(
     r"^<(?P<animated>a?):(?P<name>\w{2,32}):(?P<id>\d{17,22})>$"
@@ -113,7 +116,7 @@ class Emoji(Model):
         raise ValueError(f"{self!r} is not a valid emoji")
 
     def url(
-        self, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The emoji URL.
 

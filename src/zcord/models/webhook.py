@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/resources/webhook"""
 
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
 from zcord import _cdn, enums
 from zcord.missing import MISSING
@@ -10,6 +10,9 @@ from zcord.models.channel import Channel
 from zcord.models.guild import Guild
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -66,7 +69,7 @@ class Webhook(Model):
     }
 
     def avatar_url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The default avatar URL for this webhook.
 

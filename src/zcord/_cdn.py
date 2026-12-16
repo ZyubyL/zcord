@@ -3,14 +3,20 @@
 from typing import Final, Literal, SupportsInt
 
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
-type VALID_CDN_SIZES = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
-_CDN_SIZE_VALUES: Final = (16, 32, 64, 128, 256, 512, 1024, 2048, 4096)
-_IMG: Final = (".jpg", ".jpeg", ".png", ".webp", ".avif")
-_IMG_ANIM: Final = (*_IMG, ".gif")
-_STICKER: Final = (".png", ".json", ".gif")
+
 VALID_FORMATS: Final = Literal[
     ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json"
 ]
+"""Valid media extensions for CDN links."""
+
+type VALID_CDN_SIZES = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+"""Valid media size values for CDN links."""
+
+_CDN_SIZE_VALUES: Final = (16, 32, 64, 128, 256, 512, 1024, 2048, 4096)
+
+_IMG: Final = (".jpg", ".jpeg", ".png", ".webp", ".avif")
+_IMG_ANIM: Final = (*_IMG, ".gif")
+_STICKER: Final = (".png", ".json", ".gif")
 
 
 def _pick_best_format(asset_hash: str) -> str:
@@ -37,7 +43,7 @@ def _build(
         ext = ("" if ext.startswith(".") else ".") + ext.lower()
         if ext not in allowed:
             raise ValueError(
-                "ext must be one of " f"{', '.join(allowed)}. found '{ext}'"
+                f"ext must be one of {', '.join(allowed)}. found '{ext}'"
             )
     if size not in _CDN_SIZE_VALUES:
         raise ValueError(

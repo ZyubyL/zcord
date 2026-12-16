@@ -2,13 +2,16 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar, Literal
+from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
 from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -169,7 +172,7 @@ class GuildScheduledEvent(Model):
     }
 
     def image_url(
-        self, *, ext: str | None = None, size: _cdn.VALID_CDN_SIZES = 4096
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
     ) -> str | None:
         """The scheduled event cover image URL.
 
