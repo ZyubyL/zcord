@@ -80,7 +80,7 @@ dev = [
     # Docs
     "mkdocstrings==1.0.8",
     "mkdocstrings-python==2.0.11",
-    "zensical>=0.1.5",
+    "zensical==0.1.6",
     # Tests
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
