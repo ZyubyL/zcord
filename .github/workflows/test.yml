@@ -45,10 +45,18 @@ jobs:
           python-version: "3.14"
       - run: |
           uv sync --locked --extra speed --dev
+          echo "::group::ruff"
           uv run ruff check src/zcord
+          echo "::endgroup::"
+          echo "::group::ty"
           uv run ty check src/zcord
+          echo "::endgroup::"
+          echo "::group::mypy"
           uv run mypy src/zcord
+          echo "::endgroup::"
+          echo "::group::basedpyright"
           uv run basedpyright src/zcord
+          echo "::endgroup::"
 
   test:
     needs: changes
