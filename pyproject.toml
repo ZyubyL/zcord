@@ -18,7 +18,7 @@ classifiers = [
 dependencies = [
     "aiohttp==3.14.5",
     "orjson==3.13.0",
-    "regex==2026.12.6",
+    "regex==2026.12.10",
     "typing-extensions==4.16.0 ; python_version < '3.15'",
 ]
 license = "MIT"
@@ -31,7 +31,7 @@ Documentation = "https://zcord.readthedocs.io"
 
 [project.optional-dependencies]
 speed = [
-    "uvloop==0.23.0 ; sys_platform != 'win32'",
+    "uvloop==0.24.0; sys_platform != 'win32'",
 ]
 
 [tool.ruff]
@@ -77,14 +77,18 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    # "mkdocs-materialx==10.2.3",
+    # Docs
     "mkdocstrings==1.0.8",
     "mkdocstrings-python==2.0.11",
+    "zensical>=0.1.5",
+    # Tests
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
-    "ruff==0.17.6",
-    "ty==1.2.0",
-    "zensical>=0.1.5",
+    # Type checkers
+    "ruff==0.17.7",
+    "ty==1.4.0",
+    "basedpyright==1.39.3",
+    "mypy==2.4.1",
 ]
 
 [tool.pytest.ini_options]
@@ -92,3 +96,18 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src/zcord"]
+exclude = ["^tests/"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+
+[tool.basedpyright]
+pythonVersion = "3.14"
+include = ["src/zcord"]
+exclude = ["tests"]
+typeCheckingMode = "standard"
+# Codebase uses a sentinel (MISSING) in type unions; basedpyright flags this pattern.
+reportInvalidTypeForm = false

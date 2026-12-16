@@ -5,8 +5,13 @@ from typing import Any, ClassVar
 
 from zcord import enums
 from zcord.missing import MISSING
+from zcord.models.auto_moderation import AutoModerationRule
 from zcord.models.base import Model
+from zcord.models.channel import Channel
+from zcord.models.guild import Integration
+from zcord.models.guild_scheduled_event import GuildScheduledEvent
 from zcord.models.user import User
+from zcord.models.webhook import Webhook
 from zcord.snowflake import Snowflake
 
 
@@ -62,8 +67,7 @@ class OptionalAuditEntryInfo(Model):
     """ID of the message that was targeted."""
 
     role_name: str | MISSING = MISSING
-    """Name of the role if type is \
-    [`enums.OptionalAuditEntryIntoType.ROLE`][]."""
+    """Name of the role if type is `ROLE`."""
 
     type: enums.OptionalAuditEntryInfoType
     """Type of overwritten entity."""
@@ -131,31 +135,31 @@ class AuditLog(Model):
     audit_log_entries: tuple[AuditLogEntry, ...]
     """List of audit log entries, sorted from most to least recent."""
 
-    # auto_moderation_rules: tuple[AutoModerationRule, ...]
+    auto_moderation_rules: tuple[AutoModerationRule, ...]
     """List of auto moderation rules referenced in the audit log."""
 
-    # guild_scheduled_events: tuple[GuildScheduledEvent, ...]
+    guild_scheduled_events: tuple[GuildScheduledEvent, ...]
     """List of guild scheduled events referenced in the audit log."""
 
-    # integrations: tuple[Integration, ...]
+    integrations: tuple[Integration, ...]
     """List of partial integration objects."""
 
-    # threads: tuple[Channel, ...]
+    threads: tuple[Channel, ...]
     """List of threads referenced in the audit log."""
 
     users: tuple[User, ...]
     """List of users referenced in the audit log."""
 
-    # webhooks: tuple[Webhook, ...]
+    webhooks: tuple[Webhook, ...]
     """List of webhooks referenced in the audit log."""
 
     _transforms: ClassVar = {
         # "application_commands": ApplicationCommand,
         "audit_log_entries": AuditLogEntry,
-        # "auto_moderation_rules": AutoModerationRule,
-        # "guild_scheduled_events": GuildScheduledEvent,
-        # "integrations": Integration,
-        # "threads": Channel,
+        "auto_moderation_rules": AutoModerationRule,
+        "guild_scheduled_events": GuildScheduledEvent,
+        "integrations": Integration,
+        "threads": Channel,
         "users": User,
-        # "webhooks": Webhook,
+        "webhooks": Webhook,
     }

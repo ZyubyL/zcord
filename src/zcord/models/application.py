@@ -1,13 +1,18 @@
 """https://docs.discord.com/developers/resources/application"""
 
 from dataclasses import dataclass
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, ClassVar
 
-from zcord import bitfields, enums
+from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
-from zcord.models.base import Model
+from zcord.models.base import Model, Payload
+from zcord.models.guild import Guild
+from zcord.models.team import Team
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+if TYPE_CHECKING:
+    from zcord._cdn import VALID_CDN_SIZES
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -83,8 +88,7 @@ class Application(Model):
     """Hex encoded key for verification in interactions \
     and the GameSDK's GetTicket"""
 
-    # team: Team | None = None
-    team: Any | None = None
+    team: Team | None | MISSING = MISSING
     """If the app belongs to a team, \
     this will be a list of the members of that team."""
 
@@ -92,8 +96,7 @@ class Application(Model):
     """Guild associated with the app. \
     For example, a developer support server."""
 
-    # guild: Guild | MISSING = MISSING
-    guild: Any | MISSING = MISSING
+    guild: Guild | MISSING = MISSING
     """Partial object of the associated guild."""
 
     primary_sku_id: Snowflake | MISSING = MISSING
@@ -106,6 +109,9 @@ class Application(Model):
 
     cover_image: str | MISSING = MISSING
     """App's default rich presence invite cover image hash."""
+
+    flags: bitfields.ApplicationFlag | MISSING = MISSING
+    """*(Deprecated)* App's public flags."""
 
     flags_new: bitfields.ApplicationFlag | MISSING = MISSING
     """App's public flags."""
@@ -166,9 +172,9 @@ class Application(Model):
         "id": Snowflake,
         "bot": User,
         "owner": User,
-        # "team": Team,
+        "team": Team,
         "guild_id": Snowflake,
-        # "guild": Guild,
+        "guild": Guild,
         "primary_sku_id": Snowflake,
         "flags": bitfields.ApplicationFlag,
         "flags_new": bitfields.ApplicationFlag,
@@ -177,6 +183,90 @@ class Application(Model):
         "install_params": InstallParams,
     }
 
-    @property
-    def flags(self) -> bitfields.ApplicationFlag | MISSING:
-        return self.flags_new
+    def _check_after(self, payload: Payload) -> Payload:
+        if payload.get("flags_new") is not None:
+            payload["flags_new"] = str(payload["flags_new"])
+        return payload
+
+    def icon_url(
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The application's icon URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.icon is None:
+            return None
+        return _cdn.application_icon(
+            application_id=self.id, asset_hash=self.icon, ext=ext, size=size
+        )
+
+    def cover_url(
+        self, *, ext: str | None = None, size: VALID_CDN_SIZES = 4096
+    ) -> str | None:
+        """The application's cover URL.
+
+        Args:
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        if self.cover_image is MISSING:
+            return None
+        return _cdn.application_cover(
+            application_id=self.id,
+            asset_hash=self.cover_image,
+            ext=ext,
+            size=size,
+        )
+
+    def asset_url(
+        self,
+        asset_id: str,
+        *,
+        ext: str | None = None,
+        size: VALID_CDN_SIZES = 4096,
+    ) -> str:
+        """The application's asset URL.
+
+        Args:
+            asset_id:
+                The asset ID to retrieve the URL.
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        return _cdn.application_asset(
+            application_id=self.id, asset_id=asset_id, ext=ext, size=size
+        )
+
+    def store_page_asset_url(
+        self,
+        asset_id: str,
+        *,
+        ext: str | None = None,
+        size: VALID_CDN_SIZES = 4096,
+    ) -> str:
+        """The application's store page asset URL.
+
+        Args:
+            asset_id:
+                The asset ID to retrieve the URL.
+            ext:
+                The file extension for this URL, or auto when omitted.
+            size:
+                The image size for this URL, must be a power of 2 between \
+                16 and 4096.
+        """
+        return _cdn.store_page_asset(
+            application_id=self.id, asset_id=asset_id, ext=ext, size=size
+        )

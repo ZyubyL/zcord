@@ -458,7 +458,8 @@ class RPCCloseEventCode(IntEnum):
 
 
 class DynamicFieldType(IntEnum):
-    """[`DynamicField`][] type that determines its value format.
+    """[`DynamicField`][zcord.models.DynamicField] types.
+    its value format.
 
     [Official docs](https://docs.discord.com/developers/resources/application-identity-profile#dynamic-field-object-dynamic-field-types)
     """
@@ -474,9 +475,11 @@ class DynamicFieldType(IntEnum):
 
 
 class ApplicationRoleConnectionMetadataType(IntEnum):
-    """
+    """[ApplicationRoleConnectionMetadata][zcord.models.ApplicationRoleConnectionMetadata] \
+    metadata types.
+
     [Official docs](https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-type)
-    """
+    """  # noqa: E501
 
     INTEGER_LESS_THAN_OR_EQUAL = 1
     """The metadata value (`int`) is less than or equal \
@@ -551,7 +554,8 @@ class ActivityLocationKind(StrEnum):
 
 
 class AuditLogEvent(IntEnum):
-    """
+    """[`AuditLogEntry`][zcord.models.AuditLogEntry] action types.
+
     [Official docs](https://docs.discord.com/developers/resources/audit-log#audit-log-entry-object-audit-log-events)
     """
 
@@ -770,7 +774,7 @@ class AuditLogEvent(IntEnum):
 
 
 class TriggerType(IntEnum):
-    """[`AutoModerationRule`][] trigger types.
+    """[`AutoModerationRule`][zcord.models.AutoModerationRule] trigger types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-trigger-types)
     """
@@ -793,7 +797,8 @@ class TriggerType(IntEnum):
 
 
 class KeywordPresetType(IntEnum):
-    """Auto moderation [`TriggerMetadata`][] keyword preset types.
+    """Auto moderation [`TriggerMetadata`][zcord.models.TriggerMetadata] \
+    keyword preset types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-keyword-preset-types)
     """
@@ -809,7 +814,7 @@ class KeywordPresetType(IntEnum):
 
 
 class EventType(IntEnum):
-    """[`AutoModerationRule`][] event types.
+    """[`AutoModerationRule`][zcord.models.AutoModerationRule] event types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-rule-object-event-types)
     """
@@ -822,7 +827,7 @@ class EventType(IntEnum):
 
 
 class ActionType(IntEnum):
-    """[`AutoModerationAction`][] action types.
+    """[`AutoModerationAction`][zcord.models.AutoModerationAction] action types.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-types)
     """
@@ -843,7 +848,7 @@ class ActionType(IntEnum):
 
 
 class ChannelType(IntEnum):
-    """[`Channel`][] types.
+    """[`Channel`][zcord.models.Channel] types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-types)
     """
@@ -868,16 +873,16 @@ class ChannelType(IntEnum):
     (formerly news channels)."""
 
     ANNOUNCEMENT_THREAD = 10
-    """A temporary sub-channel within a [`GUILD_ANNOUNCEMENT`][] channel."""
+    """A temporary sub-channel within a `GUILD_ANNOUNCEMENT` channel."""
 
     PUBLIC_THREAD = 11
-    """A temporary sub-channel within a [`GUILD_TEXT`][] \
-    or [`GUILD_FORUM`][] channel."""
+    """A temporary sub-channel within a `GUILD_TEXT` or `GUILD_FORUM` \
+    channel."""
 
     PRIVATE_THREAD = 12
-    """A temporary sub-channel within a [`GUILD_TEXT`][] channel \
-    that is only viewable by those invited \
-    and those with the [`MANAGE_THREADS`][] permission."""
+    """A temporary sub-channel within a `GUILD_TEXT` channel \
+    that is only viewable by those invited and those with the \
+    [`MANAGE_THREADS`][zcord.bitfields.Permission] permission."""
 
     GUILD_STAGE_VOICE = 13
     """A voice channel for hosting events with an audience."""
@@ -888,10 +893,19 @@ class ChannelType(IntEnum):
     GUILD_FORUM = 15
     """Channel that can only contain threads."""
 
-    # TODO: Discord said this is unstable
-    # GUILD_MEDIA = 16
-    """Channel that can only contain threads, \
-    similar to [`GUILD_FORUM`] channels."""
+    GUILD_MEDIA = 16
+    """Channel that can only contain threads, similar to `GUILD_FORUM` \
+    channels."""
+
+
+class OverwriteType(IntEnum):
+    """[`Overwrite`][zcord.models.Overwrite] types."""
+
+    ROLE = 0
+    """Permissions based on a role."""
+
+    MEMBER = 1
+    """Permissions for a specific member."""
 
 
 class VideoQualityMode(IntEnum):
@@ -908,7 +922,7 @@ class VideoQualityMode(IntEnum):
 
 
 class SortOrderType(IntEnum):
-    """Forum [`Channel`][] sort order types.
+    """Forum [`Channel`][zcord.models.Channel] sort order types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-sort-order-types)
     """
@@ -921,7 +935,7 @@ class SortOrderType(IntEnum):
 
 
 class ForumLayoutType(IntEnum):
-    """Forum [`Channel`][] layout types.
+    """Forum [`Channel`][zcord.models.Channel] layout types.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-forum-layout-types)
     """
@@ -937,7 +951,7 @@ class ForumLayoutType(IntEnum):
 
 
 class EntitlementType(IntEnum):
-    """[`Entitlement`][] types.
+    """[`Entitlement`][zcord.models.Entitlement] types.
 
     [Official docs](https://docs.discord.com/developers/resources/entitlement#entitlement-object-entitlement-types)
     """
@@ -968,7 +982,7 @@ class EntitlementType(IntEnum):
 
 
 class DefaultMessageNotificationLevel(IntEnum):
-    """[`Guild`][] default message notification levels.
+    """[`Guild`][zcord.models.Guild] default message notification levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-default-message-notification-level)
     """
@@ -982,7 +996,7 @@ class DefaultMessageNotificationLevel(IntEnum):
 
 
 class ExplicitContentFilterLevel(IntEnum):
-    """[`Guild`][] explicit content filter levels.
+    """[`Guild`][zcord.models.Guild] explicit content filter levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-explicit-content-filter-level)
     """
@@ -998,7 +1012,7 @@ class ExplicitContentFilterLevel(IntEnum):
 
 
 class MFALevel(IntEnum):
-    """[`Guild`][] multi factor authentication levels.
+    """[`Guild`][zcord.models.Guild] multi factor authentication levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-mfa-level)
     """
@@ -1011,7 +1025,7 @@ class MFALevel(IntEnum):
 
 
 class VerificationLevel(IntEnum):
-    """[`Guild`][] verification levels.
+    """[`Guild`][zcord.models.Guild] verification levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-verification-level)
     """
@@ -1033,19 +1047,27 @@ class VerificationLevel(IntEnum):
 
 
 class GuildAgeRestrictionLevel(IntEnum):
-    """[`Guild`][] age-restriction levels.
+    """[`Guild`][zcord.models.Guild] age-restriction levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-guild-nsfw-level)
     """
 
     DEFAULT = 0
+    """Guild is not yet rated by Discord."""
+
     EXPLICIT = 1
+    """Guild has mature content only suitable for users over 18."""
+
     SAFE = 2
+    """Guild is safe for work."""
+
     AGE_RESTRICTED = 3
+    """Guild has mildly mature content that may not be suitable \
+    for users under 18."""
 
 
 class PremiumTier(IntEnum):
-    """[`Guild`][] server boost levels.
+    """[`Guild`][zcord.models.Guild] server boost levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-premium-tier)
     """
@@ -1064,17 +1086,21 @@ class PremiumTier(IntEnum):
 
 
 class IntegrationExpireBehavior(IntEnum):
-    """[`Integration`][] expiring subscribers behaviors.
+    """[`Integration`][zcord.models.Integration] \
+    expiring subscribers behaviors.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#integration-object-integration-expire-behaviors)
     """
 
     REMOVE_ROLE = 0
+    """Remove the subscriber role from the user on expiration."""
+
     KICK = 1
+    """Remove the user from the guild on expiration."""
 
 
 class OnboardingMode(IntEnum):
-    """[`GuildOnboarding`][] onboarding modes.
+    """[`GuildOnboarding`][zcord.models.GuildOnboarding] onboarding modes.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-onboarding-mode)
     """
@@ -1087,17 +1113,20 @@ class OnboardingMode(IntEnum):
 
 
 class PromptType(IntEnum):
-    """[`GuildOnboarding`][] prompt types.
+    """[`GuildOnboarding`][zcord.models.GuildOnboarding] prompt types.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-onboarding-object-prompt-types)
     """
 
     MULTIPLE_CHOICE = 0
+    """Prompt offers multiple options to select from."""
+
     DROPDOWN = 1
+    """Prompt offers a dropdown menu to select from."""
 
 
 class GuildScheduledEventPrivacyLevel(IntEnum):
-    """[`GuildScheduledEvent`][] privacy levels.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] privacy levels.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-privacy-level)
     """
@@ -1107,18 +1136,23 @@ class GuildScheduledEventPrivacyLevel(IntEnum):
 
 
 class GuildScheduledEventEntityType(IntEnum):
-    """[`GuildScheduledEvent`][] entity types.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] entity types.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-object-guild-scheduled-event-entity-types)
     """
 
     STAGE_INSTANCE = 1
+    """The scheduled event is in a stage channel."""
+
     VOICE = 2
+    """The scheduled event is in a voice channel."""
+
     EXTERNAL = 3
+    """The scheduled event is somewhere else not associated with Discord."""
 
 
 class GuildScheduledEventStatus(IntEnum):
-    """[`GuildScheduledEvent`][] statuses.
+    """[`GuildScheduledEvent`][zcord.models.GuildScheduledEvent] statuses.
 
     Once this is set to `COMPLETED` or `CANCELED`.
     It can no longer be updated.
@@ -1127,16 +1161,23 @@ class GuildScheduledEventStatus(IntEnum):
     """
 
     SCHEDULED = 1
+    """The scheduled event has not started yet."""
+
     ACTIVE = 2
+    """The scheduled event is currently active."""
+
     COMPLETED = 3
+    """The scheduled event has ended."""
+
     CANCELED = 4
+    """The scheduled event was canceled."""
 
 
 class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] frequency.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrennceRule] frequency.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
-    """
+    """  # noqa: E501
 
     YEARLY = 0
     MONTHLY = 1
@@ -1145,10 +1186,10 @@ class GuildScheduledEventRecurrenceRuleFrequency(IntEnum):
 
 
 class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] weekdays.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrenceRule] weekdays.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-frequency)
-    """
+    """  # noqa: E501
 
     MONDAY = 0
     TUESDAY = auto()
@@ -1160,10 +1201,10 @@ class GuildScheduledEventRecurrenceRuleWeekday(IntEnum):
 
 
 class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
-    """[`GuildScheduledEventRecurrenceRule`][] months.
+    """[`GuildScheduledEventRecurrenceRule`][zcord.models.GuildScheduledEventRecurrenceRule] months.
 
     [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-recurrence-rule-object-guild-scheduled-event-recurrence-rule-month)
-    """
+    """  # noqa: E501
 
     JANUARY = 1
     FEBRUARY = auto()
@@ -1180,86 +1221,218 @@ class GuildScheduledEventRecurrenceRuleMonth(IntEnum):
 
 
 class InviteType(IntEnum):
-    """[`Invite`][] types.
+    """[`Invite`][zcord.models.Invite] types.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-types)
     """
 
     GUILD = 0
+    """Joins the user to a guild."""
+
     GROUP_DM = 1
+    """Joins the user to a GDM."""
+
     FRIEND = 2
+    """Adds the user as a friend."""
 
 
 class InviteTargetType(IntEnum):
-    """[`Invite`][] target types.
+    """[`Invite`][zcord.models.Invite] target types.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-target-types)
     """
 
     STREAM = 1
+    """The invite is for a stream in a voice channel."""
+
     EMBEDDED_APPLICATION = 2
+    """The invite is for an Activity in a voice channel."""
 
 
 class MessageType(IntEnum):
-    """[`Message`][] types.
+    """[`Message`][zcord.models.Message] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-types)
     """
 
     DEFAULT = 0
+    """A default message.
+
+    Deletable: True
+    """
+
     RECIPIENT_ADD = 1
+    """A message sent when a user is added to a group DM or thread.
+
+    Deletable: False
+    """
+
     RECIPIENT_REMOVE = 2
+    """A message sent when a user is removed from a group DM or thread.
+
+    Deletable: False
+    """
+
     CALL = 3
+    """A message sent when a user creates a call in a private channel.
+
+    Deletable: False
+    """
+
     CHANNEL_NAME_CHANGE = 4
+    """A message sent when a group DM or thread's name is changed.
+
+    Deletable: False
+    """
+
     CHANNEL_ICON_CHANGE = 5
+    """A message sent when a group DM's icon is changed.
+
+    Deletable: False
+    """
+
     CHANNEL_PINNED_MESSAGE = 6
+    """A message sent when a message is pinned in a channel.
+
+    Deletable: True
+    """
+
     USER_JOIN = 7
+    """A message sent when a user joins a guild.
+
+    Deletable: True
+    """
+
     GUILD_BOOST = 8
+    """A message sent when a user subscribes to (boosts) a guild.
+
+    Deletable: true
+    """
+
     GUILD_BOOST_TIER_1 = 9
+    """A message sent when a user subscribes to (boosts) a guild to tier 1.
+
+    Deletable: True
+    """
+
     GUILD_BOOST_TIER_2 = 10
+    """A message sent when a user subscribes to (boosts) a guild to tier 2.
+
+    Deletable: True
+    """
+
     GUILD_BOOST_TIER_3 = 11
+    """A message sent when a user subscribes to (boosts) a guild to tier 3.
+
+    Deletable: True
+    """
+
     CHANNEL_FOLLOW_ADD = 12
+    """A message sent when a news channel is followed.
+
+    Deletable: True
+    """
+
     GUILD_DISCOVERY_DISQUALIFIED = 14
+    """A message sent when a guild is disqualified from discovery."""
+
     GUILD_DISCOVERY_REQUALIFIED = 15
+    """A message sent when a guild requalifies for discovery."""
+
     GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = 16
+    """A message sent when a guild has failed discovery requirements for a week.
+    """
+
     GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = 17
+    """A message sent when a guild has failed discovery requirements \
+    for 3 weeks."""
+
     THREAD_CREATED = 18
+    """A message sent when a thread is created."""
+
     REPLY = 19
+    """A message sent when a user replies to a message."""
+
     CHAT_INPUT_COMMAND = 20
+    """A message sent when a user uses a slash command."""
+
     THREAD_STARTER_MESSAGE = 21
+    """A message sent when a thread starter message is added to a thread."""
+
     GUILD_INVITE_REMINDER = 22
+    """A message sent to remind users to invite friends to a guild."""
+
     CONTEXT_MENU_COMMAND = 23
+    """A message sent when a user uses a context menu command."""
+
     AUTO_MODERATION_ACTION = 24
+    """A message sent when auto moderation takes an action."""
+
     ROLE_SUBSCRIPTION_PURCHASE = 25
+    """A message sent when a user purchases or renews a role subscription."""
+
     INTERACTION_PREMIUM_UPSELL = 26
+    """A message sent when a user is upsold to a premium interaction."""
+
     STAGE_START = 27
+    """A message sent when a stage channel starts."""
+
     STAGE_END = 28
+    """A message sent when a stage channel ends."""
+
     STAGE_SPEAKER = 29
+    """A message sent when a user starts speaking in a stage channel."""
+
     STAGE_TOPIC = 31
+    """A message sent when a stage channel's topic is changed."""
+
     GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = 32
+    """A message sent when a user purchases an application premium subscription.
+    """
+
     GUILD_INCIDENT_ALERT_MODE_ENABLED = 36
+    """A message sent when a user enabled lockdown for the guild."""
+
     GUILD_INCIDENT_ALERT_MODE_DISABLED = 37
+    """A message sent when a user disables lockdown for the guild."""
+
     GUILD_INCIDENT_REPORT_RAID = 38
+    """A message sent when a user reports a raid for the guild."""
+
     GUILD_INCIDENT_REPORT_FALSE_ALARM = 39
+    """A message sent when a user reports a false alarm for the guild."""
+
     PURCHASE_NOTIFICATION = 44
+    """A message sent when a user purchases a guild product."""
+
     POLL_RESULT = 46
+    """A message sent when a poll is finalized."""
 
 
 class MessageActivityType(IntEnum):
-    """[`MessageActivity`][] types.
+    """[`MessageActivity`][zcord.models.MessageActivity] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-activity-types)
     """
 
     JOIN = 1
+    """Allows others to join a game with the user."""
+
     SPECTATE = 2
+    """Allows others to spectate a game the user is playing."""
+
     LISTEN = 3
+    """Allows others to listen to a song with the user."""
+
     JOIN_REQUEST = 5
+    """Asks others to invite the user to a game."""
+
     STREAM_REQUEST = 6
+    """Asks others to stream the game."""
 
 
 class MessageReferenceType(IntEnum):
-    """[`MessageReference`][] types.
+    """[`MessageReference`][zcord.models.MessageReference] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-reference-types)
     """
@@ -1272,7 +1445,7 @@ class MessageReferenceType(IntEnum):
 
 
 class EmbedType(StrEnum):
-    """[`Embed`][] types.
+    """[`Embed`][zcord.models.Embed] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-types)
     """
@@ -1299,14 +1472,14 @@ class EmbedType(StrEnum):
     """Link embed."""
 
     POLL_RESULT = "poll_result"
-    """[`Poll`][] result embed."""
+    """[`Poll`][zcord.models.Poll] result embed."""
 
     COMPONENTS = "components"
     """Link preview built from Discord components."""
 
 
 class AllowedMentionType(StrEnum):
-    """[`AllowMention`][] types.
+    """[`AllowedMention`][] types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#allowed-mentions-object-allowed-mention-types)
     """
@@ -1322,29 +1495,43 @@ class AllowedMentionType(StrEnum):
 
 
 class BaseThemeType(IntEnum):
-    """[`SharedClientTheme`][] base theme types.
+    """[`SharedClientTheme`][zcord.models.SharedClientTheme] base theme types.
 
     [Official docs](https://docs.discord.com/developers/resources/message#base-theme-types)
     """
 
     UNSET = 0
+    """Custom theme base them is not set.
+
+    Notes:
+        This is equivalent to `DARK`.
+    """
+
     DARK = 1
+    """Default Discord dark theme."""
+
     LIGHT = 2
+    """Discord light theme."""
+
     DARKER = 3
+    """Discord darker theme."""
+
     MIDNIGHT = 4
+    """Discord midnight (AMOLED) theme."""
 
 
 class LayoutType(IntEnum):
-    """[`Poll`][] layout types.
+    """[`Poll`][zcord.models.Poll] layout types.
 
     [Official docs](https://docs.discord.com/developers/resources/poll#layout-type)
     """
 
     DEFAULT = 1
+    """The default layout type."""
 
 
-class SKUType(IntEnum):
-    """[`SKU`][] types.
+class SkuType(IntEnum):
+    """[`Sku`][zcord.models.Sku] types.
 
     [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-types)
     """
@@ -1363,17 +1550,20 @@ class SKUType(IntEnum):
 
 
 class PrivacyLevel(IntEnum):
-    """[`StageInstance`][] privacy levels.
+    """[`StageInstance`][zcord.models.StageInstance] privacy levels.
 
     [Official docs](https://docs.discord.com/developers/resources/stage-instance#stage-instance-object-privacy-level)
     """
+
+    PUBLIC = 1
+    """The Stage instance is visible publicly. (deprecated)"""
 
     GUILD_ONLY = 2
     """The Stage instance is visible to only guild members."""
 
 
 class StickerType(IntEnum):
-    """[`Sticker`][] types.
+    """[`Sticker`][zcord.models.Sticker] types.
 
     [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types)
     """
@@ -1386,19 +1576,26 @@ class StickerType(IntEnum):
 
 
 class StickerFormatType(IntEnum):
-    """[`Sticker`][] format types.
+    """[`Sticker`][zcord.models.Sticker] format types.
 
     [Official docs](https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-format-types)
     """
 
     PNG = 1
+    """PNG."""
+
     APNG = 2
+    """Animated PNG."""
+
     LOTTIE = 3
+    """JSON type."""
+
     GIF = 4
+    """GIF."""
 
 
 class SubscriptionStatus(IntEnum):
-    """[`Subscription`] statuses.
+    """[`Subscription`][zcord.models.Subscription] statuses.
 
     [Official docs](https://docs.discord.com/developers/resources/subscription#subscription-statuses)
     """
@@ -1414,7 +1611,7 @@ class SubscriptionStatus(IntEnum):
 
 
 class PremiumType(IntEnum):
-    """[`User`][]'s nitro subscription levels.
+    """[`User`][zcord.models.User]'s nitro subscription levels.
 
     [Official docs](https://docs.discord.com/developers/resources/user#user-object-premium-types)
     """
@@ -1433,7 +1630,7 @@ class PremiumType(IntEnum):
 
 
 class NameplatePalette(StrEnum):
-    """[`Nameplate`][] `palette`s.
+    """[`Nameplate`][zcord.models.Nameplate] `palette`s.
 
     [Official docs](https://docs.discord.com/developers/resources/user#nameplate-nameplate-structure)
     """
@@ -1452,7 +1649,7 @@ class NameplatePalette(StrEnum):
 
 
 class Service(StrEnum):
-    """[`Connection`][] services.
+    """[`Connection`][zcord.models.Connection] services.
 
     [Official docs](https://docs.discord.com/developers/resources/user#connection-object-services)
     """
@@ -1484,7 +1681,7 @@ class Service(StrEnum):
 
 
 class VisibilityType(IntEnum):
-    """[`Connection`][] visibility types.
+    """[`Connection`][zcord.models.Connection] visibility types.
 
     [Official docs](https://docs.discord.com/developers/resources/user#connection-object-visibility-types)
     """
@@ -1497,7 +1694,7 @@ class VisibilityType(IntEnum):
 
 
 class WebhookType(IntEnum):
-    """[`Webhook`][] types.
+    """[`Webhook`][zcord.models.Webhook] types.
 
     [Official docs](https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types)
     """
@@ -1862,3 +2059,35 @@ class WebhookEventBodyType(StrEnum):
 class OptionalAuditEntryInfoType(StrEnum):
     ROLE = "0"
     MEMBER = "1"
+
+
+class InteractionType(IntEnum):
+    """[`Interaction`][] types.
+
+    [Official docs](https://docs.discord.com/developers/interactions/receiving-and-responding#interaction-object-interaction-type)
+    """
+
+    PING = 1
+    """Discord is pinging the application """
+
+    APPLICATION_COMMAND = 2
+    """User uses an application command"""
+
+    MESSAGE_COMPONENT = 3
+    """User triggers a message component"""
+
+    APPLICATION_COMMAND_AUTOCOMPLETE = 4
+    """User is requesting an application command option to be auto-completed"""
+
+    MODAL_SUBMIT = 5
+    """User submits a modal"""
+
+
+class MembershipState(IntEnum):
+    """[`TeamMember`][zcord.models.TeamMember] membership states.
+
+    [Official docs](https://docs.discord.com/developers/topics/teams#data-models-membership-state-enum)
+    """
+
+    INVITED = 1
+    ACCEPTED = 2

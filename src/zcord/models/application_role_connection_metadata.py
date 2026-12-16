@@ -10,7 +10,8 @@ from zcord.models.base import Model
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ApplicationRoleConnectionMetadata(Model):
-    """A representation of role connection metadata for an [`Application`].
+    """A representation of role connection metadata for an \
+    [`Application`][zcord.models.Application].
 
     [Official docs](https://docs.discord.com/developers/resources/application-role-connection-metadata#application-role-connection-metadata-object-application-role-connection-metadata-structure)
     """

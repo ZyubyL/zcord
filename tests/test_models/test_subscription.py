@@ -1,0 +1,19 @@
+from zcord.models import Subscription
+
+SUBSCRIPTION = {
+    "id": "1278078770116427839",
+    "user_id": "1088605110638227537",
+    "sku_ids": ["1158857122189168803"],
+    "entitlement_ids": [],
+    "renewal_sku_ids": None,
+    "current_period_start": "2024-08-27T19:48:44.406602+00:00",
+    "current_period_end": "2024-09-27T19:48:44.406602+00:00",
+    "status": 0,
+    "canceled_at": None,
+}
+
+
+def test_subscription_serialization():
+    d = Subscription._from_payload(SUBSCRIPTION)
+
+    assert d._to_payload() == SUBSCRIPTION

@@ -2,7 +2,7 @@
 - DO use google style docstring
 - DO use `uv` for tooling, below tooling must be ran through `uv run`
 - DO use `ruff` for linting
-- DO use `ty` for type checking
+- DO use `ty`, `basedpyright` (standard), `mypy` for type checking
 - DO use `mkdocs` for documentation
 - DO add tests for the library
 - DO NOT add unrelated tests (Python builtins/3rd party libraries)

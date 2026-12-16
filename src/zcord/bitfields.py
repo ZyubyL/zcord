@@ -181,8 +181,20 @@ class Permission(IntFlag):
     """Allows bypassing slowmode restrictions."""
 
 
+class RoleFlag(IntFlag):
+    """[`Role`][zcord.models.Role] bitflags.
+
+    [Official docs](https://docs.discord.com/developers/topics/permissions#role-object-role-flags)
+    """
+
+    NONE = 0
+
+    IN_PROMPT = 1 << 0
+    """Role can be selected by members in an onboarding prompt."""
+
+
 class ApplicationFlag(IntFlag):
-    """[`Application`][] bitflags.
+    """[`Application`][zcord.models.Applicationn] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/application#application-object-application-flags)
     """
@@ -228,7 +240,7 @@ class ApplicationFlag(IntFlag):
 
 
 class ChannelFlag(IntFlag):
-    """[`Channel`][] bitflags.
+    """[`Channel`][zcord.models.Channel] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#channel-object-channel-flags)
     """
@@ -261,7 +273,7 @@ class ChannelFlag(IntFlag):
 
 
 class SystemChannelFlag(IntFlag):
-    """[`Guild`][]'s system channel flags.
+    """[`Guild`][zcord.models.Guild]'s system channel flags.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-object-system-channel-flags)
     """
@@ -286,10 +298,12 @@ class SystemChannelFlag(IntFlag):
 
 
 class GuildMemberFlag(IntFlag):
-    """[`GuildMember`][] bitflags.
+    """[`GuildMember`][zcord.models.GuildMember] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/guild#guild-member-object-guild-member-flags)
     """
+
+    DEFAULT = 0
 
     DID_REJOIN = 1 << 0
     """Member has left and rejoined the guild."""
@@ -324,7 +338,7 @@ class GuildMemberFlag(IntFlag):
 
 
 class GuildInviteFlag(IntFlag):
-    """[`Guild`][] [`Invite`][] bitflags.
+    """[`Guild`][zcord.models.Guild] [`Invite`][] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-guild-invite-flags)
     """
@@ -334,7 +348,7 @@ class GuildInviteFlag(IntFlag):
 
 
 class LobbyMemberFlag(IntFlag):
-    """[`LobbyMember`][] bitflags.
+    """[`LobbyMember`][zcord.models.LobbyMessage] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/lobby#lobby-member-object-lobby-member-flags)
     """
@@ -344,7 +358,7 @@ class LobbyMemberFlag(IntFlag):
 
 
 class MessageFlag(IntFlag):
-    """[`Message`][] bitflags.
+    """[`Message`][zcord.models.Message] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#message-object-message-flags)
     """
@@ -397,7 +411,7 @@ class MessageFlag(IntFlag):
 
 
 class EmbedFlag(IntFlag):
-    """[`Embed`][] bitflags.
+    """[`Embed`][zcord.models.Embed] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-flags)
     """
@@ -418,7 +432,7 @@ class EmbedFlag(IntFlag):
 
 
 class EmbedMediaFlag(IntFlag):
-    """[`Embed`][] media bitflags.
+    """[`Embed`][zcord.models.Embed] media bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/message#embed-object-embed-media-flags)
     """
@@ -457,8 +471,8 @@ class AttachmentFlag(IntFlag):
     by Discord's content scanning."""
 
 
-class SKUFlag(IntFlag):
-    """[`SKU`][] bitflags.
+class SkuFlag(IntFlag):
+    """[`Sku`][zcord.models.Sku] bitflags.
 
     [Official docs](https://docs.discord.com/developers/resources/sku#sku-object-sku-flags)
     """

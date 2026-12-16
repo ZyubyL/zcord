@@ -11,7 +11,7 @@ from zcord.snowflake import Snowflake
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class ActionMetadata(Model):
-    """[`AutoModerationAction`][] `metadata`.
+    """[`AutoModerationAction`][zcord.models.AutoModerationAction] metadata.
 
     [Official docs](https://docs.discord.com/developers/resources/auto-moderation#auto-moderation-action-object-action-metadata)
     """
