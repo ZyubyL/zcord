@@ -14,9 +14,9 @@ Welcome to Zcord documentation page.
 
     [:octicons-arrow-right-24: Go to install](#installation)
 
-- :fontawesome-solid-exclamation-circle:{ .lg .middle } **Gateway and HTTP-only (WIP)**
+<!--- :fontawesome-solid-exclamation-circle:{ .lg .middle } **Gateway and HTTP-only (WIP)**
 
-    [:octicons-arrow-right-24: See examples](#example)
+    [:octicons-arrow-right-24: See examples](#example)-->
 
 - :material-api:{ .lg .middle } **Usage**
 

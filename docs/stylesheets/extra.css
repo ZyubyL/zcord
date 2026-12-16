@@ -53,6 +53,8 @@
     /* Page content */
     --md-primary-fg-color: var(--blue);
     --md-default-bg-color: var(--base);
+    --md-default-fg-color--lightest: var(--mantle);
+    --md-default-fg-color--light: var(--subtext0);
     --md-default-fg-color: var(--text);
 
     /* Topbar */
