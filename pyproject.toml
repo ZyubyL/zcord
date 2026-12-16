@@ -77,14 +77,19 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    # Docs
     "mkdocs==1.6.1",
     "mkdocs-materialx==10.2.3",
     "mkdocstrings==1.0.8",
     "mkdocstrings-python==2.0.11",
+    # Tests
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
+    # Type checkers
     "ruff==0.17.7",
     "ty==1.4.0",
+    "basedpyright==1.39.3",
+    "mypy==2.4.1",
 ]
 
 [tool.pytest.ini_options]
@@ -92,3 +97,18 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+python_version = "3.14"
+files = ["src/zcord"]
+exclude = ["^tests/"]
+ignore_missing_imports = true
+warn_unused_ignores = false
+
+[tool.basedpyright]
+pythonVersion = "3.14"
+include = ["src/zcord"]
+exclude = ["tests"]
+typeCheckingMode = "standard"
+# Codebase uses a sentinel (MISSING) in type unions; basedpyright flags this pattern.
+reportInvalidTypeForm = false

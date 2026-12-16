@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/resources/emoji"""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar
+from typing import ClassVar
 
 import regex
 
@@ -11,15 +11,12 @@ from zcord.models.base import Model
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
-if TYPE_CHECKING:
-    import re
-
-CUSTOM_EMOJI_REGEX: re.Pattern = regex.compile(
+CUSTOM_EMOJI_REGEX = regex.compile(
     r"^<(?P<animated>a?):(?P<name>\w{2,32}):(?P<id>\d{17,22})>$"
 )
 """Custom emoji regex."""
 
-_EMOJI_REGEX: re.Pattern = regex.compile(r"\X")
+_EMOJI_REGEX = regex.compile(r"\X")
 
 
 def is_unicode_emoji(emoji: str) -> bool:
@@ -69,12 +66,12 @@ class Emoji(Model):
     }
 
     def to_string(self) -> str | None:
-        if self.name is not None:
-            if is_unicode_emoji(self.name):
-                return self.name
-            else:
-                prefix = "a" if self.animated is not MISSING else ""
-                return f"<{prefix}:{self.name}:{self.id}>"
+        if self.name is None:
+            return None
+        if is_unicode_emoji(self.name):
+            return self.name
+        prefix = "a" if self.animated is not MISSING else ""
+        return f"<{prefix}:{self.name}:{self.id}>"
 
     @classmethod
     def from_string(cls, emoji: str) -> Emoji:

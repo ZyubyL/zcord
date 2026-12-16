@@ -70,6 +70,8 @@ async def _read_ratelimit(resp: aiohttp.ClientResponse) -> tuple[float, bool]:
 
     if (retry_after := body.get("retry_after")) is None:
         retry_after = resp.headers.get(_H_RETRY_AFTER, 1.0)
+    if not isinstance(retry_after, (str, bytes, bytearray, int, float)):
+        retry_after = 1.0
 
     is_global = (
         body.get("global") is True or resp.headers.get(_H_SCOPE) == "global"

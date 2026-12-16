@@ -31,7 +31,6 @@ jobs:
             relevant:
               - "tests/**"
               - "src/**"
-              - "scripts/**"
               - ".github/workflows/test.yml"
               - "pyproject.toml"
 
@@ -48,6 +47,8 @@ jobs:
           uv sync --locked --extra speed --dev
           uv run ruff check src/zcord
           uv run ty check src/zcord
+          uv run mypy src/zcord
+          uv run basedpyright src/zcord
 
   test:
     needs: changes

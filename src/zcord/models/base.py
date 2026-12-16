@@ -63,7 +63,12 @@ def _ensure_schema(cls: type[Model]) -> None:
                 key=f.name,
                 has_default=has_default or has_factory,
                 default=None if has_factory else f.default,
-                default_factory=f.default_factory if has_factory else None,
+                default_factory=(
+                    f.default_factory
+                    if has_factory
+                    and f.default_factory is not dataclasses.MISSING
+                    else None
+                ),
                 load=_compile_loader(transforms.get(f.name)),
                 dump=_dump_value,
             )

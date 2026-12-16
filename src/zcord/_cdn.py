@@ -1,9 +1,10 @@
 """https://docs.discord.com/developers/reference#image-formatting"""
 
-from typing import Final, Literal, SupportsInt, get_args
+from typing import Final, Literal, SupportsInt
 
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
-VALID_CDN_SIZES: Final = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+type VALID_CDN_SIZES = Literal[16, 32, 64, 128, 256, 512, 1024, 2048, 4096]
+_CDN_SIZE_VALUES: Final = (16, 32, 64, 128, 256, 512, 1024, 2048, 4096)
 _IMG: Final = (".jpg", ".jpeg", ".png", ".webp", ".avif")
 _IMG_ANIM: Final = (*_IMG, ".gif")
 _STICKER: Final = (".png", ".json", ".gif")
@@ -38,10 +39,10 @@ def _build(
             raise ValueError(
                 "ext must be one of " f"{', '.join(allowed)}. found '{ext}'"
             )
-    if size not in get_args(VALID_CDN_SIZES):
+    if size not in _CDN_SIZE_VALUES:
         raise ValueError(
             "size must be one of "
-            f"{', '.join([str(s) for s in get_args(VALID_CDN_SIZES)])}. "
+            f"{', '.join([str(s) for s in _CDN_SIZE_VALUES])}. "
             f"found '{size}'"
         )
     return (
