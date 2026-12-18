@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any, TypeVar
 
 from zcord import errors
 from zcord.missing import MISSING
+from zcord.models.application import Application
 from zcord.models.base import Model
 from zcord.models.user import User
 
@@ -14,6 +15,7 @@ if TYPE_CHECKING:
     from zcord.snowflake import Snowflake
 
 __all__ = (
+    "get_current_bot_application_information",
     "get_current_user",
     "get_user",
 )
@@ -45,6 +47,18 @@ async def _get_model[T: Model](
     """Perform a request and parse the body into a model."""
     body = await _request_dict(transport, method, path, **kwargs)
     return model._from_payload(body)
+
+
+async def get_current_bot_application_information(
+    transport: Transport,
+) -> Application:
+    """Get the bot's application object.
+
+    https://docs.discord.com/developers/topics/oauth2#get-current-bot-application-information
+    """
+    return await _get_model(
+        transport, Application, "GET", "/oauth2/applications/@me"
+    )
 
 
 async def get_current_user(transport: Transport) -> User:
