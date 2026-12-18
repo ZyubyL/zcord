@@ -1,17 +1,14 @@
 """Discord REST API."""
 
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any
 
 from zcord import errors
-from zcord.missing import MISSING
 from zcord.models.application import Application
 from zcord.models.base import Model
 from zcord.models.user import User
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
-
-    from zcord.http.transport import Transport
+    from zcord.http.transport import Body, Transport
     from zcord.snowflake import Snowflake
 
 __all__ = (
@@ -20,33 +17,46 @@ __all__ = (
     "get_user",
 )
 
-T = TypeVar("T", bound=Model)
+
+async def _request(
+    transport: Transport, method: str, path: str, **kwargs
+) -> Body:
+    return await transport.request(method, path, **kwargs)
 
 
 async def _request_dict(
-    transport: Transport,
-    method: str,
-    path: str,
-    *,
-    params: Mapping[str, Any] | None = None,
-    json: Any = MISSING,
-    reason: str | None = None,
+    transport: Transport, method: str, path: str, **kwargs
 ) -> dict[str, Any]:
-    """Perform a request and require a dict body."""
-    body = await transport.request(
-        method, path, params=params, json=json, reason=reason
-    )
+    body = await transport.request(method, path, **kwargs)
     if not isinstance(body, dict):
         raise errors.HTTPError(status=200, method=method, path=path, body=body)
     return body
 
 
-async def _get_model[T: Model](
+async def _request_list(
+    transport: Transport, method: str, path: str, **kwargs
+) -> list[Any]:
+    body = await transport.request(method, path, **kwargs)
+    if not isinstance(body, list):
+        raise errors.HTTPError(status=200, method=method, path=path, body=body)
+    return body
+
+
+async def _model[T: Model](
     transport: Transport, model: type[T], method: str, path: str, **kwargs
 ) -> T:
-    """Perform a request and parse the body into a model."""
-    body = await _request_dict(transport, method, path, **kwargs)
-    return model._from_payload(body)
+    return model._from_payload(
+        await _request_dict(transport, method, path, **kwargs)
+    )
+
+
+async def _models[T: Model](
+    transport: Transport, model: type[T], method: str, path: str, **kwargs
+) -> list[T]:
+    return [
+        model._from_payload(item)
+        for item in await _request_list(transport, method, path, **kwargs)
+    ]
 
 
 async def get_current_bot_application_information(
@@ -56,16 +66,16 @@ async def get_current_bot_application_information(
 
     https://docs.discord.com/developers/topics/oauth2#get-current-bot-application-information
     """
-    return await _get_model(
+    return await _model(
         transport, Application, "GET", "/oauth2/applications/@me"
     )
 
 
 async def get_current_user(transport: Transport) -> User:
     """Get the user object of the requester's account."""
-    return await _get_model(transport, User, "GET", "/users/@me")
+    return await _model(transport, User, "GET", "/users/@me")
 
 
 async def get_user(transport: Transport, user_id: int | Snowflake) -> User:
     """Get a user object for a given user ID."""
-    return await _get_model(transport, User, "GET", f"/users/{user_id}")
+    return await _model(transport, User, "GET", f"/users/{user_id}")
