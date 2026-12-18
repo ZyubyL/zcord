@@ -449,9 +449,7 @@ class Reaction(Model):
     }
 
     def _check_after(self, payload: Payload) -> Payload:
-        payload["burst_colors"] = [
-            c.as_hex.removeprefix("#") for c in self.burst_colors
-        ]
+        payload["burst_colors"] = [c.as_hex.lower() for c in self.burst_colors]
         return payload
 
 
