@@ -86,10 +86,10 @@ dev = [
     "pytest==9.2.0",
     "pytest-asyncio==1.5.0",
     # Type checkers
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "ty==1.4.0",
-    "basedpyright==1.39.3",
-    "mypy==2.4.1",
+    "basedpyright==1.40.2",
+    "mypy==2.5.0",
 ]
 
 [tool.pytest.ini_options]
