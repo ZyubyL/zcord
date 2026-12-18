@@ -440,7 +440,7 @@ class Reaction(Model):
     """Emoji information."""
 
     burst_colors: tuple[Color, ...]
-    """HEX colors used for super reaction."""
+    """Colors used for super reaction."""
 
     _transforms: ClassVar = {
         "count_details": ReactionCountDetails,

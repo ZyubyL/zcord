@@ -110,7 +110,7 @@ class Role(Model):
     """Role name."""
 
     color: Color
-    """*(Deprecated)* integer representation of hexadecimal color code."""
+    """*(Deprecated)* The role color code."""
 
     colors: RoleColors
     """The role's colors."""

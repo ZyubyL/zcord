@@ -236,8 +236,7 @@ class User(Model):
     """The user's banner hash."""
 
     accent_color: Color | None | MISSING = MISSING
-    """The user's banner color encoded as an integer representation of \
-    hexadecimal color code."""
+    """The user's banner color."""
 
     locale: enums.Locale | MISSING = MISSING
     """The user's chosen language option."""
