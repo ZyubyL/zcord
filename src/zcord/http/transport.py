@@ -125,7 +125,7 @@ class Transport:
         method: str,
         path: str,
         *,
-        params: Mapping[str, Any] | None = None,
+        params: Mapping[str, Any] | None | MISSING = MISSING,
         json: Any = MISSING,
         headers: Mapping[str, str] | None = None,
         reason: str | None = None,
@@ -144,7 +144,7 @@ class Transport:
             req_headers["X-Audit-Log-Reason"] = quote(reason, safe="/ ")
 
         kwargs: dict[str, Any] = {}
-        if params is not None:
+        if params is not None and params is not MISSING:
             kwargs["params"] = params
         if json is not MISSING:
             kwargs["json"] = json
