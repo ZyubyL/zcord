@@ -42,7 +42,7 @@ class SharedClientTheme(Model):
 
     def _check_after(self, payload: Payload) -> Payload:
         payload["colors"] = [
-            color.as_hex.removeprefix("#") for color in payload["colors"]
+            color.as_hex.removeprefix("#") for color in self.colors
         ]
         return payload
 
@@ -439,13 +439,20 @@ class Reaction(Model):
     emoji: Emoji
     """Emoji information."""
 
-    burst_colors: tuple[str, ...]
+    burst_colors: tuple[Color, ...]
     """HEX colors used for super reaction."""
 
     _transforms: ClassVar = {
         "count_details": ReactionCountDetails,
         "emoji": Emoji,
+        "burst_colors": Color,
     }
+
+    def _check_after(self, payload: Payload) -> Payload:
+        payload["burst_colors"] = [
+            c.as_hex.removeprefix("#") for c in self.burst_colors
+        ]
+        return payload
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
