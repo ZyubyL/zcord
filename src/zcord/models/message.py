@@ -5,9 +5,10 @@ from datetime import datetime
 from typing import Any, ClassVar
 
 from zcord import bitfields, enums
+from zcord._color import Color
 from zcord.missing import MISSING
 from zcord.models.application import Application
-from zcord.models.base import Model
+from zcord.models.base import Model, Payload
 from zcord.models.channel import Channel
 from zcord.models.emoji import Emoji
 from zcord.models.poll import Poll
@@ -22,7 +23,7 @@ class SharedClientTheme(Model):
     [Official docs](https://docs.discord.com/developers/resources/message#shared-client-theme-object-shared-client-theme-object-structure)
     """
 
-    colors: tuple[str, ...]
+    colors: tuple[Color, ...]
     """The hexadecimal-encoded colors of the theme."""
 
     gradient_angle: int
@@ -36,7 +37,14 @@ class SharedClientTheme(Model):
 
     _transforms: ClassVar = {
         "base_theme": enums.BaseThemeType,
+        "colors": Color,
     }
+
+    def _check_after(self, payload: Payload) -> Payload:
+        payload["colors"] = [
+            color.as_hex.removeprefix("#") for color in payload["colors"]
+        ]
+        return payload
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -340,7 +348,7 @@ class Embed(Model):
     timestamp: datetime | MISSING = MISSING
     """Timestamp of embed content."""
 
-    color: int | MISSING = MISSING
+    color: Color | MISSING = MISSING
     """Color code of the embed."""
 
     footer: EmbedFooter | MISSING = MISSING
@@ -390,6 +398,7 @@ class Embed(Model):
         "fields": EmbedField,
         # "components": Component,
         "flags": bitfields.EmbedFlag,
+        "color": Color,
     }
 
 

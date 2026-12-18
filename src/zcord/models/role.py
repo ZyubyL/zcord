@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, ClassVar, Self
 
 from zcord import _cdn, bitfields
+from zcord._color import Color
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.snowflake import Snowflake
@@ -28,6 +29,12 @@ class RoleColors(Model):
     tertiary_color: int | None = None
     """The tertiary color for the role, this will turn the gradient \
     into a holographic style."""
+
+    _transforms: ClassVar = {
+        "primary_color": Color,
+        "secondary_color": Color,
+        "tertiary_color": Color,
+    }
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -102,7 +109,7 @@ class Role(Model):
     name: str
     """Role name."""
 
-    color: int
+    color: Color
     """*(Deprecated)* integer representation of hexadecimal color code."""
 
     colors: RoleColors
@@ -141,6 +148,7 @@ class Role(Model):
         "permissions": bitfields.Permission,
         "tags": RoleTags.from_payload,
         "flags": bitfields.RoleFlag,
+        "color": Color,
     }
 
     def _check_after(self, payload: Payload) -> Payload:
