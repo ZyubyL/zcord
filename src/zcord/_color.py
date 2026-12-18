@@ -1,26 +1,31 @@
 from typing import Self, SupportsIndex, SupportsInt
 
 
-def _parse_color(value: SupportsInt | str) -> int:
+def _parse_color(value: SupportsInt | str, *, hex_only: bool = False) -> int:
     if isinstance(value, str):
-        raw = value.strip().removeprefix("#")
-        if raw.lower().startswith("0x"):
+        raw = value.strip()
+        hex_prefixed = raw.startswith("#") or raw[:2].lower() == "0x"
+        raw = raw.removeprefix("#")
+        if raw[:2].lower() == "0x":
             raw = raw[2:]
         if not raw:
             raise ValueError("color string is empty")
+        base = 16 if (hex_only or hex_prefixed or not raw.isdecimal()) else 10
         try:
-            parsed = int(raw, 10) if raw.isdecimal() else int(raw, 16)
+            parsed = int(raw, base)
         except ValueError as e:
             raise ValueError(f"invalid color value '{value!r}'") from e
+    elif isinstance(value, float):
+        raise TypeError("color value must be int or str, got float")
     elif isinstance(value, (SupportsInt, SupportsIndex)):
         parsed = int(value)
     else:
         raise TypeError(
             f"color value must be int or str, got {type(value).__name__}"
         )
-    if parsed not in range(0, 0xFFFFFF):
+    if 0 <= parsed <= 0xFFFFFF:
         raise ValueError(
-            f"color value 0x{parsed:06X} out of range(0x000000, 0xFFFFFF)"
+            f"color value 0x{parsed:06X} out of range (0x000000..0xFFFFFF)"
         )
     return parsed
 
@@ -44,6 +49,11 @@ class Color(int):
 
     def __new__(cls, value: SupportsInt | str) -> Self:
         return int.__new__(cls, _parse_color(value))
+
+    @classmethod
+    def from_hex(cls, value: SupportsInt | str) -> Self:
+        """Parse a hex-encoded color string."""
+        return int.__new__(cls, _parse_color(value, hex_only=True))
 
     @property
     def as_hex(self) -> str:
