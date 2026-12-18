@@ -10,6 +10,8 @@ def test_color_accepts_formats():
         is type(Color("1973806"))
         is type(Color("0x1E1E2E"))
         is type(Color("#1E1E2E"))
+        is type(Color.from_hex("#1E1E2E"))
+        is type(Color.from_hex("0x1E1E2E"))
     )
     assert (
         Color(0x1E1E2E)
@@ -17,6 +19,8 @@ def test_color_accepts_formats():
         == Color("1973806")
         == Color("0x1E1E2E")
         == Color("#1E1E2E")
+        == Color.from_hex("#1E1E2E")
+        == Color.from_hex("0x1E1E2E")
     )
 
 
