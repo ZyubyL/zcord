@@ -4,6 +4,13 @@ from zcord._color import Color
 
 
 def test_color_accepts_formats():
+    assert isinstance(Color(0x1E1E2E), Color) and (
+        type(Color(0x1E1E2E))
+        is type(Color(1973806))
+        is type(Color("1973806"))
+        is type(Color("0x1E1E2E"))
+        is type(Color("#1E1E2E"))
+    )
     assert (
         Color(0x1E1E2E)
         == Color(1973806)
