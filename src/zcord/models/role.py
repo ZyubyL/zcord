@@ -19,14 +19,14 @@ class RoleColors(Model):
     [Official docs](https://docs.discord.com/developers/topics/permissions#role-object-role-colors-object)
     """
 
-    primary_color: int
+    primary_color: Color
     """The primary color for the role."""
 
-    secondary_color: int | None = None
+    secondary_color: Color | None = None
     """The secondary color for the role, this will make the role a gradient \
     between the other provided colors."""
 
-    tertiary_color: int | None = None
+    tertiary_color: Color | None = None
     """The tertiary color for the role, this will turn the gradient \
     into a holographic style."""
 
