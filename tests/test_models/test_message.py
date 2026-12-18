@@ -109,7 +109,7 @@ def test_crossposted_message_serialization():
 
 
 SHARED_CLIENT_THEME = {
-    "colors": ["22D71D", "7A9374", "FD2EF6", "C24462", "9B5300"],
+    "colors": ["123456", "ABCDEF", "1E1E2E", "11111B", "123ABC"],
     "gradient_angle": 180,
     "base_mix": 100,
     "base_theme": 1,
