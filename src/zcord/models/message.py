@@ -37,7 +37,7 @@ class SharedClientTheme(Model):
 
     _transforms: ClassVar = {
         "base_theme": enums.BaseThemeType,
-        "colors": Color,
+        "colors": Color.from_hex,
     }
 
     def _check_after(self, payload: Payload) -> Payload:
