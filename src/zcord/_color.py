@@ -23,7 +23,7 @@ def _parse_color(value: SupportsInt | str, *, hex_only: bool = False) -> int:
         raise TypeError(
             f"color value must be int or str, got {type(value).__name__}"
         )
-    if 0 <= parsed <= 0xFFFFFF:
+    if not 0 <= parsed <= 0xFFFFFF:
         raise ValueError(
             f"color value 0x{parsed:06X} out of range (0x000000..0xFFFFFF)"
         )
