@@ -4,6 +4,7 @@ from zcord.models import (
     Message,
     MessageReference,
     ReactionCountDetails,
+    SharedClientTheme,
     User,
 )
 
@@ -105,3 +106,17 @@ def test_crossposted_message_serialization():
     assert d.message_reference.type == MessageReferenceType.DEFAULT
 
     assert d._to_payload() == CROSSPOSTED_MESSAGE
+
+
+SHARED_CLIENT_THEME = {
+    "colors": ["22D71D", "7A9374", "FD2EF6", "C24462", "9B5300"],
+    "gradient_angle": 180,
+    "base_mix": 100,
+    "base_theme": 1,
+}
+
+
+def test_shared_client_theme_serilization():
+    d = SharedClientTheme._from_payload(SHARED_CLIENT_THEME)
+
+    assert d._to_payload() == SHARED_CLIENT_THEME
