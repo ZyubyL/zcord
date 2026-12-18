@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, ClassVar, Self
 
 from zcord import _cdn, bitfields
+from zcord._color import Color
 from zcord.missing import MISSING
 from zcord.models.base import Model, Payload
 from zcord.snowflake import Snowflake
@@ -18,16 +19,22 @@ class RoleColors(Model):
     [Official docs](https://docs.discord.com/developers/topics/permissions#role-object-role-colors-object)
     """
 
-    primary_color: int
+    primary_color: Color
     """The primary color for the role."""
 
-    secondary_color: int | None = None
+    secondary_color: Color | None = None
     """The secondary color for the role, this will make the role a gradient \
     between the other provided colors."""
 
-    tertiary_color: int | None = None
+    tertiary_color: Color | None = None
     """The tertiary color for the role, this will turn the gradient \
     into a holographic style."""
+
+    _transforms: ClassVar = {
+        "primary_color": Color,
+        "secondary_color": Color,
+        "tertiary_color": Color,
+    }
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -102,8 +109,8 @@ class Role(Model):
     name: str
     """Role name."""
 
-    color: int
-    """*(Deprecated)* integer representation of hexadecimal color code."""
+    color: Color
+    """*(Deprecated)* The role color code."""
 
     colors: RoleColors
     """The role's colors."""
@@ -141,6 +148,7 @@ class Role(Model):
         "permissions": bitfields.Permission,
         "tags": RoleTags.from_payload,
         "flags": bitfields.RoleFlag,
+        "color": Color,
     }
 
     def _check_after(self, payload: Payload) -> Payload:

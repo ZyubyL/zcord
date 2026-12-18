@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, ClassVar
 
 from zcord import _cdn, bitfields, enums
+from zcord._color import Color
 from zcord.missing import MISSING
 from zcord.models.base import Model
 from zcord.snowflake import Snowflake
@@ -234,9 +235,8 @@ class User(Model):
     banner: str | None | MISSING = MISSING
     """The user's banner hash."""
 
-    accent_color: int | None | MISSING = MISSING
-    """The user's banner color encoded as an integer representation of \
-    hexadecimal color code."""
+    accent_color: Color | None | MISSING = MISSING
+    """The user's banner color."""
 
     locale: enums.Locale | MISSING = MISSING
     """The user's chosen language option."""
@@ -278,6 +278,7 @@ class User(Model):
         "avatar_decoration_data": AvatarDecorationData,
         "collectibles": Collectibles,
         "primary_guild": UserPrimaryGuild,
+        "accent_color": Color,
     }
 
     def banner_url(
