@@ -9,6 +9,9 @@ from zcord.models.application_identity_profile import (
     ApplicationIdentity,
     ApplicationIdentityProfile,
 )
+from zcord.models.application_role_connection_metadata import (
+    ApplicationRoleConnectionMetadata,
+)
 from zcord.models.base import Model, _dump_value
 from zcord.models.user import User
 
@@ -22,6 +25,7 @@ __all__ = (
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
+    "get_application_role_connection_metadata_records",
     "get_current_bot_application_information",
     "get_current_user",
     "get_user",
@@ -249,3 +253,29 @@ async def delete_application_identity(
         f"/users/{user_id}/application-identities/{application_id}/{provider_type}/{provider_issued_user_id}/delete",
         json=_json(provider_id=provider_id),
     )
+
+
+async def get_application_role_connection_metadata_records(
+    transport: Transport,
+    application_id: int | Snowflake,
+) -> list[ApplicationRoleConnectionMetadata]:
+    """https://docs.discord.com/developers/resources/application-role-connection-metadata#get-application-role-connection-metadata-records"""
+    return await _models(
+        transport,
+        ApplicationRoleConnectionMetadata,
+        "GET",
+        f"/applications/{application_id}/role-connections/metadata",
+    )
+
+
+# async def update_application_role_connection_metadata_records(
+#     transport: Transport,
+#     application_id: int | Snowflake,
+# ) -> list[ApplicationRoleConnectionMetadata]:
+#     """https://docs.discord.com/developers/resources/application-role-connection-metadata#update-application-role-connection-metadata-records"""
+#     return await _models(
+#         transport,
+#         ApplicationRoleConnectionMetadata,
+#         "PUT",
+#         f"/applications/{application_id}/role-connections/metadata",
+#     )
