@@ -5,6 +5,7 @@ from datetime import datetime
 from enum import Enum, IntFlag
 from typing import Any, ClassVar, Self
 
+from zcord._image_data import ImageData
 from zcord.missing import MISSING
 from zcord.snowflake import Snowflake
 
@@ -31,6 +32,8 @@ def _dump_value(value: Any) -> Any:
         return str(value)
     if isinstance(value, Model):
         return value._to_payload()
+    if isinstance(value, ImageData):
+        return value.to_string()
     if isinstance(value, datetime):
         return value.isoformat()
     if isinstance(value, Enum):
