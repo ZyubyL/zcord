@@ -3,8 +3,9 @@
 from typing import TYPE_CHECKING, Any
 
 from zcord import errors
+from zcord.bitfields import ApplicationFlag
 from zcord.missing import MISSING
-from zcord.models.application import Application
+from zcord.models.application import Application, InstallParams
 from zcord.models.application_identity_profile import (
     ApplicationIdentity,
     ApplicationIdentityProfile,
@@ -16,16 +17,24 @@ from zcord.models.base import Model, _dump_value
 from zcord.models.user import User
 
 if TYPE_CHECKING:
+    from zcord._image_data import ImageData
+    from zcord.enums import (
+        ApplicationEventWebhookStatus,
+        ApplicationIntegrationType,
+        WebhookEventBodyType,
+    )
     from zcord.http.transport import Body, Transport
     from zcord.models.application_identity_profile import ProfileData
     from zcord.snowflake import Snowflake
 
 __all__ = (
     "delete_application_identity",
+    "edit_current_application",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
     "get_application_role_connection_metadata_records",
+    "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
     "get_user",
@@ -279,3 +288,103 @@ async def get_application_role_connection_metadata_records(
 #         "PUT",
 #         f"/applications/{application_id}/role-connections/metadata",
 #     )
+
+
+async def get_current_application(transport: Transport) -> Application:
+    """Get the application associated with the requesting bot user.
+
+    https://docs.discord.com/developers/resources/application#get-current-application
+    """
+    return await _model(transport, Application, "GET", "/applications/@me")
+
+
+async def edit_current_application(
+    transport: Transport,
+    *,
+    custom_install_url: str | MISSING = MISSING,
+    description: str | MISSING = MISSING,
+    role_connections_verification_url: str | MISSING = MISSING,
+    install_params: InstallParams | MISSING = MISSING,
+    integration_types_config: dict[ApplicationIntegrationType, Any]
+    | MISSING = MISSING,
+    flags: ApplicationFlag | MISSING = MISSING,
+    icon: ImageData | None | MISSING = MISSING,
+    cover_image: ImageData | None | MISSING = MISSING,
+    interactions_endpoint_url: str | MISSING = MISSING,
+    tags: list[str] | MISSING = MISSING,
+    event_webhooks_url: str | MISSING = MISSING,
+    event_webhooks_status: ApplicationEventWebhookStatus | MISSING = MISSING,
+    event_webhooks_types: list[WebhookEventBodyType] | MISSING = MISSING,
+) -> Application:
+    """Edit properties of the app associated with the requesting bot user.
+
+    https://docs.discord.com/developers/resources/application#edit-current-application
+
+    Args:
+        custom_install_url:
+            Default custom authorization URL for the app.
+        description:
+            Description of the app.
+        role_connections_verification_url:
+            Role connection verification URL for the app.
+        install_params:
+            Settings for the app's default in-app authorization link.
+        integration_types_config:
+            Default scopes and permissions for each supported installation \
+            context. Value for each key is an integration type \
+            configuration object.
+        flags:
+            App's public flags.
+        icon:
+            Icon for the app
+        cover_image:
+            Default rich presence invite cover image for the app.
+        interactions_endpoint_url:
+            Interactions endpoint URL for the app.
+        tags:
+            List of tags describing the content and functionality of the app \
+            (max of 20 characters per tag). Max of 5 tags.
+        event_webhooks_url:
+            Event webhooks URL for the app to receive webhook events.
+        event_webhooks_status:
+            If webhook events are enabled for the app.
+        event_webhooks_types:
+            List of Webhook event types to subscribe to.
+    """
+    _editable_flags = (
+        ApplicationFlag.GATEWAY_PRESENCE_LIMITED
+        | ApplicationFlag.GATEWAY_GUILD_MEMBERS_LIMITED
+        | ApplicationFlag.GATEWAY_MESSAGE_CONTENT_LIMITED
+    )
+    if flags is not MISSING and flags & ~_editable_flags:
+        raise ValueError("only limited intent flags can be edited")
+
+    if tags is not MISSING:
+        if len(tags) > 5 or any(len(tag) > 20 for tag in tags):
+            raise ValueError(
+                "can only add up to 5 tags, with 20 chars limit for each tag"
+            )
+        if len(set(tags)) != len(tags):
+            raise ValueError("tags must be unique")
+
+    return await _model(
+        transport,
+        Application,
+        "PATCH",
+        "/applications/@me",
+        json=_json(
+            custom_install_url=custom_install_url,
+            description=description,
+            role_connections_verification_url=role_connections_verification_url,
+            install_params=install_params,
+            integration_types_config=integration_types_config,
+            flags=flags,
+            icon=icon,
+            cover_image=cover_image,
+            interactions_endpoint_url=interactions_endpoint_url,
+            tags=tags,
+            event_webhooks_url=event_webhooks_url,
+            event_webhooks_status=event_webhooks_status,
+            event_webhooks_types=event_webhooks_types,
+        ),
+    )
