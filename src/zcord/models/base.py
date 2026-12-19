@@ -38,6 +38,8 @@ def _dump_value(value: Any) -> Any:
         return value.isoformat()
     if isinstance(value, Enum):
         return value.value
+    if isinstance(value, dict):
+        return {_dump_value(k): _dump_value(v) for k, v in value.items()}
     if isinstance(value, (tuple, list)):
         return [_dump_value(item) for item in value]
     return value
