@@ -5,7 +5,11 @@ from typing import TYPE_CHECKING, Any
 from zcord import errors
 from zcord.bitfields import ApplicationFlag
 from zcord.missing import MISSING
-from zcord.models.application import Application, InstallParams
+from zcord.models.application import (
+    ActivityInstance,
+    Application,
+    InstallParams,
+)
 from zcord.models.application_identity_profile import (
     ApplicationIdentity,
     ApplicationIdentityProfile,
@@ -387,4 +391,16 @@ async def edit_current_application(
             event_webhooks_status=event_webhooks_status,
             event_webhooks_types=event_webhooks_types,
         ),
+    )
+
+
+async def get_application_activity_instance(
+    transport: Transport, application_id: int | Snowflake, instance_id: str
+) -> ActivityInstance:
+    """https://docs.discord.com/developers/resources/application#get-application-activity-instance"""
+    return await _model(
+        transport,
+        ActivityInstance,
+        "GET",
+        f"/applications/{application_id}/activity-instances/{instance_id}",
     )
