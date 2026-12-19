@@ -1,6 +1,8 @@
 """Discord API models collection."""
 
 from zcord.models.application import (
+    ActivityInstance,
+    ActivityLocation,
     Application,
     ApplicationIntegrationTypeConfiguration,
     InstallParams,
@@ -116,6 +118,8 @@ from zcord.models.webhook import Webhook
 
 __all__ = [
     "ActionMetadata",
+    "ActivityInstance",
+    "ActivityLocation",
     "Application",
     "ApplicationIdentity",
     "ApplicationIdentityProfile",

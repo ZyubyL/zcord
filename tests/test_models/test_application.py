@@ -1,12 +1,12 @@
 from zcord.missing import MISSING
-from zcord.models import Application, User
+from zcord.models import ActivityInstance, ActivityLocation, Application, User
 
-DATA = {
+APPLICATION = {
     "bot_public": True,
     "bot_require_code_grant": False,
     "cover_image": "31deabb7e45b6c8ecfef77d2f99c81a5",
     "description": "Test",
-    # "flags": 8192,
+    "flags": 8192,
     "flags_new": "8192",
     "guild_id": "290926798626357260",
     "icon": None,
@@ -65,8 +65,31 @@ DATA = {
 
 
 def test_application_serialize():
-    d = Application._from_payload(DATA)
+    d = Application._from_payload(APPLICATION)
     assert d.integration_types_config is not MISSING
     assert isinstance(d.owner, User)
 
-    assert d._to_payload() == DATA
+    assert d._to_payload() == APPLICATION
+
+
+ACTIVITY_INSTANCE = {
+    "application_id": "1215413995645968394",
+    "instance_id": (
+        "i-1276580072400224306-gc-912952092627435520-912954213460484116"
+    ),
+    "launch_id": "1276580072400224306",
+    "location": {
+        "id": "gc-912952092627435520-912954213460484116",
+        "kind": "gc",
+        "channel_id": "912954213460484116",
+        "guild_id": "912952092627435520",
+    },
+    "users": ["205519959982473217"],
+}
+
+
+def test_activity_instance_serialize():
+    d = ActivityInstance._from_payload(ACTIVITY_INSTANCE)
+    assert isinstance(d.location, ActivityLocation)
+
+    assert d._to_payload() == ACTIVITY_INSTANCE

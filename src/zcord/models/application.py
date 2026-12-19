@@ -16,6 +16,60 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class ActivityLocation(Model):
+    """
+    [Official docs](https://docs.discord.com/developers/resources/application#get-application-activity-instance-activity-location-object)
+    """
+
+    id: str
+    """Unique identifier for the location."""
+
+    kind: enums.ActivityLocationKind
+    """Kind of location."""
+
+    channel_id: Snowflake
+    """ID of the Channel."""
+
+    guild_id: Snowflake | None | MISSING = MISSING
+    """ID of the Guild."""
+
+    _transforms: ClassVar = {
+        "kind": enums.ActivityLocationKind,
+        "channel_id": Snowflake,
+        "guild_id": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ActivityInstance(Model):
+    """
+    [Official docs](https://docs.discord.com/developers/resources/application#get-application-activity-instance-activity-instance-object)
+    """
+
+    application_id: Snowflake
+    """Application ID."""
+
+    instance_id: str
+    """Activity Instance ID."""
+
+    launch_id: Snowflake
+    """Unique identifier for the launch."""
+
+    location: ActivityLocation
+    """Location the instance is running in."""
+
+    users: tuple[Snowflake, ...]
+    """IDs of the Users currently connected to the instance."""
+
+    _transforms: ClassVar = {
+        "application_id": Snowflake,
+        "launch_id": Snowflake,
+        "location": ActivityLocation,
+        "users": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class InstallParams(Model):
     """
     [Official docs](https://docs.discord.com/developers/resources/application#install-params-object-install-params-structure)
