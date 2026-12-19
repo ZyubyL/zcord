@@ -2,20 +2,31 @@
 
 import base64
 from pathlib import Path
-from typing import Literal
 
 
 class ImageData:
     """Represent an image."""
 
-    def __init__(self, ext: Literal["jpeg", "png", "gif"], b64: str):
+    def __init__(self, ext: str, b64: str):
         """
         Args:
             ext:
-                The image extension
+                The image extension. Only support jpg, jpeg, png and gif.
             b64:
                 Base64 encoded data of the image.
+
+        Raises:
+            ValueError:
+                invalid file extension.
         """
+        ext = ext.lower().lstrip(".")
+        if ext == "jpg":
+            ext = "jpeg"
+        if ext not in {"jpeg", "png", "gif"}:
+            raise ValueError(
+                "expect file extension to be one of jpg, jpeg, png, gif, "
+                f"got {ext!r}"
+            )
         self.ext = ext
         self.b64 = b64
 
@@ -23,7 +34,7 @@ class ImageData:
     def from_file(
         cls,
         file_path: str | Path,
-        ext: Literal["jpeg", "png", "gif"] | None = None,
+        ext: str | None = None,
     ) -> ImageData:
         """Convert the file into an ImageData.
 
@@ -37,15 +48,7 @@ class ImageData:
         if not file_path.is_file():
             raise ValueError(f"{file_path!r} is not a file.")
         if ext is None:
-            extension = file_path.suffix.lower().lstrip(".")
-            if extension == "jpg":
-                extension = "jpeg"
-            if extension not in ("jpeg", "png", "gif"):
-                raise ValueError(
-                    "expect file extension is one of jpg, jpeg, png, gif, "
-                    f"got {extension!r}"
-                )
-            ext = extension
+            ext = file_path.suffix
         return cls(
             ext=ext,
             b64=base64.b64encode(file_path.read_bytes()).decode("ascii"),
