@@ -17,12 +17,14 @@ from zcord.models.application_identity_profile import (
 from zcord.models.application_role_connection_metadata import (
     ApplicationRoleConnectionMetadata,
 )
+from zcord.models.audit_log import AuditLog
 from zcord.models.base import Model, _dump_value
 from zcord.models.user import User
 
 if TYPE_CHECKING:
     from zcord._image_data import ImageData
     from zcord.enums import (
+        ActionType,
         ApplicationEventWebhookStatus,
         ApplicationIntegrationType,
         WebhookEventBodyType,
@@ -41,6 +43,7 @@ __all__ = (
     "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
+    "get_guild_audit_log",
     "get_user",
     "update_application_identity_profile",
 )
@@ -403,4 +406,63 @@ async def get_application_activity_instance(
         ActivityInstance,
         "GET",
         f"/applications/{application_id}/activity-instances/{instance_id}",
+    )
+
+
+async def get_guild_audit_log(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake | MISSING = MISSING,
+    action_type: ActionType | MISSING = MISSING,
+    before: int | Snowflake | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+    limit: int | MISSING = MISSING,
+) -> AuditLog:
+    """Get the guild's audit log.
+
+    https://docs.discord.com/developers/resources/audit-log#get-guild-audit-log
+
+    Args:
+        user_id:
+            Entries from a specific user ID.
+        action_type:
+            Entries for a specific audit log event.
+        before:
+            Entries with ID less than a specific audit log entry ID.
+        after:
+            Entries with ID greater than a specific audit log entry ID.
+        limit:
+            Maximum number of entries (between 1-100) to return, defaults to 50.
+
+    Notes:
+        - If `before` is provided, the list of \
+        [`AuditLogEntry`][zcord.models.AuditLogEntry] will be ordered \
+        **newest to oldest**.
+        - If however `after` is provided, the list of `AuditLogEntry` \
+        will be ordered **oldest to newest**.
+        - If neither is provided, the list defaults to show latest entry first.
+
+    Raises:
+        ValueError:
+            - `before` must be less than `after`.
+            - `limit` must be between 1 and 100.
+    """
+    if before is not MISSING and after is not MISSING and before < after:
+        raise ValueError("'before' must be older than 'after'.")
+
+    if limit is not MISSING and not 1 <= limit <= 100:
+        raise ValueError("'limit' must be between 1 and 100.")
+
+    return await _model(
+        transport,
+        AuditLog,
+        "GET",
+        f"/guilds/{guild_id}/audit-logs",
+        params=_json(
+            user_id=user_id,
+            action_type=action_type,
+            before=before,
+            after=after,
+            limit=limit,
+        ),
     )
