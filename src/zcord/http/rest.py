@@ -464,7 +464,7 @@ async def get_guild_audit_log(
 
     Raises:
         ValueError:
-            - `before` must be less than `after`.
+            - `before` must be older than `after`.
             - `limit` must be between 1 and 100.
     """
     if before is not MISSING and after is not MISSING and before < after:
