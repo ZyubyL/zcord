@@ -18,6 +18,11 @@ from zcord.models.application_role_connection_metadata import (
     ApplicationRoleConnectionMetadata,
 )
 from zcord.models.audit_log import AuditLog
+from zcord.models.auto_moderation import (
+    AutoModerationAction,
+    AutoModerationRule,
+    TriggerMetadata,
+)
 from zcord.models.base import Model, _dump_value
 from zcord.models.user import User
 
@@ -27,6 +32,8 @@ if TYPE_CHECKING:
         ActionType,
         ApplicationEventWebhookStatus,
         ApplicationIntegrationType,
+        EventType,
+        TriggerType,
         WebhookEventBodyType,
     )
     from zcord.http.transport import Body, Transport
@@ -34,17 +41,21 @@ if TYPE_CHECKING:
     from zcord.snowflake import Snowflake
 
 __all__ = (
+    "create_auto_moderation_rule",
     "delete_application_identity",
     "edit_current_application",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
     "get_application_role_connection_metadata_records",
+    "get_auto_moderation_rule",
     "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
     "get_guild_audit_log",
     "get_user",
+    "list_auto_moderation_rules_for_guid",
+    "modify_auto_moderation_rule",
     "update_application_identity_profile",
 )
 
@@ -465,4 +476,194 @@ async def get_guild_audit_log(
             after=after,
             limit=limit,
         ),
+    )
+
+
+async def list_auto_moderation_rules_for_guid(
+    transport: Transport,
+    guild_id: int | Snowflake,
+) -> list[AutoModerationRule]:
+    """Get a list of all auto moderation rules currently configured \
+    for the guild.
+
+    https://docs.discord.com/developers/resources/auto-moderation#list-auto-moderation-rules-for-guild
+    """
+    return await _models(
+        transport,
+        AutoModerationRule,
+        "GET",
+        f"/guilds/{guild_id}/auto-moderation/rules",
+    )
+
+
+async def get_auto_moderation_rule(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    auto_moderation_rule_id: int | Snowflake,
+) -> AutoModerationRule:
+    """Get an auto moderation rule.
+
+    https://docs.discord.com/developers/resources/auto-moderation#get-auto-moderation-rule
+    """
+    return await _model(
+        transport,
+        AutoModerationRule,
+        "GET",
+        f"/guilds/{guild_id}/auto-moderation/rules/{auto_moderation_rule_id}",
+    )
+
+
+async def create_auto_moderation_rule(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str,
+    event_type: EventType,
+    trigger_type: TriggerType,
+    trigger_metadata: TriggerMetadata | MISSING = MISSING,
+    actions: list[AutoModerationAction],
+    enabled: bool | MISSING = MISSING,
+    exempt_roles: list[int | Snowflake] | MISSING = MISSING,
+    exempt_channels: list[int | Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> AutoModerationRule:
+    """Create a new auto moderation rule.
+
+    https://docs.discord.com/developers/resources/auto-moderation#create-auto-moderation-rule
+
+    Args:
+        name:
+            The rule name.
+        event_type:
+            The event type.
+        trigger_type:
+            The trigger type.
+        trigger_metadata:
+            The trigger metadata.
+        actions:
+            The actions which will execute when the rule is triggered.
+        enabled:
+            Whether the rule is enabled (False by default)
+        exempt_roles:
+            The role ids that should not be affected by the rule (Max 20).
+        exempt_channels:
+            The channel ids that should not be affected by the rule (Max 50).
+        reason:
+            The reason for this action.
+
+    Raises:
+        ValueError:
+            - can only add up to 20 `exempt_roles`.
+            - can only add up to 50 `exempt_channels`.
+    """
+    if exempt_roles is not MISSING and len(exempt_roles) >= 20:
+        raise ValueError("can only add up to 20 'exempt_roles'")
+
+    if exempt_channels is not MISSING and len(exempt_channels) >= 50:
+        raise ValueError("can only add up to 50 'exempt_channels'")
+
+    return await _model(
+        transport,
+        AutoModerationRule,
+        "POST",
+        f"/guilds/{guild_id}/auto-moderation/rules",
+        json=_json(
+            name=name,
+            event_type=event_type,
+            trigger_type=trigger_type,
+            trigger_metadata=trigger_metadata,
+            actions=actions,
+            enabled=enabled,
+            exempt_roles=exempt_roles,
+            exempt_channels=exempt_channels,
+        ),
+        reason=reason,
+    )
+
+
+async def modify_auto_moderation_rule(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    auto_moderation_rule_id: int | Snowflake,
+    *,
+    name: str | MISSING = MISSING,
+    event_type: EventType | MISSING = MISSING,
+    trigger_metadata: TriggerMetadata | MISSING = MISSING,
+    actions: list[AutoModerationAction] | MISSING = MISSING,
+    enabled: bool | MISSING = MISSING,
+    exempt_roles: list[int | Snowflake] | MISSING = MISSING,
+    exempt_channels: list[int | Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> AutoModerationRule:
+    """Modify an existing auto moderation rule.
+
+    https://docs.discord.com/developers/resources/auto-moderation#modify-auto-moderation-rule
+
+    Args:
+        name:
+            The rule name.
+        event_type:
+            The event type.
+        trigger_metadata:
+            The trigger metadata.
+        actions:
+            The actions which will execute when the rule is triggered.
+        enabled:
+            Whether the rule is enabled (False by default)
+        exempt_roles:
+            The role ids that should not be affected by the rule (Max 20).
+        exempt_channels:
+            The channel ids that should not be affected by the rule (Max 50).
+        reason:
+            The reason for this action.
+
+    Raises:
+        ValueError:
+            - can only add up to 20 `exempt_roles`.
+            - can only add up to 50 `exempt_channels`.
+    """
+    if exempt_roles is not MISSING and len(exempt_roles) >= 20:
+        raise ValueError("can only add up to 20 'exempt_roles'")
+
+    if exempt_channels is not MISSING and len(exempt_channels) >= 50:
+        raise ValueError("can only add up to 50 'exempt_channels'")
+
+    return await _model(
+        transport,
+        AutoModerationRule,
+        "PATCH",
+        f"/guilds/{guild_id}/auto-moderation/rules/{auto_moderation_rule_id}",
+        json=_json(
+            name=name,
+            event_type=event_type,
+            trigger_metadata=trigger_metadata,
+            actions=actions,
+            enabled=enabled,
+            exempt_roles=exempt_roles,
+            exempt_channels=exempt_channels,
+        ),
+        reason=reason,
+    )
+
+
+async def delete_auto_moderation_rule(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    auto_moderation_rule_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Delete an auto moderation rule.
+
+    https://docs.discord.com/developers/resources/auto-moderation#delete-auto-moderation-rule
+
+    Args:
+        reason:
+            The reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/auto-moderation/rules/{auto_moderation_rule_id}",
+        reason=reason,
     )
