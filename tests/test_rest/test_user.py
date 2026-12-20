@@ -3,6 +3,8 @@ from zcord.enums import PremiumType
 from zcord.http.rest import get_current_user, get_user
 from zcord.snowflake import Snowflake
 
+from .mock_transport import MockTransport
+
 USER_PAYLOAD = {
     "id": "80351110224678912",
     "username": "Nelly",
@@ -23,38 +25,31 @@ USER_PAYLOAD = {
 }
 
 
-class FakeTransport:
-    def __init__(self, body: dict) -> None:
-        self.body = body
-        self.last: tuple[str, str, dict] | None = None
-
-    async def request(self, method: str, path: str, **kwargs) -> dict:
-        self.last = (method, path, kwargs)
-        return self.body
-
-
-async def test_fetch_current_user_parses_user_object():
-    transport = FakeTransport(USER_PAYLOAD)
+async def test_get_current_user() -> None:
+    transport = MockTransport(USER_PAYLOAD)
 
     user = await get_current_user(transport)  # ty: ignore[invalid-argument-type]
 
+    assert transport.last[:2] == ("GET", "/users/@me")
     assert isinstance(user.id, Snowflake)
     assert user.id == 80351110224678912
     assert user.username == "Nelly"
     assert user.global_name is None
     assert user.accent_color == 16711680
     assert user.premium_type is PremiumType.NONE
-    assert user.avatar_decoration_data is not None
     assert user.avatar_decoration_data is not MISSING
+    assert user.avatar_decoration_data is not None
     assert user.avatar_decoration_data.sku_id == 1144058844004233369
-    assert transport.last is not None
-    assert transport.last[:2] == ("GET", "/users/@me")
 
 
-async def test_fetch_user_builds_path_from_id():
-    transport = FakeTransport(USER_PAYLOAD)
+async def test_get_user() -> None:
+    transport = MockTransport(USER_PAYLOAD)
+
     user = await get_user(transport, 80351110224678912)  # ty: ignore[invalid-argument-type]
 
+    assert transport.last == (
+        "GET",
+        "/users/80351110224678912",
+        {},
+    )
     assert user.id == 80351110224678912
-    assert transport.last is not None
-    assert transport.last[1] == "/users/80351110224678912"
