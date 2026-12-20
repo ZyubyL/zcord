@@ -1,9 +1,10 @@
 """Discord REST API."""
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
-from zcord.bitfields import ApplicationFlag
+from zcord.bitfields import ApplicationFlag, ChannelFlag
+from zcord.enums import ChannelType, ForumLayoutType, SortOrderType
 from zcord.missing import MISSING
 from zcord.models.application import (
     ActivityInstance,
@@ -24,6 +25,12 @@ from zcord.models.auto_moderation import (
     TriggerMetadata,
 )
 from zcord.models.base import Model, _dump_value
+from zcord.models.channel import (
+    Channel,
+    DefaultReaction,
+    ForumTag,
+    Overwrite,
+)
 from zcord.models.user import User
 
 if TYPE_CHECKING:
@@ -665,5 +672,258 @@ async def delete_auto_moderation_rule(
         transport,
         "DELETE",
         f"/guilds/{guild_id}/auto-moderation/rules/{auto_moderation_rule_id}",
+        reason=reason,
+    )
+
+
+async def get_channel(
+    transport: Transport,
+    channel_id: int | Snowflake,
+) -> Channel:
+    """Get a channel by ID.
+
+    https://docs.discord.com/developers/resources/channel#get-channel
+    """
+    return await _model(transport, Channel, "GET", f"/channels/{channel_id}")
+
+
+async def modify_channel(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    channel_type: ChannelType,
+    *,
+    name: str | MISSING = MISSING,
+    type: Literal[ChannelType.GUILD_ANNOUNCEMENT, ChannelType.GUILD_TEXT]
+    | MISSING = MISSING,
+    position: int | MISSING = MISSING,
+    topic: str | MISSING = MISSING,
+    nsfw: bool | MISSING = MISSING,
+    rate_limit_per_user: int | MISSING = MISSING,
+    bitrate: int | MISSING = MISSING,
+    user_limit: int | MISSING = MISSING,
+    permission_overwrites: list[Overwrite] | MISSING = MISSING,
+    parent_id: int | Snowflake | MISSING = MISSING,
+    rtc_region: str | None | MISSING = MISSING,
+    video_quality_mode: int | MISSING = MISSING,
+    default_auto_archive_duration: int | MISSING = MISSING,
+    default_thread_rate_limit_per_user: int | MISSING = MISSING,
+    flags: ChannelFlag | MISSING = MISSING,
+    available_tags: list[ForumTag] | MISSING = MISSING,
+    default_reaction_emoji: DefaultReaction | MISSING = MISSING,
+    default_sort_order: SortOrderType | MISSING = MISSING,
+    default_forum_layout: ForumLayoutType | MISSING = MISSING,
+    icon: ImageData | MISSING = MISSING,
+    archived: bool | MISSING = MISSING,
+    auto_archive_duration: Literal[60, 1440, 4320, 10080] | MISSING = MISSING,
+    locked: bool | MISSING = MISSING,
+    invitable: bool | MISSING = MISSING,
+    applied_tags: list[Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> Channel:
+    """Update a channel's settings.
+
+    https://docs.discord.com/developers/resources/channel#modify-channel
+
+    Args:
+        channel_id:
+            ID of the channel to update.
+        channel_type:
+            Current type of the channel. The allowed fields depend on this.
+        name:
+            Channel name (1-100 characters).
+        type:
+            New channel type. Only text/announcement conversion is supported.
+        position:
+            Sorting position of the channel.
+        topic:
+            Channel topic.
+        nsfw:
+            Whether the channel is age-restricted.
+        rate_limit_per_user:
+            Seconds a user must wait before sending another message (0-21600).
+        bitrate:
+            Bitrate (in bits) of the voice or stage channel.
+        user_limit:
+            User limit of the voice or stage channel (0 means no limit).
+        permission_overwrites:
+            Channel or category permission overwrites.
+        parent_id:
+            ID of the new parent category.
+        rtc_region:
+            Voice region ID; `None` selects automatic region.
+        video_quality_mode:
+            Camera video quality mode of the voice channel.
+        default_auto_archive_duration:
+            Default auto-archive duration for newly created threads, in minutes.
+        default_thread_rate_limit_per_user:
+            Initial slowmode for newly created threads, in seconds.
+        flags:
+            Channel flags.
+        available_tags:
+            Tags that can be used in a forum or media channel.
+        default_reaction_emoji:
+            Default reaction emoji for forum or media posts.
+        default_sort_order:
+            Default sort order for forum or media posts.
+        default_forum_layout:
+            Default layout for forum posts.
+        icon:
+            Base64-encoded icon for a group DM.
+        archived:
+            Whether the thread is archived.
+        auto_archive_duration:
+            Thread auto-archive duration, in minutes.
+        locked:
+            Whether the thread is locked.
+        invitable:
+            Whether non-moderators can add others to a private thread.
+        applied_tags:
+            IDs of tags applied to a forum or media thread.
+        reason:
+            Audit log reason for this action.
+    """
+    if name is not MISSING and not 1 <= len(name) <= 100:
+        raise ValueError("'name' length must be in between 1-100")
+
+    if channel_type == ChannelType.GUILD_TEXT and type not in (
+        MISSING,
+        ChannelType.GUILD_ANNOUNCEMENT,
+    ):
+        raise ValueError(
+            "GUILD_TEXT channel can only be converted to GUILD_ANNOUNCEMENT"
+        )
+    if channel_type == ChannelType.GUILD_ANNOUNCEMENT and type not in (
+        MISSING,
+        ChannelType.GUILD_TEXT,
+    ):
+        raise ValueError(
+            "GUILD_ANNOUNCEMENT channel can only be converted to GUILD_TEXT"
+        )
+
+    allowed: tuple[str, ...]
+    if channel_type == ChannelType.GROUP_DM:
+        allowed = ("name", "icon")
+    elif channel_type in (
+        ChannelType.ANNOUNCEMENT_THREAD,
+        ChannelType.PRIVATE_THREAD,
+        ChannelType.PUBLIC_THREAD,
+    ):
+        allowed = (
+            "name",
+            "archived",
+            "auto_archive_duration",
+            "locked",
+            "invitable",
+            "rate_limit_per_user",
+            "flags",
+            "applied_tags",
+        )
+    elif channel_type == ChannelType.GUILD_TEXT:
+        allowed = (
+            "name",
+            "type",
+            "position",
+            "topic",
+            "nsfw",
+            "rate_limit_per_user",
+            "permission_overwrites",
+            "parent_id",
+            "default_auto_archive_duration",
+            "flags",
+            "default_thread_rate_limit_per_user",
+        )
+    elif channel_type == ChannelType.GUILD_ANNOUNCEMENT:
+        allowed = (
+            "name",
+            "type",
+            "position",
+            "topic",
+            "nsfw",
+            "permission_overwrites",
+            "parent_id",
+            "default_auto_archive_duration",
+            "flags",
+        )
+    elif channel_type in (ChannelType.GUILD_FORUM, ChannelType.GUILD_MEDIA):
+        allowed = (
+            "name",
+            "position",
+            "topic",
+            "nsfw",
+            "rate_limit_per_user",
+            "permission_overwrites",
+            "parent_id",
+            "default_auto_archive_duration",
+            "flags",
+            "default_thread_rate_limit_per_user",
+            "available_tags",
+            "default_reaction_emoji",
+            "default_sort_order",
+            "default_forum_layout",
+        )
+    elif channel_type in (
+        ChannelType.GUILD_VOICE,
+        ChannelType.GUILD_STAGE_VOICE,
+    ):
+        allowed = (
+            "name",
+            "position",
+            "nsfw",
+            "rate_limit_per_user",
+            "bitrate",
+            "user_limit",
+            "permission_overwrites",
+            "parent_id",
+            "rtc_region",
+            "video_quality_mode",
+            "flags",
+        )
+    elif channel_type in (
+        ChannelType.GUILD_CATEGORY,
+        ChannelType.GUILD_DIRECTORY,
+    ):
+        allowed = ("name", "position", "permission_overwrites", "flags")
+    else:
+        raise TypeError(f"cannot modify channel type {channel_type!r}")
+
+    payload = {
+        "name": name,
+        "rate_limit_per_user": rate_limit_per_user,
+        "icon": icon,
+        "archived": archived,
+        "auto_archive_duration": auto_archive_duration,
+        "locked": locked,
+        "invitable": invitable,
+        "applied_tags": applied_tags,
+        "position": position,
+        "permission_overwrites": permission_overwrites,
+        "flags": flags,
+        "nsfw": nsfw,
+        "parent_id": parent_id,
+        "topic": topic,
+        "default_auto_archive_duration": default_auto_archive_duration,
+        "default_thread_rate_limit_per_user": (
+            default_thread_rate_limit_per_user
+        ),
+        "available_tags": available_tags,
+        "default_reaction_emoji": default_reaction_emoji,
+        "default_sort_order": default_sort_order,
+        "default_forum_layout": (
+            default_forum_layout
+            if channel_type == ChannelType.GUILD_FORUM
+            else MISSING
+        ),
+        "type": type,
+        "bitrate": bitrate,
+        "user_limit": user_limit,
+        "rtc_region": rtc_region,
+        "video_quality_mode": video_quality_mode,
+    }
+    return await _model(
+        transport,
+        Channel,
+        "PATCH",
+        f"/channels/{channel_id}",
+        json=_json(**{key: payload[key] for key in allowed}),
         reason=reason,
     )
