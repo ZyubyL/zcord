@@ -56,6 +56,7 @@ __all__ = (
     "get_application_identity_profile",
     "get_application_role_connection_metadata_records",
     "get_auto_moderation_rule",
+    "get_channel",
     "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
@@ -63,6 +64,7 @@ __all__ = (
     "get_user",
     "list_auto_moderation_rules_for_guid",
     "modify_auto_moderation_rule",
+    "modify_channel",
     "update_application_identity_profile",
 )
 
