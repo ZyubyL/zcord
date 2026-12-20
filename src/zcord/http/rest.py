@@ -4,7 +4,12 @@ from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
 from zcord.bitfields import ApplicationFlag, ChannelFlag
-from zcord.enums import ChannelType, ForumLayoutType, SortOrderType
+from zcord.enums import (
+    AuditLogEvent,
+    ChannelType,
+    ForumLayoutType,
+    SortOrderType,
+)
 from zcord.missing import MISSING
 from zcord.models.application import (
     ActivityInstance,
@@ -36,7 +41,6 @@ from zcord.models.user import User
 if TYPE_CHECKING:
     from zcord._image_data import ImageData
     from zcord.enums import (
-        ActionType,
         ApplicationEventWebhookStatus,
         ApplicationIntegrationType,
         EventType,
@@ -433,7 +437,7 @@ async def get_guild_audit_log(
     transport: Transport,
     guild_id: int | Snowflake,
     user_id: int | Snowflake | MISSING = MISSING,
-    action_type: ActionType | MISSING = MISSING,
+    action_type: AuditLogEvent | MISSING = MISSING,
     before: int | Snowflake | MISSING = MISSING,
     after: int | Snowflake | MISSING = MISSING,
     limit: int | MISSING = MISSING,
