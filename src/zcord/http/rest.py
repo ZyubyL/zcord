@@ -59,11 +59,13 @@ __all__ = (
     "create_auto_moderation_rule",
     "create_channel_invite",
     "delete_application_identity",
+    "delete_auto_moderation_rule",
     "delete_channel",
     "delete_channel_permissions",
     "edit_channel_permissions",
     "edit_current_application",
     "follow_announcement_channel",
+    "get_application_activity_instance",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
@@ -78,10 +80,15 @@ __all__ = (
     "get_current_user",
     "get_guild_audit_log",
     "get_user",
+    "group_dm_add_recipient",
+    "group_dm_remove_recipient",
     "list_auto_moderation_rules_for_guid",
     "modify_auto_moderation_rule",
     "modify_channel",
     "set_voice_channel_status",
+    "start_thread_from_message",
+    "start_thread_without_message",
+    "trigger_typing_indicator",
     "update_application_identity_profile",
 )
 
@@ -1343,4 +1350,122 @@ async def group_dm_remove_recipient(
     """
     await _request(
         transport, "DELETE", f"/channels/{channel_id}/recipients/{user_id}"
+    )
+
+
+async def start_thread_from_message(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    message_id: int | Snowflake,
+    *,
+    name: str,
+    auto_archive_duration: Literal[60, 1440, 4320, 10080] | MISSING = MISSING,
+    rate_limit_per_user: int | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Channel:
+    """Creates a new thread from an existing message.
+
+    https://docs.discord.com/developers/resources/channel#start-thread-from-message
+
+    Args:
+        name:
+            1-100 character channel name.
+        auto_archive_duration:
+            The thread will stop showing in the channel list after \
+            `auto_archive_duration` minutes of inactivity, \
+            can be set to: 60, 1440, 4320, 10080.
+        rate_limit_per_user:
+            Amount of seconds a user has to wait before \
+            sending another message (0-21600).
+        reason:
+            Reason for the action.
+
+    Raises:
+        - `name` must be in between 1-100 characters.
+        - `rate_limit_per_user` must be between 0-21600.
+    """
+    if not 1 <= len(name) <= 100:
+        raise ValueError(
+            "'name' cannot be empty or longer than 100 characters."
+        )
+
+    if (
+        rate_limit_per_user not in (None, MISSING)
+        and not 0 <= rate_limit_per_user <= 21600
+    ):
+        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+
+    return await _model(
+        transport,
+        Channel,
+        "POST",
+        f"/channels/{channel_id}/messages/{message_id}/threads",
+        json=_json(
+            name=name,
+            auto_archive_duration=auto_archive_duration,
+            rate_limit_per_user=rate_limit_per_user,
+        ),
+        reason=reason,
+    )
+
+
+async def start_thread_without_message(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    name: str,
+    auto_archive_duration: Literal[60, 1440, 4320, 10080] | MISSING = MISSING,
+    type: ChannelType | MISSING = MISSING,
+    invitable: bool | MISSING = MISSING,
+    rate_limit_per_user: int | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Channel:
+    """Creates a new thread that is not connected to an existing message.
+
+    https://docs.discord.com/developers/resources/channel#start-thread-without-message
+
+    Args:
+        name:
+            1-100 character channel name.
+        auto_archive_duration:
+            The thread will stop showing in the channel list after \
+            `auto_archive_duration` minutes of inactivity, \
+            can be set to: 60, 1440, 4320, 10080.
+        type:
+            The type of thread to create. Defaults to `PRIVATE_THREAD`.
+        invitable:
+            Whether non-moderators can add other non-moderators to a thread; \
+            only available when creating a private thread.
+        rate_limit_per_user:
+            Amount of seconds a user has to wait \
+            before sending another message (0-21600).
+
+    Raises:
+        - `name` must be in between 1-100 characters.
+        - `rate_limit_per_user` must be between 0-21600.
+    """
+    if not 1 <= len(name) <= 100:
+        raise ValueError(
+            "'name' cannot be empty or longer than 100 characters."
+        )
+
+    if (
+        rate_limit_per_user not in (None, MISSING)
+        and not 0 <= rate_limit_per_user <= 21600
+    ):
+        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+
+    return await _model(
+        transport,
+        Channel,
+        "POST",
+        f"/channels/{channel_id}/threads",
+        json=_json(
+            name=name,
+            auto_archive_duration=auto_archive_duration,
+            type=type,
+            invitable=invitable,
+            rate_limit_per_user=rate_limit_per_user,
+        ),
+        reason=reason,
     )

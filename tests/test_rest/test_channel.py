@@ -15,6 +15,8 @@ from zcord.http.rest import (
     group_dm_remove_recipient,
     modify_channel,
     set_voice_channel_status,
+    start_thread_from_message,
+    start_thread_without_message,
     trigger_typing_indicator,
 )
 from zcord.snowflake import Snowflake
@@ -339,3 +341,60 @@ async def test_group_dm_remove_recipient() -> None:
         "/channels/123456789012345678/recipients/80351110224678912",
         {},
     )
+
+
+async def test_start_thread_from_message() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await start_thread_from_message(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        155117677105512449,
+        name="bug report",
+        auto_archive_duration=60,
+        rate_limit_per_user=10,
+        reason="new thread",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/channels/41771983423143937/messages/155117677105512449/threads",
+        {
+            "json": {
+                "name": "bug report",
+                "auto_archive_duration": 60,
+                "rate_limit_per_user": 10,
+            },
+            "reason": "new thread",
+        },
+    )
+    assert channel.id == Snowflake(41771983423143937)
+
+
+async def test_start_thread_without_message() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await start_thread_without_message(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        name="off-topic",
+        type=ChannelType.PRIVATE_THREAD,
+        invitable=False,
+        rate_limit_per_user=5,
+        reason="side chat",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/channels/41771983423143937/threads",
+        {
+            "json": {
+                "name": "off-topic",
+                "type": 12,
+                "invitable": False,
+                "rate_limit_per_user": 5,
+            },
+            "reason": "side chat",
+        },
+    )
+    assert channel.id == Snowflake(41771983423143937)
