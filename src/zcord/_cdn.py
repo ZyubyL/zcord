@@ -4,7 +4,7 @@ from typing import Final, Literal, SupportsInt
 
 BASE_CDN_URL: Final = "https://cdn.discordapp.com/"
 
-VALID_FORMATS: Final = Literal[
+VALID_CDN_FORMATS: Final = Literal[
     ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".json"
 ]
 """Valid media extensions for CDN links."""
