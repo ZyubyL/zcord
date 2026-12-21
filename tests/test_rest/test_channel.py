@@ -6,6 +6,7 @@ from zcord.http.rest import (
     delete_channel,
     delete_channel_permissions,
     edit_channel_permissions,
+    follow_announcement_channel,
     get_channel,
     get_channel_invite,
     get_channel_member_permissions,
@@ -263,3 +264,30 @@ async def test_get_channel_invite() -> None:
     assert invites[0].code == "jvuBeT38"
     assert invites[0].channel is not None
     assert invites[0].channel.id == Snowflake(1057241425793798144)
+
+
+# TODO: test_create_channel_invite
+
+
+async def test_follow_announcement_channel() -> None:
+    transport = MockTransport(
+        {"channel_id": "123456789012345678", "webhook_id": "987654321098765432"}
+    )
+
+    followed = await follow_announcement_channel(
+        transport,  # ty: ignore[invalid-argument-type]
+        111111111111111111,
+        webhook_channel_id=222222222222222222,
+        reason="crosspost updates",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/channels/111111111111111111/followers",
+        {
+            "json": {"webhook_channel_id": 222222222222222222},
+            "reason": "crosspost updates",
+        },
+    )
+    assert followed.channel_id == Snowflake(123456789012345678)
+    assert followed.webhook_id == Snowflake(987654321098765432)

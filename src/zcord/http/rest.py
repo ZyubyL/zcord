@@ -35,6 +35,7 @@ from zcord.models.base import Model, _dump_value
 from zcord.models.channel import (
     Channel,
     DefaultReaction,
+    FollowedChannel,
     ForumTag,
     Overwrite,
 )
@@ -56,11 +57,13 @@ if TYPE_CHECKING:
 
 __all__ = (
     "create_auto_moderation_rule",
+    "create_channel_invite",
     "delete_application_identity",
     "delete_channel",
     "delete_channel_permissions",
     "edit_channel_permissions",
     "edit_current_application",
+    "follow_announcement_channel",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
@@ -1260,5 +1263,34 @@ async def create_channel_invite(
         "POST",
         f"/channels/{channel_id}/invites",
         json=json,
+        reason=reason,
+    )
+
+
+async def follow_announcement_channel(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    webhook_channel_id: int | Snowflake,
+    reason: str | None = None,
+) -> FollowedChannel:
+    """Follow an Announcement Channel to send messages to a target channel.
+
+    Requires the `MANAGE_WEBHOOKS` permission in the target channel.
+
+    https://docs.discord.com/developers/resources/channel#follow-announcement-channel
+
+    Args:
+        webhook_channel_id:
+            ID of target channel.
+        reason:
+            Reason for the action.
+    """
+    return await _model(
+        transport,
+        FollowedChannel,
+        "POST",
+        f"/channels/{channel_id}/followers",
+        json=_json(webhook_channel_id=webhook_channel_id),
         reason=reason,
     )
