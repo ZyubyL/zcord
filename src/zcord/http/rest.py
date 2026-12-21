@@ -8,6 +8,7 @@ from zcord.enums import (
     AuditLogEvent,
     ChannelType,
     ForumLayoutType,
+    InviteTargetType,
     OverwriteType,
     SortOrderType,
 )
@@ -1148,4 +1149,116 @@ async def get_channel_invite(
     """
     return await _models(
         transport, Invite, "GET", f"/channels/{channel_id}/invites"
+    )
+
+
+async def create_channel_invite(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    max_age: int | MISSING = MISSING,
+    max_uses: int | MISSING = MISSING,
+    temporary: bool | MISSING = MISSING,
+    unique: bool | MISSING = MISSING,
+    target_type: InviteTargetType | MISSING = MISSING,
+    target_user_id: int | Snowflake | MISSING = MISSING,
+    target_application_id: int | Snowflake | MISSING = MISSING,
+    # TODO: File support
+    # target_users_file: File | MISSING = MISSING,
+    target_user_ids: list[int | Snowflake] | MISSING = MISSING,
+    # payload_json: str | MISSING = MISSING,
+    role_ids: list[int | Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> Invite:
+    """Create a new invite object for the channel.
+
+    Only usable for guild channels.
+    Requires the `CREATE_INSTANT_INVITE` permission.
+
+    https://docs.discord.com/developers/resources/channel#create-channel-invite
+
+    Args:
+        max_age:
+            Duration of invite in seconds before expiry, or 0 for never. \
+            Must be between 0 and 604800 (7 days). Defaults to 24 hours.
+        max_uses:
+            Max number of uses or 0 for unlimited. Must be between 0 and 100. \
+            Defaults to unlimited.
+        temporary:
+            Whether this invite only grants temporary membership. \
+            Defaults to False.
+        unique:
+            If True, don't try to reuse a similar invite. \
+            Defaults to False.
+        target_type:
+            The type of target for this voice channel invite.
+        target_user_id:
+            The ID of the user whose stream to display for this invite, \
+            required if `target_type` is `STREAM`, \
+            the user must be streaming in the channel
+        target_application_id:
+            The ID of the embedded application to open for this invite, \
+            required if `target_type` is `EMBEDDED_APPLICATION`, \
+            the application must have the `EMBEDDED` flag.
+        target_users_file:
+            A csv file with a single column of user IDs for all the users \
+            able to accept this invite.
+        target_user_ids:
+            An array of IDs of all users able to see and accept this invite. \
+            Max of 1000 IDs.
+        payload_json:
+            JSON-encoded body of non-file params, \
+            only for multipart/form-data requests.
+        role_ids:
+            The role IDs for roles in the guild given to the users \
+            that accept this invite.
+
+    Raises:
+        ValueError:
+            - `target_user_id` is required if `target_type` is `STREAM`
+            - `target_application_id` is required if `target_type` \
+            is `EMBEDDED_APPLICATION`
+            - cannot add more than 1000 `target_user_ids`
+    """
+    match target_type:
+        case InviteTargetType.STREAM:
+            target_application_id = MISSING
+            if target_user_id is MISSING:
+                raise ValueError(
+                    "'target_user_id' is required if 'target_type' is 'STREAM'"
+                )
+        case InviteTargetType.EMBEDDED_APPLICATION:
+            target_user_id = MISSING
+            if target_application_id is MISSING:
+                raise ValueError(
+                    "'target_application_id' is required if "
+                    "'target_type' is 'EMBEDDED_APPLICATION'"
+                )
+
+    if target_user_ids is not MISSING and len(target_user_ids) > 1000:
+        raise ValueError("cannot add more than 1000 'target_user_ids'")
+
+    if (
+        json := _json(
+            max_age=max_age,
+            max_uses=max_uses,
+            temporary=temporary,
+            unique=unique,
+            target_type=target_type,
+            target_user_id=target_user_id,
+            target_application_id=target_application_id,
+            # target_users_file=target_users_file,
+            target_user_ids=target_user_ids,
+            # payload_json=payload_json,
+            role_ids=role_ids,
+        )
+    ) is MISSING:
+        json = {}
+    return await _model(
+        transport,
+        Invite,
+        "POST",
+        f"/channels/{channel_id}/invites",
+        json=json,
+        reason=reason,
     )
