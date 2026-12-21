@@ -1294,3 +1294,14 @@ async def follow_announcement_channel(
         json=_json(webhook_channel_id=webhook_channel_id),
         reason=reason,
     )
+
+
+async def trigger_typing_indicator(
+    transport: Transport, channel_id: int | Snowflake
+) -> None:
+    """Post a typing indicator for the specified channel, \
+    which expires after 10 seconds.
+
+    https://docs.discord.com/developers/resources/channel#trigger-typing-indicator
+    """
+    await _request(transport, "POST", f"/channels/{channel_id}/typing")

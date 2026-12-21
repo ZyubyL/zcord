@@ -13,6 +13,7 @@ from zcord.http.rest import (
     get_channel_role_permissions,
     modify_channel,
     set_voice_channel_status,
+    trigger_typing_indicator,
 )
 from zcord.snowflake import Snowflake
 
@@ -291,3 +292,14 @@ async def test_follow_announcement_channel() -> None:
     )
     assert followed.channel_id == Snowflake(123456789012345678)
     assert followed.webhook_id == Snowflake(987654321098765432)
+
+
+async def test_trigger_typing_indicator() -> None:
+    transport = MockTransport(None)
+
+    await trigger_typing_indicator(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+    )
+
+    assert transport.last == ("POST", "/channels/123/typing", {})
