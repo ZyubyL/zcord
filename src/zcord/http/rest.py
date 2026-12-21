@@ -1305,3 +1305,42 @@ async def trigger_typing_indicator(
     https://docs.discord.com/developers/resources/channel#trigger-typing-indicator
     """
     await _request(transport, "POST", f"/channels/{channel_id}/typing")
+
+
+async def group_dm_add_recipient(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    access_token: str,
+    nick: str,
+) -> None:
+    """Adds a recipient to a Group DM using their access token.
+
+    https://docs.discord.com/developers/resources/channel#group-dm-add-recipient
+
+    Args:
+        access_token:
+            Access token of a user that has granted your app the `gdm.join` \
+            scope.
+        nick:
+            Nickname of the user being added.
+    """
+    await _request(
+        transport,
+        "PUT",
+        f"/channels/{channel_id}/recipients/{user_id}",
+        json=_json(access_token=access_token, nick=nick),
+    )
+
+
+async def group_dm_remove_recipient(
+    transport: Transport, channel_id: int | Snowflake, user_id: int | Snowflake
+) -> None:
+    """Removes a recipient from a Group DM.
+
+    https://docs.discord.com/developers/resources/channel#group-dm-remove-recipient
+    """
+    await _request(
+        transport, "DELETE", f"/channels/{channel_id}/recipients/{user_id}"
+    )

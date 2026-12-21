@@ -11,6 +11,8 @@ from zcord.http.rest import (
     get_channel_invite,
     get_channel_member_permissions,
     get_channel_role_permissions,
+    group_dm_add_recipient,
+    group_dm_remove_recipient,
     modify_channel,
     set_voice_channel_status,
     trigger_typing_indicator,
@@ -303,3 +305,37 @@ async def test_trigger_typing_indicator() -> None:
     )
 
     assert transport.last == ("POST", "/channels/123/typing", {})
+
+
+async def test_group_dm_add_recipient() -> None:
+    transport = MockTransport(None)
+
+    await group_dm_add_recipient(
+        transport,  # ty: ignore[invalid-argument-type]
+        123456789012345678,
+        80351110224678912,
+        access_token="oauth2-token",
+        nick="Nelly",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/channels/123456789012345678/recipients/80351110224678912",
+        {"json": {"access_token": "oauth2-token", "nick": "Nelly"}},
+    )
+
+
+async def test_group_dm_remove_recipient() -> None:
+    transport = MockTransport(None)
+
+    await group_dm_remove_recipient(
+        transport,  # ty: ignore[invalid-argument-type]
+        123456789012345678,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/channels/123456789012345678/recipients/80351110224678912",
+        {},
+    )
