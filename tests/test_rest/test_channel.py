@@ -1,0 +1,265 @@
+import pytest
+
+from zcord.bitfields import Permission
+from zcord.enums import ChannelType, OverwriteType
+from zcord.http.rest import (
+    delete_channel,
+    delete_channel_permissions,
+    edit_channel_permissions,
+    get_channel,
+    get_channel_invite,
+    get_channel_member_permissions,
+    get_channel_role_permissions,
+    modify_channel,
+    set_voice_channel_status,
+)
+from zcord.snowflake import Snowflake
+
+from .mock_transport import MockTransport
+
+TEXT_CHANNEL_PAYLOAD = {
+    "id": "41771983423143937",
+    "guild_id": "41771983423143937",
+    "name": "general",
+    "type": 0,
+    "position": 6,
+    "flags": 0,
+    "permission_overwrites": [],
+    "rate_limit_per_user": 2,
+    "nsfw": True,
+    "topic": "24/7 chat about how to gank Mike #2",
+    "last_message_id": "155117677105512449",
+    "parent_id": "399942396007890945",
+}
+
+INVITE_PAYLOAD = {
+    "type": 0,
+    "code": "jvuBeT38",
+    "expires_at": "2023-07-22T18:30:11+00:00",
+    "guild": {
+        "id": "1046920999469330512",
+        "name": "Alien Network",
+        "splash": None,
+        "banner": None,
+        "description": "Where the aliens are.",
+        "icon": "66b0f4d96c145970fa9d96ada8afadf3",
+        "features": [],
+        "verification_level": 2,
+        "vanity_url_code": "alien",
+        "nsfw_level": 0,
+        "premium_subscription_count": 14,
+    },
+    "channel": {
+        "id": "1057241425793798144",
+        "type": 2,
+        "name": "alien noises",
+    },
+    "approximate_member_count": 100,
+    "approximate_presence_count": 99,
+}
+
+
+async def test_get_channel() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await get_channel(transport, 41771983423143937)  # ty: ignore[invalid-argument-type]
+
+    assert transport.last == ("GET", "/channels/41771983423143937", {})
+    assert channel.id == Snowflake(41771983423143937)
+    assert channel.name == "general"
+    assert channel.type == ChannelType.GUILD_TEXT
+
+
+async def test_modify_channel() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await modify_channel(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        ChannelType.GUILD_TEXT,
+        name="general-chat",
+        topic="new topic",
+        bitrate=64000,  # not allowed for text channels, should be omitted
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/channels/41771983423143937",
+        {
+            "json": {"name": "general-chat", "topic": "new topic"},
+            "reason": "cleanup",
+        },
+    )
+    assert channel.id == Snowflake(41771983423143937)
+
+
+async def test_modify_channel_validates_input() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    with pytest.raises(ValueError, match="name"):
+        await modify_channel(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            ChannelType.GUILD_TEXT,
+            name="",
+        )
+
+    with pytest.raises(ValueError, match="GUILD_TEXT channel can only"):
+        await modify_channel(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            ChannelType.GUILD_TEXT,
+            type=ChannelType.GUILD_TEXT,
+        )
+
+    with pytest.raises(TypeError, match="cannot modify channel type"):
+        await modify_channel(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            ChannelType.DM,
+            name="x",
+        )
+
+    assert transport.calls == []
+
+
+async def test_get_channel_member_permissions() -> None:
+    transport = MockTransport({"permissions": "3072"})
+
+    permissions = await get_channel_member_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        456,
+        implicit=True,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/123/permissions/member/456",
+        {"params": {"implicit": True}},
+    )
+    assert permissions == Permission(3072)
+
+
+async def test_get_channel_role_permissions() -> None:
+    transport = MockTransport({"permissions": "1024"})
+
+    permissions = await get_channel_role_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        789,
+    )
+
+    from zcord import MISSING
+
+    assert transport.last == (
+        "GET",
+        "/channels/123/permissions/role/789",
+        {"params": MISSING},
+    )
+    assert permissions == Permission(1024)
+
+
+async def test_set_voice_channel_status() -> None:
+    transport = MockTransport(None)
+
+    await set_voice_channel_status(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        status="Chilling",
+        reason="status update",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/channels/123/voice-status",
+        {"json": {"status": "Chilling"}, "reason": "status update"},
+    )
+
+    with pytest.raises(ValueError, match="500 characters"):
+        await set_voice_channel_status(
+            transport,  # ty: ignore[invalid-argument-type]
+            123,
+            status="x" * 501,
+        )
+
+
+async def test_delete_channel() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await delete_channel(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        reason="old channel",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/channels/41771983423143937",
+        {"reason": "old channel"},
+    )
+    assert channel.id == Snowflake(41771983423143937)
+
+
+async def test_edit_channel_permissions() -> None:
+    transport = MockTransport(None)
+
+    await edit_channel_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        456,
+        allow=Permission.VIEW_CHANNEL,
+        deny=Permission.SEND_MESSAGES,
+        type=OverwriteType.MEMBER,
+        reason="lock channel",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/channels/123/permissions/456",
+        {
+            "json": {
+                "allow": Permission.VIEW_CHANNEL.value,
+                "deny": Permission.SEND_MESSAGES.value,
+                "type": OverwriteType.MEMBER.value,
+            },
+            "reason": "lock channel",
+        },
+    )
+
+
+async def test_delete_channel_permissions() -> None:
+    transport = MockTransport(None)
+
+    await delete_channel_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        456,
+        reason="reset perms",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/channels/123/permissions/456",
+        {"reason": "reset perms"},
+    )
+
+
+async def test_get_channel_invite() -> None:
+    transport = MockTransport([INVITE_PAYLOAD])
+
+    invites = await get_channel_invite(
+        transport,  # ty: ignore[invalid-argument-type]
+        1057241425793798144,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/1057241425793798144/invites",
+        {},
+    )
+    assert len(invites) == 1
+    assert invites[0].code == "jvuBeT38"
+    assert invites[0].channel is not None
+    assert invites[0].channel.id == Snowflake(1057241425793798144)

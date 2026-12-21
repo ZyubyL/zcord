@@ -3,11 +3,12 @@
 from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
-from zcord.bitfields import ApplicationFlag, ChannelFlag
+from zcord.bitfields import ApplicationFlag, ChannelFlag, Permission
 from zcord.enums import (
     AuditLogEvent,
     ChannelType,
     ForumLayoutType,
+    OverwriteType,
     SortOrderType,
 )
 from zcord.missing import MISSING
@@ -36,6 +37,7 @@ from zcord.models.channel import (
     ForumTag,
     Overwrite,
 )
+from zcord.models.invite import Invite
 from zcord.models.user import User
 
 if TYPE_CHECKING:
@@ -54,6 +56,9 @@ if TYPE_CHECKING:
 __all__ = (
     "create_auto_moderation_rule",
     "delete_application_identity",
+    "delete_channel",
+    "delete_channel_permissions",
+    "edit_channel_permissions",
     "edit_current_application",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
@@ -61,6 +66,9 @@ __all__ = (
     "get_application_role_connection_metadata_records",
     "get_auto_moderation_rule",
     "get_channel",
+    "get_channel_invite",
+    "get_channel_member_permissions",
+    "get_channel_role_permissions",
     "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
@@ -69,6 +77,7 @@ __all__ = (
     "list_auto_moderation_rules_for_guid",
     "modify_auto_moderation_rule",
     "modify_channel",
+    "set_voice_channel_status",
     "update_application_identity_profile",
 )
 
@@ -932,4 +941,211 @@ async def modify_channel(
         f"/channels/{channel_id}",
         json=_json(**{key: payload[key] for key in allowed}),
         reason=reason,
+    )
+
+
+async def get_channel_member_permissions(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    implicit: bool | MISSING = MISSING,
+) -> Permission:
+    """Returns the member's computed permissions in the channel, \
+    including their roles and member-specific overwrites. \
+    Threads use their parent channel's overwrites.
+
+    https://docs.discord.com/developers/resources/channel#get-channel-member-permissions
+
+    Args:
+        implicit:
+            Whether to apply implicit permission masking for missing \
+            `VIEW_CHANNEL` or voice/stage `CONNECT`. \
+            Not applied when the target member is a bot.
+    """
+    response = await _request_dict(
+        transport,
+        "GET",
+        f"/channels/{channel_id}/permissions/member/{user_id}",
+        params=_json(implicit=implicit),
+    )
+    return Permission(int(response["permissions"]))
+
+
+async def get_channel_role_permissions(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    role_id: int | Snowflake,
+    *,
+    implicit: bool | MISSING = MISSING,
+) -> Permission:
+    """Returns the permissions granted by the specified role together with \
+    `@everyone`, applying their channel overwrites. \
+    Other roles and member-specific overwrites are not included. \
+    Threads use their parent channel's overwrites.
+
+    https://docs.discord.com/developers/resources/channel#get-channel-role-permissions
+
+    Args:
+        implicit:
+            Whether to apply implicit permission masking for missing \
+            `VIEW_CHANNEL` or voice/stage `CONNECT`. \
+    """
+    response = await _request_dict(
+        transport,
+        "GET",
+        f"/channels/{channel_id}/permissions/role/{role_id}",
+        params=_json(implicit=implicit),
+    )
+    return Permission(int(response["permissions"]))
+
+
+async def set_voice_channel_status(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    status: str | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> None:
+    """Set a voice channel's status.
+
+    Requires the `SET_VOICE_CHANNEL_STATUS` permission, and additionally \
+    the `MANAGE_CHANNELS` permission if the current user is not connected \
+    to the voice channel.
+    Users who are connected to the voice channel do not need the `CONNECT` \
+    permission.
+
+    https://docs.discord.com/developers/resources/channel#set-voice-channel-status
+
+    Args:
+        status:
+            New voice channel status (up to 500 characters).
+        reason:
+            The reason for this change.
+
+    Raises:
+        ValueError:
+            `status` cannnot be longer than 500 characters.
+    """
+    if status not in (None, MISSING) and len(status) > 500:
+        raise ValueError("'status' cannot be longer than 500 characters")
+    await _request(
+        transport,
+        "PUT",
+        f"/channels/{channel_id}/voice-status",
+        json=_json(status=status),
+        reason=reason,
+    )
+
+
+async def delete_channel(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> Channel:
+    """Delete a channel, or close a private message.
+
+    Requires the `MANAGE_CHANNELS` permission for the guild, \
+    or `MANAGE_THREADS` if the channel is a thread.
+    Deleting a category does not delete its child channels; \
+    they will have their `parent_id` removed.
+
+    https://docs.discord.com/developers/resources/channel#delete/close-channel
+
+    Args:
+        reason:
+            The reason to delete the channel.
+
+    Warning:
+        Deleting a guild channel cannot be undone. \
+        Use this with caution, as it is impossible to undo this action \
+        when performed on a guild channel.
+        In contrast, when used with a private message, it is possible to undo \
+        the action by opening a private message with the recipient again.
+    """
+    return await _model(
+        transport,
+        Channel,
+        "DELETE",
+        f"/channels/{channel_id}",
+        reason=reason,
+    )
+
+
+async def edit_channel_permissions(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    overwrite_id: int | Snowflake,
+    *,
+    allow: Permission | None | MISSING = MISSING,
+    deny: Permission | None | MISSING = MISSING,
+    type: OverwriteType,
+    reason: str | None = None,
+) -> None:
+    """Edit the channel permission overwrites for a user or role in a channel.
+
+    Only usable for guild channels. \
+    Requires the `MANAGE_ROLES` permission. \
+    Only permissions your bot has in the guild or parent channel \
+    (if applicable) can be allowed/denied \
+    (unless your bot has a `MANAGE_ROLES` overwrite in the channel).
+
+    https://docs.discord.com/developers/resources/channel#edit-channel-permissions
+
+    Args:
+        allow:
+            The bitwise value of all allowed permissions.
+        deny:
+            The bitwise value of all disallowed permissions.
+        type:
+            The type of overwrite.
+        reason:
+            The reason for this change.
+    """
+    await _request(
+        transport,
+        "PUT",
+        f"/channels/{channel_id}/permissions/{overwrite_id}",
+        json=_json(allow=allow, deny=deny, type=type),
+        reason=reason,
+    )
+
+
+async def delete_channel_permissions(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    overwrite_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Delete a channel permission overwrite for a user or role in a channel.
+
+    Only usable for guild channels. Requires the `MANAGE_ROLES` permission.
+
+    https://docs.discord.com/developers/resources/channel#delete-channel-permission
+
+    Args:
+        reason:
+            The reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/channels/{channel_id}/permissions/{overwrite_id}",
+        reason=reason,
+    )
+
+
+async def get_channel_invite(
+    transport: Transport, channel_id: int | Snowflake
+) -> list[Invite]:
+    """Get all channel invites.
+
+    Requires the `MANAGE_CHANNELS` permission.
+
+    https://docs.discord.com/developers/resources/channel#get-channel-invites
+    """
+    return await _models(
+        transport, Invite, "GET", f"/channels/{channel_id}/invites"
     )
