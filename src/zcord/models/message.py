@@ -454,6 +454,42 @@ class Reaction(Model):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class AllowedMentions(Model):
+    """Controls mentions in a message.
+
+    [Official docs](https://docs.discord.com/developers/resources/message#allowed-mentions-object)
+    """
+
+    parse: tuple[enums.AllowedMentionType, ...] | MISSING = MISSING
+    """Allowed mention types to parse from content."""
+
+    roles: tuple[Snowflake, ...] | MISSING = MISSING
+    """Role IDs to mention (max 100)."""
+
+    users: tuple[Snowflake, ...] | MISSING = MISSING
+    """User IDs to mention (max 100)."""
+
+    replied_user: bool | MISSING = MISSING
+    """For replies, whether to mention the author of the replied message."""
+
+    _transforms: ClassVar = {
+        "parse": enums.AllowedMentionType,
+        "roles": Snowflake,
+        "users": Snowflake,
+    }
+
+    def _check_after(self, payload: Payload) -> Payload:
+        if "parse" in payload and ("roles" in payload or "users" in payload):
+            raise ValueError(
+                "'parse' is mutually exclusive with 'roles' and 'users'"
+            )
+        for key in ("roles", "users"):
+            if key in payload and len(payload[key]) > 100:
+                raise ValueError(f"'{key}' can contain at most 100 IDs")
+        return payload
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class MessageReference(Model):
     """
     [Official docs](https://docs.discord.com/developers/resources/message#message-reference-structure)

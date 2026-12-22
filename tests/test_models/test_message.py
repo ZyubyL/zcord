@@ -1,5 +1,8 @@
-from zcord.enums import MessageReferenceType
+import pytest
+
+from zcord.enums import AllowedMentionType, MessageReferenceType
 from zcord.models import (
+    AllowedMentions,
     Emoji,
     Message,
     MessageReference,
@@ -7,6 +10,7 @@ from zcord.models import (
     SharedClientTheme,
     User,
 )
+from zcord.snowflake import Snowflake
 
 MESSAGE = {
     "id": "1076229630052270231",
@@ -120,3 +124,33 @@ def test_shared_client_theme_serilization():
     d = SharedClientTheme._from_payload(SHARED_CLIENT_THEME)
 
     assert d._to_payload() == SHARED_CLIENT_THEME
+
+
+ALLOWED_MENTIONS = {
+    "parse": ["users", "roles", "everyone"],
+    "replied_user": False,
+}
+
+
+def test_allowed_mentions_serialization():
+    d = AllowedMentions._from_payload(ALLOWED_MENTIONS)
+
+    assert d.parse == (
+        AllowedMentionType.USER_MENTIONS,
+        AllowedMentionType.ROLE_MENTIONS,
+        AllowedMentionType.EVERYONE_MENTIONS,
+    )
+    assert d._to_payload() == ALLOWED_MENTIONS
+
+
+def test_allowed_mentions_validation():
+    with pytest.raises(ValueError, match="mutually exclusive"):
+        AllowedMentions(
+            parse=(AllowedMentionType.USER_MENTIONS,),
+            users=(Snowflake(1),),
+        )._to_payload()
+
+    with pytest.raises(ValueError, match="at most 100"):
+        AllowedMentions(
+            users=tuple(Snowflake(i) for i in range(101))
+        )._to_payload()

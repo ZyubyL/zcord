@@ -68,6 +68,7 @@ from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import Invite, InviteMetadata, InviteStageInstance  # ty: ignore[deprecated]
 from zcord.models.lobby import Lobby, LobbyMember
 from zcord.models.message import (
+    AllowedMentions,
     Attachment,
     ChannelMention,
     Embed,
@@ -120,6 +121,7 @@ __all__ = [
     "ActionMetadata",
     "ActivityInstance",
     "ActivityLocation",
+    "AllowedMentions",
     "Application",
     "ApplicationIdentity",
     "ApplicationIdentityProfile",
