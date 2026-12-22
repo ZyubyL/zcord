@@ -13,10 +13,13 @@ from zcord.http.rest import (
     get_channel_invite,
     get_channel_member_permissions,
     get_channel_role_permissions,
+    get_thread_member,
     group_dm_add_recipient,
     group_dm_remove_recipient,
     join_thread,
+    leave_thread,
     modify_channel,
+    remove_thread_member,
     set_voice_channel_status,
     start_thread_from_message,
     start_thread_in_forum_or_media_channel,
@@ -509,3 +512,57 @@ async def test_add_thread_member() -> None:
         "/channels/41771983423143937/thread-members/80351110224678912",
         {},
     )
+
+async def test_leave_thread() -> None:
+    transport = MockTransport(None)
+
+    await leave_thread(transport, 41771983423143937)  # ty: ignore[invalid-argument-type]
+
+    assert transport.last == (
+        "DELETE",
+        "/channels/41771983423143937/thread-members/@me",
+        {},
+    )
+
+
+async def test_remove_thread_member() -> None:
+    transport = MockTransport(None)
+
+    await remove_thread_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/channels/41771983423143937/thread-members/80351110224678912",
+        {},
+    )
+
+
+async def test_get_thread_member() -> None:
+    transport = MockTransport(
+        {
+            "id": "41771983423143937",
+            "user_id": "80351110224678912",
+            "join_timestamp": "2021-09-13T18:03:38.480000+00:00",
+            "flags": 1,
+        }
+    )
+
+    member = await get_thread_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        80351110224678912,
+        with_member=True,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/41771983423143937/thread-members/80351110224678912",
+        {"params": {"with_member": "true"}},
+    )
+    assert member.id == Snowflake(41771983423143937)
+    assert member.user_id == Snowflake(80351110224678912)
+    assert member.flags == 1

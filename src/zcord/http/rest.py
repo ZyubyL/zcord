@@ -43,7 +43,9 @@ from zcord.models.channel import (
     FollowedChannel,
     ForumTag,
     Overwrite,
+    ThreadMember,
 )
+from zcord.models.guild import GuildMember
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -86,12 +88,15 @@ __all__ = (
     "get_current_bot_application_information",
     "get_current_user",
     "get_guild_audit_log",
+    "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
     "group_dm_remove_recipient",
+    "leave_thread",
     "list_auto_moderation_rules_for_guid",
     "modify_auto_moderation_rule",
     "modify_channel",
+    "remove_thread_member",
     "set_voice_channel_status",
     "start_thread_from_message",
     "start_thread_without_message",
@@ -1613,6 +1618,18 @@ async def join_thread(
     )
 
 
+async def leave_thread(
+    transport: Transport, channel_id: int | Snowflake
+) -> None:
+    """Removes the current user from a thread.
+
+    https://docs.discord.com/developers/resources/channel#leave-thread
+    """
+    await _request(
+        transport, "DELETE", f"/channels/{channel_id}/thread-members/@me"
+    )
+
+
 async def add_thread_member(
     transport: Transport, channel_id: int | Snowflake, user_id: int | Snowflake
 ) -> None:
@@ -1622,4 +1639,40 @@ async def add_thread_member(
     """
     await _request(
         transport, "PUT", f"/channels/{channel_id}/thread-members/{user_id}"
+    )
+
+
+async def remove_thread_member(
+    transport: Transport, channel_id: int | Snowflake, user_id: int | Snowflake
+) -> None:
+    """Removes another member from a thread.
+
+    https://docs.discord.com/developers/resources/channel#remove-thread-member
+    """
+    await _request(
+        transport, "DELETE", f"/channels/{channel_id}/thread-members/{user_id}"
+    )
+
+
+async def get_thread_member(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    with_member: bool | MISSING = MISSING,
+) -> ThreadMember:
+    """Get a member in a thread.
+
+    https://docs.discord.com/developers/resources/channel#get-thread-member
+
+    Args:
+        with_member:
+            Whether the return object should have the `member` field.
+    """
+    return await _model(
+        transport,
+        ThreadMember,
+        "GET",
+        f"/channels/{channel_id}/thread-members/{user_id}",
+        params=_json(with_member=with_member),
     )
