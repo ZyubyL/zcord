@@ -1534,6 +1534,14 @@ async def start_thread_in_forum_or_media_channel(
             Files to upload with the message.
         reason:
             Audit log reason for this action.
+
+    Raises:
+        - `name` must be in between 1-100 characters.
+        - `rate_limit_per_user` must be between 0-21600.
+        - `flags` can only include `SUPPRESS_EMBEDS`, \
+        `SUPPRESS_NOTIFICATIONS`, and `IS_COMPONENTS_V2`
+        - message must include at least one of 'content', 'embeds', \
+        'sticker_ids', 'components', or 'files'
     """
     if not 1 <= len(name) <= 100:
         raise ValueError("'name' length must be in between 1-100")
@@ -1551,8 +1559,8 @@ async def start_thread_in_forum_or_media_channel(
     )
     if flags is not MISSING and flags & ~allowed_flags:
         raise ValueError(
-            "flags can only include SUPPRESS_EMBEDS, SUPPRESS_NOTIFICATIONS, "
-            "and IS_COMPONENTS_V2"
+            "'flags' can only include 'SUPPRESS_EMBEDS', "
+            "'SUPPRESS_NOTIFICATIONS', and 'IS_COMPONENTS_V2'"
         )
 
     message = _json(
@@ -1566,8 +1574,8 @@ async def start_thread_in_forum_or_media_channel(
     )
     if message is MISSING and files is MISSING:
         raise ValueError(
-            "message must include content, embeds, sticker_ids, components, "
-            "or files"
+            "message must include at least one of 'content', 'embeds', "
+            "'sticker_ids', 'components', or 'files'"
         )
 
     json = _json(
