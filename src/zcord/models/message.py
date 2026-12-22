@@ -168,6 +168,45 @@ class Attachment(Model):
     }
 
 
+def _load_attachment_id(value: Any) -> Snowflake | int:
+    if isinstance(value, int):
+        return value
+    return Snowflake(value)
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class AttachmentRequest(Model):
+    """Metadata for an attachment in a create/edit request.
+
+    [Official docs](https://docs.discord.com/developers/resources/message#attachment-object-attachment-request-structure)
+    """
+
+    id: Snowflake | int
+    """Attachment id, or `files[n]` index for a new upload."""
+
+    filename: str | MISSING = MISSING
+    """Name of file attached."""
+
+    title: str | MISSING = MISSING
+    """The title of the file."""
+
+    description: str | MISSING = MISSING
+    """Description (alt text) for the file (max 1024 characters)."""
+
+    duration_secs: float | MISSING = MISSING
+    """Duration of the audio or video file."""
+
+    waveform: str | MISSING = MISSING
+    """Base64 encoded bytearray representing a sampled waveform."""
+
+    is_spoiler: bool | MISSING = MISSING
+    """Whether this attachment is a spoiler."""
+
+    _transforms: ClassVar = {
+        "id": _load_attachment_id,
+    }
+
+
 @dataclass(frozen=True, slots=True, kw_only=True)
 class EmbedField(Model):
     """

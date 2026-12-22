@@ -3,6 +3,7 @@ import pytest
 from zcord.enums import AllowedMentionType, MessageReferenceType
 from zcord.models import (
     AllowedMentions,
+    AttachmentRequest,
     Emoji,
     Message,
     MessageReference,
@@ -154,3 +155,18 @@ def test_allowed_mentions_validation():
         AllowedMentions(
             users=tuple(Snowflake(i) for i in range(101))
         )._to_payload()
+
+
+def test_attachment_request_serialization():
+    upload = AttachmentRequest(id=0, filename="cat.png", description="a cat")
+    assert upload._to_payload() == {
+        "id": 0,
+        "filename": "cat.png",
+        "description": "a cat",
+    }
+
+    existing = AttachmentRequest._from_payload(
+        {"id": "123", "is_spoiler": True}
+    )
+    assert isinstance(existing.id, Snowflake)
+    assert existing._to_payload() == {"id": "123", "is_spoiler": True}

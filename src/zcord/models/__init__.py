@@ -70,6 +70,7 @@ from zcord.models.lobby import Lobby, LobbyMember
 from zcord.models.message import (
     AllowedMentions,
     Attachment,
+    AttachmentRequest,
     ChannelMention,
     Embed,
     EmbedAudio,
@@ -129,6 +130,7 @@ __all__ = [
     "ApplicationRoleConnection",
     "ApplicationRoleConnectionMetadata",
     "Attachment",
+    "AttachmentRequest",
     "AuditLog",
     "AuditLogChange",
     "AuditLogEntry",
