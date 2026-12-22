@@ -45,7 +45,6 @@ from zcord.models.channel import (
     Overwrite,
     ThreadMember,
 )
-from zcord.models.guild import GuildMember
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -94,6 +93,7 @@ __all__ = (
     "group_dm_remove_recipient",
     "leave_thread",
     "list_auto_moderation_rules_for_guid",
+    "list_thread_members",
     "modify_auto_moderation_rule",
     "modify_channel",
     "remove_thread_member",
@@ -1675,4 +1675,39 @@ async def get_thread_member(
         "GET",
         f"/channels/{channel_id}/thread-members/{user_id}",
         params=_json(with_member=with_member),
+    )
+
+
+async def list_thread_members(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    with_member: bool | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+    limit: int | MISSING = MISSING,
+) -> list[ThreadMember]:
+    """Get members in the thread.
+
+    https://docs.discord.com/developers/resources/channel#list-thread-members
+
+    Args:
+        with_member:
+            Whether to include the `member` field for each result.
+        after:
+            Get thread members after this user ID.
+        limit:
+            Max number of thread members to return (1-100). Defaults to 100.
+
+    Raises:
+        ValueError: If `limit` is not between 1 and 100.
+    """
+    if limit is not MISSING and not 1 <= limit <= 100:
+        raise ValueError("'limit' must be between 1-100")
+
+    return await _models(
+        transport,
+        ThreadMember,
+        "GET",
+        f"/channels/{channel_id}/thread-members",
+        params=_json(with_member=with_member, after=after, limit=limit),
     )

@@ -18,6 +18,7 @@ from zcord.http.rest import (
     group_dm_remove_recipient,
     join_thread,
     leave_thread,
+    list_thread_members,
     modify_channel,
     remove_thread_member,
     set_voice_channel_status,
@@ -567,3 +568,49 @@ async def test_get_thread_member() -> None:
     assert member.id == Snowflake(41771983423143937)
     assert member.user_id == Snowflake(80351110224678912)
     assert member.flags == 1
+
+
+async def test_list_thread_members() -> None:
+    transport = MockTransport(
+        [
+            {
+                "id": "41771983423143937",
+                "user_id": "80351110224678912",
+                "join_timestamp": "2021-09-13T18:03:38.480000+00:00",
+                "flags": 1,
+            }
+        ]
+    )
+
+    members = await list_thread_members(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        with_member=True,
+        after=80351110224678912,
+        limit=50,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/41771983423143937/thread-members",
+        {
+            "params": {
+                "with_member": True,
+                "after": 80351110224678912,
+                "limit": 50,
+            }
+        },
+    )
+    assert len(members) == 1
+    assert members[0].user_id == Snowflake(80351110224678912)
+
+
+async def test_list_thread_members_limit_validation() -> None:
+    transport = MockTransport([])
+
+    with pytest.raises(ValueError, match="'limit' must be between 1-100"):
+        await list_thread_members(
+            transport,  # ty: ignore[invalid-argument-type]
+            41771983423143937,
+            limit=0,
+        )
