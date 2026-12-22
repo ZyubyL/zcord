@@ -476,7 +476,7 @@ async def test_start_thread_in_forum_or_media_channel_validation() -> None:
             name="post",
         )
 
-    with pytest.raises(ValueError, match="flags can only include"):
+    with pytest.raises(ValueError, match="'flags' can only include"):
         await start_thread_in_forum_or_media_channel(
             transport,  # ty: ignore[invalid-argument-type]
             41771983423143937,
@@ -512,6 +512,7 @@ async def test_add_thread_member() -> None:
         "/channels/41771983423143937/thread-members/80351110224678912",
         {},
     )
+
 
 async def test_leave_thread() -> None:
     transport = MockTransport(None)
@@ -561,7 +562,7 @@ async def test_get_thread_member() -> None:
     assert transport.last == (
         "GET",
         "/channels/41771983423143937/thread-members/80351110224678912",
-        {"params": {"with_member": "true"}},
+        {"params": {"with_member": True}},
     )
     assert member.id == Snowflake(41771983423143937)
     assert member.user_id == Snowflake(80351110224678912)
