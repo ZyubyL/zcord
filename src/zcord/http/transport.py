@@ -13,6 +13,8 @@ from .ratelimit import Bucket, RateLimiter
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from zcord._file import File
+
 type Body = dict[str, Any] | list[Any] | str | None
 
 log = logging.getLogger(__name__)
@@ -127,6 +129,7 @@ class Transport:
         *,
         params: Mapping[str, Any] | None | MISSING = MISSING,
         json: Any = MISSING,
+        files: Mapping[str, File] | None = None,
         headers: Mapping[str, str] | None = None,
         reason: str | None = None,
     ) -> Body:
@@ -146,7 +149,23 @@ class Transport:
         kwargs: dict[str, Any] = {}
         if params is not None and params is not MISSING:
             kwargs["params"] = params
-        if json is not MISSING:
+        if files:
+            form = aiohttp.FormData()
+            if json is not MISSING:
+                form.add_field(
+                    "payload_json",
+                    orjson.dumps(json).decode(),
+                    content_type="application/json",
+                )
+            for name, file in files.items():
+                form.add_field(
+                    name,
+                    file.data,
+                    filename=file.filename,
+                    content_type=file.content_type,
+                )
+            kwargs["data"] = form
+        elif json is not MISSING:
             kwargs["json"] = json
         if req_headers:
             kwargs["headers"] = req_headers
