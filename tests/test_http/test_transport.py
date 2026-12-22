@@ -181,3 +181,72 @@ async def test_request_sends_reason_header():
     headers = session.calls[0].get("headers")
     assert isinstance(headers, dict)
     assert headers["X-Audit-Log-Reason"] == "cleanup"
+
+
+async def test_request_sends_multipart_file():
+    from zcord._file import File
+
+    transport, session, _ = make_transport([MockResponse(body=b'{"ok": true}')])
+
+    body = await transport.request(
+        "POST",
+        "/channels/1/invites",
+        json={"max_age": 0},
+        files={
+            "target_users_file": File(
+                b"id\n1\n", "users.csv", content_type="text/csv"
+            )
+        },
+    )
+
+    assert body == {"ok": True}
+    call = session.calls[0]
+    assert "json" not in call
+    fields = list(call["data"]._fields)
+    assert fields[0][0]["name"] == "payload_json"
+    assert fields[0][2] == '{"max_age":0}'
+    assert fields[1][0]["name"] == "target_users_file"
+    assert fields[1][0]["filename"] == "users.csv"
+    assert fields[1][2] == b"id\n1\n"
+
+
+async def test_request_rebuilds_multipart_form_on_retry():
+    from zcord._file import File
+
+    transport, session, _ = make_transport(
+        [
+            MockResponse(
+                status=429,
+                reason="Too Many Requests",
+                body=b'{"retry_after": 1.0, "global": false}',
+            ),
+            MockResponse(body=b'{"ok": true}'),
+        ]
+    )
+
+    body = await transport.request(
+        "POST",
+        "/channels/1/invites",
+        json={"max_age": 0},
+        files={"target_users_file": File(b"id\n1\n", "users.csv")},
+    )
+
+    assert body == {"ok": True}
+    assert len(session.calls) == 2
+    assert session.calls[0]["data"] is not session.calls[1]["data"]
+
+
+async def test_request_rejects_content_type_with_files():
+    from zcord._file import File
+
+    transport, session, _ = make_transport([MockResponse(status=204)])
+
+    with pytest.raises(ValueError, match="Content-Type"):
+        await transport.request(
+            "POST",
+            "/channels/1/invites",
+            files={"target_users_file": File(b"x", "x.csv")},
+            headers={"Content-Type": "application/json"},
+        )
+
+    assert session.calls == []

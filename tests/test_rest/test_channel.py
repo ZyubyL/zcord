@@ -3,6 +3,7 @@ import pytest
 from zcord.bitfields import Permission
 from zcord.enums import ChannelType, OverwriteType
 from zcord.http.rest import (
+    create_channel_invite,
     delete_channel,
     delete_channel_permissions,
     edit_channel_permissions,
@@ -271,7 +272,37 @@ async def test_get_channel_invite() -> None:
     assert invites[0].channel.id == Snowflake(1057241425793798144)
 
 
-# TODO: test_create_channel_invite
+async def test_create_channel_invite_with_file() -> None:
+    from zcord._file import File
+
+    transport = MockTransport(INVITE_PAYLOAD)
+
+    invite = await create_channel_invite(
+        transport,  # ty: ignore[invalid-argument-type]
+        1057241425793798144,
+        max_age=0,
+        target_users_file=File(
+            b"id\n1\n", "users.csv", content_type="text/csv"
+        ),
+        reason="onboard",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/channels/1057241425793798144/invites",
+        {
+            "json": {"max_age": 0},
+            "reason": "onboard",
+            "files": {
+                "target_users_file": transport.last[2]["files"][
+                    "target_users_file"
+                ]
+            },
+        },
+    )
+    file = transport.last[2]["files"]["target_users_file"]
+    assert file.filename == "users.csv"
+    assert invite.code == "jvuBeT38"
 
 
 async def test_follow_announcement_channel() -> None:
