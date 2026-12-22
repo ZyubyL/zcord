@@ -276,14 +276,13 @@ async def test_create_channel_invite_with_file() -> None:
     from zcord._file import File
 
     transport = MockTransport(INVITE_PAYLOAD)
+    target_users_file = File(b"id\n1\n", "users.csv", content_type="text/csv")
 
     invite = await create_channel_invite(
         transport,  # ty: ignore[invalid-argument-type]
         1057241425793798144,
         max_age=0,
-        target_users_file=File(
-            b"id\n1\n", "users.csv", content_type="text/csv"
-        ),
+        target_users_file=target_users_file,
         reason="onboard",
     )
 
@@ -293,15 +292,13 @@ async def test_create_channel_invite_with_file() -> None:
         {
             "json": {"max_age": 0},
             "reason": "onboard",
-            "files": {
-                "target_users_file": transport.last[2]["files"][
-                    "target_users_file"
-                ]
-            },
+            "files": {"target_users_file": target_users_file},
         },
     )
     file = transport.last[2]["files"]["target_users_file"]
+    assert file.data == b"id\n1\n"
     assert file.filename == "users.csv"
+    assert file.content_type == "text/csv"
     assert invite.code == "jvuBeT38"
 
 

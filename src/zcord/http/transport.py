@@ -145,10 +145,13 @@ class Transport:
         req_headers = dict(headers or {})
         if reason:
             req_headers["X-Audit-Log-Reason"] = quote(reason, safe="/ ")
-        if files and any(k.lower() == "content-type" for k in req_headers):
-            raise ValueError(
-                "Content-Type is set by aiohttp when files are sent."
-            )
+        if files:
+            effective_headers = dict(getattr(self.session, "headers", {}))
+            effective_headers.update(req_headers)
+            if any(k.lower() == "content-type" for k in effective_headers):
+                raise ValueError(
+                    "Content-Type is set by aiohttp when files are sent."
+                )
 
         base_kwargs: dict[str, Any] = {}
         if params is not None and params is not MISSING:

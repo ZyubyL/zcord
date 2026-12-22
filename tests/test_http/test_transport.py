@@ -233,7 +233,17 @@ async def test_request_rebuilds_multipart_form_on_retry():
 
     assert body == {"ok": True}
     assert len(session.calls) == 2
+    first = list(session.calls[0]["data"]._fields)
+    second = list(session.calls[1]["data"]._fields)
     assert session.calls[0]["data"] is not session.calls[1]["data"]
+    assert first[0][0]["name"] == "payload_json"
+    assert first[0][2] == '{"max_age":0}'
+    assert first[1][0]["name"] == "target_users_file"
+    assert first[1][2] == b"id\n1\n"
+    assert second[0][0]["name"] == "payload_json"
+    assert second[0][2] == '{"max_age":0}'
+    assert second[1][0]["name"] == "target_users_file"
+    assert second[1][2] == b"id\n1\n"
 
 
 async def test_request_rejects_content_type_with_files():
