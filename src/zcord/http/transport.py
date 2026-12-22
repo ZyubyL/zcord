@@ -3,9 +3,8 @@ from typing import TYPE_CHECKING, Any, Final
 from urllib.parse import quote
 
 import aiohttp
-import orjson
 
-from zcord import errors
+from zcord import _json, errors
 from zcord.missing import MISSING
 
 from .ratelimit import Bucket, RateLimiter
@@ -49,23 +48,23 @@ async def _read_body(resp: aiohttp.ClientResponse) -> Body:
 
     if "json" in resp.headers.get("Content-Type", ""):
         try:
-            body = orjson.loads(raw)
-        except orjson.JSONDecodeError:
+            body = _json.loads(raw)
+        except _json.JSONDecodeError:
             return raw.decode("utf-8", errors="replace")
         if isinstance(body, (dict, list)):
             return body
         return str(body)
 
     try:
-        return orjson.loads(raw)
-    except orjson.JSONDecodeError:
+        return _json.loads(raw)
+    except _json.JSONDecodeError:
         return raw.decode("utf-8", errors="replace")
 
 
 async def _read_ratelimit(resp: aiohttp.ClientResponse) -> tuple[float, bool]:
     try:
-        body = orjson.loads(await resp.read())
-    except orjson.JSONDecodeError:
+        body = _json.loads(await resp.read())
+    except _json.JSONDecodeError:
         body = {}
     if not isinstance(body, dict):
         body = {}
@@ -166,7 +165,7 @@ class Transport:
                 if json is not MISSING:
                     form.add_field(
                         "payload_json",
-                        orjson.dumps(json).decode(),
+                        _json.dumps(json).decode(),
                         content_type="application/json",
                     )
                 for name, file in files.items():
