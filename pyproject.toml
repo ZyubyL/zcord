@@ -30,7 +30,7 @@ Documentation = "https://zcord.readthedocs.io"
 
 [project.optional-dependencies]
 speed = [
-    "jiter>=0.21.0",
+    "jiter==0.21.0",
     "uvloop==0.24.0; sys_platform != 'win32'",
 ]
 
