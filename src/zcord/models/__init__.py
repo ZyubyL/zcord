@@ -32,6 +32,7 @@ from zcord.models.auto_moderation import (
 )
 from zcord.models.base import Model
 from zcord.models.channel import (
+    ArchivedThreadList,
     Channel,
     DefaultReaction,
     FollowedChannel,
@@ -129,6 +130,7 @@ __all__ = [
     "ApplicationIntegrationTypeConfiguration",
     "ApplicationRoleConnection",
     "ApplicationRoleConnectionMetadata",
+    "ArchivedThreadList",
     "Attachment",
     "AttachmentRequest",
     "AuditLog",

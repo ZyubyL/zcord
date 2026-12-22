@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 import pytest
 
 from zcord.bitfields import MessageFlag, Permission
@@ -18,6 +20,9 @@ from zcord.http.rest import (
     group_dm_remove_recipient,
     join_thread,
     leave_thread,
+    list_joined_private_archived_threads,
+    list_private_archived_threads,
+    list_public_archived_threads,
     list_thread_members,
     modify_channel,
     remove_thread_member,
@@ -614,3 +619,82 @@ async def test_list_thread_members_limit_validation() -> None:
             41771983423143937,
             limit=0,
         )
+
+ARCHIVED_THREADS_PAYLOAD = {
+    "threads": [TEXT_CHANNEL_PAYLOAD | {"type": 11, "thread_metadata": {
+        "archived": True,
+        "auto_archive_duration": 1440,
+        "archive_timestamp": "2021-04-12T23:40:39.855793+00:00",
+        "locked": False,
+    }}],
+    "members": [
+        {
+            "id": "41771983423143937",
+            "user_id": "80351110224678912",
+            "join_timestamp": "2021-09-13T18:03:38.480000+00:00",
+            "flags": 1,
+        }
+    ],
+    "has_more": True,
+}
+
+
+async def test_list_public_archived_threads() -> None:
+    transport = MockTransport(ARCHIVED_THREADS_PAYLOAD)
+    before = datetime(2021, 4, 12, 23, 40, 39, tzinfo=UTC)
+
+    page = await list_public_archived_threads(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        before=before,
+        limit=10,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/41771983423143937/threads/archived/public",
+        {
+            "params": {
+                "before": "2021-04-12T23:40:39+00:00",
+                "limit": 10,
+            }
+        },
+    )
+    assert page.has_more is True
+    assert page.threads[0].id == Snowflake(41771983423143937)
+    assert page.members[0].user_id == Snowflake(80351110224678912)
+
+
+async def test_list_private_archived_threads() -> None:
+    transport = MockTransport(ARCHIVED_THREADS_PAYLOAD)
+
+    page = await list_private_archived_threads(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        limit=5,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/41771983423143937/threads/archived/private",
+        {"params": {"limit": 5}},
+    )
+    assert len(page.threads) == 1
+
+
+async def test_list_joined_private_archived_threads() -> None:
+    transport = MockTransport(ARCHIVED_THREADS_PAYLOAD)
+
+    page = await list_joined_private_archived_threads(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        before=Snowflake(123),
+        limit=5,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/41771983423143937/users/@me/threads/archived/private",
+        {"params": {"before": "123", "limit": 5}},
+    )
+    assert page.has_more is True

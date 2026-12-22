@@ -339,3 +339,26 @@ class Channel(Model):
         "default_sort_order": enums.SortOrderType,
         "default_forum_layout": enums.ForumLayoutType,
     }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class ArchivedThreadList(Model):
+    """Response shape for archived thread list endpoints.
+
+    [Official docs](https://docs.discord.com/developers/resources/channel#list-public-archived-threads)
+    """
+
+    threads: tuple[Channel, ...]
+    """Archived threads."""
+
+    members: tuple[ThreadMember, ...]
+    """A thread member object for each returned thread \
+    the current user joined."""
+
+    has_more: bool
+    """Whether there may be more threads on a later page."""
+
+    _transforms: ClassVar = {
+        "threads": Channel,
+        "members": ThreadMember,
+    }
