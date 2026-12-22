@@ -13,6 +13,8 @@ from .ratelimit import Bucket, RateLimiter
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from zcord._file import File
+
 type Body = dict[str, Any] | list[Any] | str | None
 
 log = logging.getLogger(__name__)
@@ -127,6 +129,7 @@ class Transport:
         *,
         params: Mapping[str, Any] | None | MISSING = MISSING,
         json: Any = MISSING,
+        files: Mapping[str, File] | None = None,
         headers: Mapping[str, str] | None = None,
         reason: str | None = None,
     ) -> Body:
@@ -142,16 +145,40 @@ class Transport:
         req_headers = dict(headers or {})
         if reason:
             req_headers["X-Audit-Log-Reason"] = quote(reason, safe="/ ")
+        if files:
+            effective_headers = dict(getattr(self.session, "headers", {}))
+            effective_headers.update(req_headers)
+            if any(k.lower() == "content-type" for k in effective_headers):
+                raise ValueError(
+                    "Content-Type is set by aiohttp when files are sent."
+                )
 
-        kwargs: dict[str, Any] = {}
+        base_kwargs: dict[str, Any] = {}
         if params is not None and params is not MISSING:
-            kwargs["params"] = params
-        if json is not MISSING:
-            kwargs["json"] = json
+            base_kwargs["params"] = params
         if req_headers:
-            kwargs["headers"] = req_headers
+            base_kwargs["headers"] = req_headers
 
         for _ in range(self.MAX_RETRIES):
+            kwargs = dict(base_kwargs)
+            if files:
+                form = aiohttp.FormData()
+                if json is not MISSING:
+                    form.add_field(
+                        "payload_json",
+                        orjson.dumps(json).decode(),
+                        content_type="application/json",
+                    )
+                for name, file in files.items():
+                    form.add_field(
+                        name,
+                        file.data,
+                        filename=file.filename,
+                        content_type=file.content_type,
+                    )
+                kwargs["data"] = form
+            elif json is not MISSING:
+                kwargs["json"] = json
             async with (
                 self._limiter.slot(
                     method, path, global_limited=_is_global_limited(path)
