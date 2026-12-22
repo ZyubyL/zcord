@@ -43,6 +43,7 @@ from zcord.models.invite import Invite
 from zcord.models.user import User
 
 if TYPE_CHECKING:
+    from zcord._file import File
     from zcord._image_data import ImageData
     from zcord.enums import (
         ApplicationEventWebhookStatus,
@@ -1173,10 +1174,8 @@ async def create_channel_invite(
     target_type: InviteTargetType | MISSING = MISSING,
     target_user_id: int | Snowflake | MISSING = MISSING,
     target_application_id: int | Snowflake | MISSING = MISSING,
-    # TODO: File support
-    # target_users_file: File | MISSING = MISSING,
+    target_users_file: File | MISSING = MISSING,
     target_user_ids: list[int | Snowflake] | MISSING = MISSING,
-    # payload_json: str | MISSING = MISSING,
     role_ids: list[int | Snowflake] | MISSING = MISSING,
     reason: str | None = None,
 ) -> Invite:
@@ -1216,9 +1215,6 @@ async def create_channel_invite(
         target_user_ids:
             An array of IDs of all users able to see and accept this invite. \
             Max of 1000 IDs.
-        payload_json:
-            JSON-encoded body of non-file params, \
-            only for multipart/form-data requests.
         role_ids:
             The role IDs for roles in the guild given to the users \
             that accept this invite.
@@ -1228,6 +1224,7 @@ async def create_channel_invite(
             - `target_user_id` is required if `target_type` is `STREAM`
             - `target_application_id` is required if `target_type` \
             is `EMBEDDED_APPLICATION`
+            - `target_users_file` and `target_user_ids` are mutually exclusive
             - cannot add more than 1000 `target_user_ids`
     """
     match target_type:
@@ -1245,24 +1242,30 @@ async def create_channel_invite(
                     "'target_type' is 'EMBEDDED_APPLICATION'"
                 )
 
+    if target_users_file is not MISSING and target_user_ids is not MISSING:
+        raise ValueError(
+            "'target_users_file' and 'target_user_ids' are mutually exclusive"
+        )
     if target_user_ids is not MISSING and len(target_user_ids) > 1000:
         raise ValueError("cannot add more than 1000 'target_user_ids'")
 
-    if (
-        json := _json(
-            max_age=max_age,
-            max_uses=max_uses,
-            temporary=temporary,
-            unique=unique,
-            target_type=target_type,
-            target_user_id=target_user_id,
-            target_application_id=target_application_id,
-            # target_users_file=target_users_file,
-            target_user_ids=target_user_ids,
-            # payload_json=payload_json,
-            role_ids=role_ids,
-        )
-    ) is MISSING:
+    json = _json(
+        max_age=max_age,
+        max_uses=max_uses,
+        temporary=temporary,
+        unique=unique,
+        target_type=target_type,
+        target_user_id=target_user_id,
+        target_application_id=target_application_id,
+        target_user_ids=target_user_ids,
+        role_ids=role_ids,
+    )
+    files = (
+        {"target_users_file": target_users_file}
+        if target_users_file is not MISSING
+        else None
+    )
+    if json is MISSING:
         json = {}
     return await _model(
         transport,
@@ -1270,6 +1273,7 @@ async def create_channel_invite(
         "POST",
         f"/channels/{channel_id}/invites",
         json=json,
+        files=files,
         reason=reason,
     )
 
