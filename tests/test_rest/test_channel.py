@@ -1,8 +1,9 @@
 import pytest
 
-from zcord.bitfields import Permission
+from zcord.bitfields import MessageFlag, Permission
 from zcord.enums import ChannelType, OverwriteType
 from zcord.http.rest import (
+    add_thread_member,
     create_channel_invite,
     delete_channel,
     delete_channel_permissions,
@@ -14,9 +15,11 @@ from zcord.http.rest import (
     get_channel_role_permissions,
     group_dm_add_recipient,
     group_dm_remove_recipient,
+    join_thread,
     modify_channel,
     set_voice_channel_status,
     start_thread_from_message,
+    start_thread_in_forum_or_media_channel,
     start_thread_without_message,
     trigger_typing_indicator,
 )
@@ -426,3 +429,83 @@ async def test_start_thread_without_message() -> None:
         },
     )
     assert channel.id == Snowflake(41771983423143937)
+
+
+async def test_start_thread_in_forum_or_media_channel() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    channel = await start_thread_in_forum_or_media_channel(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        name="post",
+        content="hello",
+        auto_archive_duration=1440,
+        rate_limit_per_user=5,
+        applied_tags=[Snowflake(123)],
+        flags=MessageFlag.SUPPRESS_EMBEDS,
+        reason="new post",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/channels/41771983423143937/threads",
+        {
+            "json": {
+                "name": "post",
+                "auto_archive_duration": 1440,
+                "rate_limit_per_user": 5,
+                "message": {"content": "hello", "flags": 4},
+                "applied_tags": ["123"],
+            },
+            "reason": "new post",
+        },
+    )
+    assert channel.id == Snowflake(41771983423143937)
+
+
+async def test_start_thread_in_forum_or_media_channel_validation() -> None:
+    transport = MockTransport(TEXT_CHANNEL_PAYLOAD)
+
+    with pytest.raises(ValueError, match="message must include"):
+        await start_thread_in_forum_or_media_channel(
+            transport,  # ty: ignore[invalid-argument-type]
+            41771983423143937,
+            name="post",
+        )
+
+    with pytest.raises(ValueError, match="flags can only include"):
+        await start_thread_in_forum_or_media_channel(
+            transport,  # ty: ignore[invalid-argument-type]
+            41771983423143937,
+            name="post",
+            content="hello",
+            flags=MessageFlag.URGENT,
+        )
+
+
+async def test_join_thread() -> None:
+    transport = MockTransport(None)
+
+    await join_thread(transport, 41771983423143937)  # ty: ignore[invalid-argument-type]
+
+    assert transport.last == (
+        "PUT",
+        "/channels/41771983423143937/thread-members/@me",
+        {},
+    )
+
+
+async def test_add_thread_member() -> None:
+    transport = MockTransport(None)
+
+    await add_thread_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/channels/41771983423143937/thread-members/80351110224678912",
+        {},
+    )

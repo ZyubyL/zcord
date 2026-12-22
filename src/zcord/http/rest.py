@@ -3,7 +3,12 @@
 from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
-from zcord.bitfields import ApplicationFlag, ChannelFlag, Permission
+from zcord.bitfields import (
+    ApplicationFlag,
+    ChannelFlag,
+    MessageFlag,
+    Permission,
+)
 from zcord.enums import (
     AuditLogEvent,
     ChannelType,
@@ -31,7 +36,7 @@ from zcord.models.auto_moderation import (
     AutoModerationRule,
     TriggerMetadata,
 )
-from zcord.models.base import Model, _dump_value
+from zcord.models.base import Model, Payload, _dump_value
 from zcord.models.channel import (
     Channel,
     DefaultReaction,
@@ -54,6 +59,7 @@ if TYPE_CHECKING:
     )
     from zcord.http.transport import Body, Transport
     from zcord.models.application_identity_profile import ProfileData
+    from zcord.models.message import AllowedMentions, AttachmentRequest, Embed
     from zcord.snowflake import Snowflake
 
 __all__ = (
@@ -808,6 +814,11 @@ async def modify_channel(
             IDs of tags applied to a forum or media thread.
         reason:
             Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            If `name`, `rate_limit_per_user`, `flags`, or message content
+            is invalid.
     """
     if name is not MISSING and not 1 <= len(name) <= 100:
         raise ValueError("'name' length must be in between 1-100")
@@ -1470,4 +1481,137 @@ async def start_thread_without_message(
             rate_limit_per_user=rate_limit_per_user,
         ),
         reason=reason,
+    )
+
+
+async def start_thread_in_forum_or_media_channel(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    name: str,
+    content: str | MISSING = MISSING,
+    embeds: list[Embed] | MISSING = MISSING,
+    allowed_mentions: AllowedMentions | MISSING = MISSING,
+    components: list[Payload] | MISSING = MISSING,
+    sticker_ids: list[Snowflake] | MISSING = MISSING,
+    attachments: list[AttachmentRequest] | MISSING = MISSING,
+    flags: MessageFlag | MISSING = MISSING,
+    auto_archive_duration: Literal[60, 1440, 4320, 10080] | MISSING = MISSING,
+    rate_limit_per_user: int | MISSING = MISSING,
+    applied_tags: list[Snowflake] | MISSING = MISSING,
+    files: dict[str, File] | MISSING = MISSING,
+    reason: str | None = None,
+) -> Channel:
+    """Create a thread in a forum or media channel.
+
+    https://docs.discord.com/developers/resources/channel#start-thread-in-forum-or-media-channel
+
+    Args:
+        name:
+            Thread name (1-100 characters).
+        content:
+            Message text content.
+        embeds:
+            Embeds to include in the message.
+        allowed_mentions:
+            Allowed mentions for the message.
+        components:
+            Message components. Raw payload dicts for now.
+        sticker_ids:
+            IDs of up to 3 stickers to send.
+        attachments:
+            Attachment metadata for uploaded files.
+        flags:
+            Message flags. Only `SUPPRESS_EMBEDS`, `SUPPRESS_NOTIFICATIONS`,
+            and `IS_COMPONENTS_V2` are allowed.
+        auto_archive_duration:
+            Auto-archive duration in minutes.
+        rate_limit_per_user:
+            Slowmode in seconds (0-21600).
+        applied_tags:
+            Tag IDs to apply to the thread.
+        files:
+            Files to upload with the message.
+        reason:
+            Audit log reason for this action.
+    """
+    if not 1 <= len(name) <= 100:
+        raise ValueError("'name' length must be in between 1-100")
+
+    if (
+        rate_limit_per_user is not MISSING
+        and not 0 <= rate_limit_per_user <= 21600
+    ):
+        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+
+    allowed_flags = (
+        MessageFlag.SUPPRESS_EMBEDS
+        | MessageFlag.SUPPRESS_NOTIFICATIONS
+        | MessageFlag.IS_COMPONENTS_V2
+    )
+    if flags is not MISSING and flags & ~allowed_flags:
+        raise ValueError(
+            "flags can only include SUPPRESS_EMBEDS, SUPPRESS_NOTIFICATIONS, "
+            "and IS_COMPONENTS_V2"
+        )
+
+    message = _json(
+        content=content,
+        embeds=embeds,
+        allowed_mentions=allowed_mentions,
+        components=components,
+        sticker_ids=sticker_ids,
+        attachments=attachments,
+        flags=flags,
+    )
+    if message is MISSING and files is MISSING:
+        raise ValueError(
+            "message must include content, embeds, sticker_ids, components, "
+            "or files"
+        )
+
+    json = _json(
+        name=name,
+        auto_archive_duration=auto_archive_duration,
+        rate_limit_per_user=rate_limit_per_user,
+        message=message,
+        applied_tags=applied_tags,
+    )
+    kwargs: dict[str, Any] = {
+        "json": json,
+        "reason": reason,
+    }
+    if files is not MISSING:
+        kwargs["files"] = files
+
+    return await _model(
+        transport,
+        Channel,
+        "POST",
+        f"/channels/{channel_id}/threads",
+        **kwargs,
+    )
+
+
+async def join_thread(
+    transport: Transport, channel_id: int | Snowflake
+) -> None:
+    """Adds the current user to a thread.
+
+    https://docs.discord.com/developers/resources/channel#join-thread
+    """
+    await _request(
+        transport, "PUT", f"/channels/{channel_id}/thread-members/@me"
+    )
+
+
+async def add_thread_member(
+    transport: Transport, channel_id: int | Snowflake, user_id: int | Snowflake
+) -> None:
+    """Adds another member to a thread.
+
+    https://docs.discord.com/developers/resources/channel#add-thread-member
+    """
+    await _request(
+        transport, "PUT", f"/channels/{channel_id}/thread-members/{user_id}"
     )
