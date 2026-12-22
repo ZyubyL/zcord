@@ -1260,21 +1260,19 @@ async def create_channel_invite(
         target_user_ids=target_user_ids,
         role_ids=role_ids,
     )
-    files = (
-        {"target_users_file": target_users_file}
-        if target_users_file is not MISSING
-        else None
-    )
     if json is MISSING:
         json = {}
+    kwargs: dict[str, Any] = {}
+    if target_users_file is not MISSING:
+        kwargs["files"] = {"target_users_file": target_users_file}
     return await _model(
         transport,
         Invite,
         "POST",
         f"/channels/{channel_id}/invites",
         json=json,
-        files=files,
         reason=reason,
+        **kwargs,
     )
 
 
