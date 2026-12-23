@@ -46,6 +46,7 @@ from zcord.models.channel import (
     Overwrite,
     ThreadMember,
 )
+from zcord.models.emoji import Emoji
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -69,10 +70,12 @@ if TYPE_CHECKING:
 __all__ = (
     "create_auto_moderation_rule",
     "create_channel_invite",
+    "create_guild_emoji",
     "delete_application_identity",
     "delete_auto_moderation_rule",
     "delete_channel",
     "delete_channel_permissions",
+    "delete_guild_emoji",
     "edit_channel_permissions",
     "edit_current_application",
     "follow_announcement_channel",
@@ -90,18 +93,21 @@ __all__ = (
     "get_current_bot_application_information",
     "get_current_user",
     "get_guild_audit_log",
+    "get_guild_emoji",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
     "group_dm_remove_recipient",
     "leave_thread",
     "list_auto_moderation_rules_for_guid",
+    "list_guild_emojis",
     "list_joined_private_archived_threads",
     "list_private_archived_threads",
     "list_public_archived_threads",
     "list_thread_members",
     "modify_auto_moderation_rule",
     "modify_channel",
+    "modify_guild_emoji",
     "remove_thread_member",
     "set_voice_channel_status",
     "start_thread_from_message",
@@ -1805,4 +1811,131 @@ async def list_joined_private_archived_threads(
         f"/channels/{channel_id}/users/@me/threads/archived/private",
         before=before,
         limit=limit,
+    )
+
+
+async def list_guild_emojis(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[Emoji]:
+    """List all custom emojis from the guild.
+
+    https://docs.discord.com/developers/resources/emoji#list-guild-emojis
+    """
+    return await _models(transport, Emoji, "GET", f"/guilds/{guild_id}/emojis")
+
+
+async def get_guild_emoji(
+    transport: Transport, guild_id: int | Snowflake, emoji_id: int | Snowflake
+) -> Emoji:
+    """Get a custom emoji from the guild.
+
+    https://docs.discord.com/developers/resources/emoji#get-guild-emoji
+    """
+    return await _model(
+        transport, Emoji, "GET", f"/guilds/{guild_id}/emojis/{emoji_id}"
+    )
+
+
+async def create_guild_emoji(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str,
+    image: ImageData,
+    roles: list[int | Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> Emoji:
+    """Create a new emoji for the guild.
+
+    https://docs.discord.com/developers/resources/emoji#create-guild-emoji
+
+    Args:
+        name:
+            Name of the emoji.
+        image:
+            The 128x128 emoji image.
+        roles:
+            Roles allowed to use this emoji.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            `name` must be in between 2-32 characters.
+    """
+    if name is not MISSING and not 2 <= len(name) <= 32:
+        raise ValueError("'name' must be in between 2-32 characters")
+
+    return await _model(
+        transport,
+        Emoji,
+        "POST",
+        f"/guilds/{guild_id}/emojis",
+        json=_json(name=name, image=image, roles=roles),
+        reason=reason,
+    )
+
+
+async def modify_guild_emoji(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    emoji_id: int | Snowflake,
+    *,
+    name: str | MISSING = MISSING,
+    roles: list[int | Snowflake] | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Emoji:
+    """Modify the given emoji.
+
+    https://docs.discord.com/developers/resources/emoji#modify-guild-emoji
+
+    Args:
+        name:
+            Name of the emoji.
+        roles:
+            Roles allowed to use this emoji.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            - `name` must be in between 2-32 characters.
+            - Either `name` or `roles` must be specified.
+    """
+    if name is MISSING and roles is MISSING:
+        raise ValueError("either 'name' or 'roles' must be specified")
+
+    if name is not MISSING and not 2 <= len(name) <= 32:
+        raise ValueError("'name' must be in between 2-32 characters")
+
+    return await _model(
+        transport,
+        Emoji,
+        "PATCH",
+        f"/guilds/{guild_id}/emojis/{emoji_id}",
+        json=_json(name=name, roles=roles),
+        reason=reason,
+    )
+
+
+async def delete_guild_emoji(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    emoji_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Delete the given emoji.
+
+    https://docs.discord.com/developers/resources/emoji#delete-guild-emoji
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/emojis/{emoji_id}",
+        reason=reason,
     )
