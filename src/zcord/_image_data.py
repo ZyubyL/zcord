@@ -11,7 +11,7 @@ class ImageData:
         """
         Args:
             ext:
-                The image extension. Only support jpg, jpeg, png and gif.
+                Image extension. Supports jpg, jpeg, png, gif, webp, and avif.
             b64:
                 Base64 encoded data of the image.
 
@@ -22,10 +22,10 @@ class ImageData:
         ext = ext.lower().lstrip(".")
         if ext == "jpg":
             ext = "jpeg"
-        if ext not in {"jpeg", "png", "gif"}:
+        if ext not in {"jpeg", "png", "gif", "webp", "avif"}:
             raise ValueError(
-                "expect file extension to be one of jpg, jpeg, png, gif, "
-                f"got {ext!r}"
+                "expect file extension to be one of jpg, jpeg, png, gif, webp, "
+                f"avif, got {ext!r}"
             )
         self.ext = ext
         self.b64 = b64
