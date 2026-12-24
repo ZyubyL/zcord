@@ -5,6 +5,7 @@ from zcord.http.rest import (
     create_guild_emoji,
     delete_guild_emoji,
     get_guild_emoji,
+    list_application_emojis,
     list_guild_emojis,
     modify_guild_emoji,
 )
@@ -164,3 +165,13 @@ async def test_delete_guild_emoji() -> None:
         "/guilds/1/emojis/41771983429993937",
         {"reason": "cleanup"},
     )
+
+async def test_list_application_emojis() -> None:
+    transport = MockTransport({"items": [EMOJI_PAYLOAD]})
+
+    emojis = await list_application_emojis(transport, 123)  # ty: ignore[invalid-argument-type]
+
+    assert transport.last == ("GET", "/applications/123/emojis", {})
+    assert len(emojis) == 1
+    assert emojis[0].id == Snowflake(41771983429993937)
+    assert emojis[0].name == "LUL"

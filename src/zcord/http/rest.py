@@ -99,6 +99,7 @@ __all__ = (
     "group_dm_add_recipient",
     "group_dm_remove_recipient",
     "leave_thread",
+    "list_application_emojis",
     "list_auto_moderation_rules_for_guid",
     "list_guild_emojis",
     "list_joined_private_archived_threads",
@@ -1939,3 +1940,16 @@ async def delete_guild_emoji(
         f"/guilds/{guild_id}/emojis/{emoji_id}",
         reason=reason,
     )
+
+
+async def list_application_emojis(
+    transport: Transport, application_id: int | Snowflake
+) -> list[Emoji]:
+    """Get all application owned emoji.
+
+    https://docs.discord.com/developers/resources/emoji#list-application-emojis
+    """
+    resp = await _request_dict(
+        transport, "GET", f"/applications/{application_id}/emojis"
+    )
+    return [Emoji._from_payload(item) for item in resp["items"]]
