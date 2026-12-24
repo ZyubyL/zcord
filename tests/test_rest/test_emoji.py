@@ -2,11 +2,15 @@ import pytest
 
 from zcord._image_data import ImageData
 from zcord.http.rest import (
+    create_application_emoji,
     create_guild_emoji,
+    delete_application_emoji,
     delete_guild_emoji,
+    get_application_emoji,
     get_guild_emoji,
     list_application_emojis,
     list_guild_emojis,
+    modify_application_emoji,
     modify_guild_emoji,
 )
 from zcord.snowflake import Snowflake
@@ -175,3 +179,83 @@ async def test_list_application_emojis() -> None:
     assert len(emojis) == 1
     assert emojis[0].id == Snowflake(41771983429993937)
     assert emojis[0].name == "LUL"
+
+async def test_get_application_emoji() -> None:
+    transport = MockTransport(EMOJI_PAYLOAD)
+
+    emoji = await get_application_emoji(transport, 123, 41771983429993937)  # ty: ignore[invalid-argument-type]
+
+    assert transport.last == (
+        "GET",
+        "/applications/123/emojis/41771983429993937",
+        {},
+    )
+    assert emoji.name == "LUL"
+
+
+async def test_create_application_emoji() -> None:
+    transport = MockTransport(EMOJI_PAYLOAD)
+
+    emoji = await create_application_emoji(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        name="LUL",
+        image=ImageData("png", "YWJj"),
+    )
+
+    assert transport.last == (
+        "POST",
+        "/applications/123/emojis",
+        {"json": {"name": "LUL", "image": "data:image/png;base64,YWJj"}},
+    )
+    assert emoji.id == Snowflake(41771983429993937)
+
+    with pytest.raises(ValueError, match="name"):
+        await create_application_emoji(
+            transport,  # ty: ignore[invalid-argument-type]
+            123,
+            name="a",
+            image=ImageData("png", "YWJj"),
+        )
+
+
+async def test_modify_application_emoji() -> None:
+    transport = MockTransport(EMOJI_PAYLOAD)
+
+    emoji = await modify_application_emoji(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        41771983429993937,
+        name="LUL2",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/applications/123/emojis/41771983429993937",
+        {"json": {"name": "LUL2"}},
+    )
+    assert emoji.name == "LUL"
+
+    with pytest.raises(ValueError, match="name"):
+        await modify_application_emoji(
+            transport,  # ty: ignore[invalid-argument-type]
+            123,
+            41771983429993937,
+            name="a",
+        )
+
+
+async def test_delete_application_emoji() -> None:
+    transport = MockTransport(None)
+
+    await delete_application_emoji(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        41771983429993937,
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/applications/123/emojis/41771983429993937",
+        {},
+    )

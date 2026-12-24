@@ -68,9 +68,11 @@ if TYPE_CHECKING:
     from zcord.snowflake import Snowflake
 
 __all__ = (
+    "create_application_emoji",
     "create_auto_moderation_rule",
     "create_channel_invite",
     "create_guild_emoji",
+    "delete_application_emoji",
     "delete_application_identity",
     "delete_auto_moderation_rule",
     "delete_channel",
@@ -80,6 +82,7 @@ __all__ = (
     "edit_current_application",
     "follow_announcement_channel",
     "get_application_activity_instance",
+    "get_application_emoji",
     "get_application_identities_by_external_id",
     "get_application_identities_by_user_id",
     "get_application_identity_profile",
@@ -106,6 +109,7 @@ __all__ = (
     "list_private_archived_threads",
     "list_public_archived_threads",
     "list_thread_members",
+    "modify_application_emoji",
     "modify_auto_moderation_rule",
     "modify_channel",
     "modify_guild_emoji",
@@ -1953,3 +1957,100 @@ async def list_application_emojis(
         transport, "GET", f"/applications/{application_id}/emojis"
     )
     return [Emoji._from_payload(item) for item in resp["items"]]
+
+
+async def get_application_emoji(
+    transport: Transport,
+    application_id: int | Snowflake,
+    emoji_id: int | Snowflake,
+) -> Emoji:
+    """Get an application owned emoji.
+
+    https://docs.discord.com/developers/resources/emoji#get-application-emoji
+    """
+    return await _model(
+        transport,
+        Emoji,
+        "GET",
+        f"/applications/{application_id}/emojis/{emoji_id}",
+    )
+
+
+async def create_application_emoji(
+    transport: Transport,
+    application_id: int | Snowflake,
+    *,
+    name: str,
+    image: ImageData,
+) -> Emoji:
+    """Create a new application emoji.
+
+    https://docs.discord.com/developers/resources/emoji#create-application-emoji
+
+    Args:
+        name:
+            The emoji name.
+        image:
+            Image of the emoji.
+
+    Raises:
+        ValueError:
+            `name` must be in between 2-32 characters.
+    """
+    if name is not MISSING and not 2 <= len(name) <= 32:
+        raise ValueError("'name' must be in between 2-32 characters")
+
+    return await _model(
+        transport,
+        Emoji,
+        "POST",
+        f"/applications/{application_id}/emojis",
+        json=_json(name=name, image=image),
+    )
+
+
+async def modify_application_emoji(
+    transport: Transport,
+    application_id: int | Snowflake,
+    emoji_id: int | Snowflake,
+    *,
+    name: str,
+) -> Emoji:
+    """Modify an application emoji.
+
+    https://docs.discord.com/developers/resources/emoji#modify-application-emoji
+
+    Args:
+        name:
+            The emoji name.
+
+    Raises:
+        ValueError:
+            `name` must be in between 2-32 characters.
+    """
+    if name is not MISSING and not 2 <= len(name) <= 32:
+        raise ValueError("'name' must be in between 2-32 characters")
+
+    return await _model(
+        transport,
+        Emoji,
+        "PATCH",
+        f"/applications/{application_id}/emojis/{emoji_id}",
+        json=_json(name=name),
+    )
+
+
+async def delete_application_emoji(
+    transport: Transport,
+    application_id: int | Snowflake,
+    emoji_id: int | Snowflake,
+) -> None:
+    """Delete an application emoji.
+
+    https://docs.discord.com/developers/resources/emoji#modify-application-emoji
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/applications/{application_id}/emojis/{emoji_id}",
+    )
