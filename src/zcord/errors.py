@@ -40,3 +40,10 @@ class HTTPError(ZcordError):
             + (f" ({self.code})" if self.code is not None else "")
             + f": {self.text}"
         )
+
+
+class GatewayReconnectError(ZcordError):
+    """Gateway asked to reconnect."""
+
+    def __init__(self, *, resumable: bool = True) -> None:
+        self.resumable = resumable
