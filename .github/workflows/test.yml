@@ -30,6 +30,7 @@ jobs:
           filters: |
             relevant:
               - "tests/**"
+              - "scripts/**"
               - "src/**"
               - ".github/workflows/test.yml"
               - "pyproject.toml"
