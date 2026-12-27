@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/resources/application"""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar
+from typing import TYPE_CHECKING, ClassVar, override
 
 from zcord import _cdn, bitfields, enums
 from zcord.missing import MISSING
@@ -237,6 +237,7 @@ class Application(Model):
         "install_params": InstallParams,
     }
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         if payload.get("flags_new") is not None:
             payload["flags_new"] = str(payload["flags_new"])

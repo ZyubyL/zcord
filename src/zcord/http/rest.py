@@ -122,7 +122,7 @@ __all__ = (
 )
 
 
-def _json(**fields) -> dict[str, Any] | MISSING:
+def _json(**fields: Any) -> dict[str, Any] | MISSING:
     """Build a JSON object, skipping MISSING fields."""
     return {
         k: _dump_value(v) for k, v in fields.items() if v is not MISSING
@@ -130,13 +130,13 @@ def _json(**fields) -> dict[str, Any] | MISSING:
 
 
 async def _request(
-    transport: Transport, method: str, path: str, **kwargs
+    transport: Transport, method: str, path: str, **kwargs: Any
 ) -> Body:
     return await transport.request(method, path, **kwargs)
 
 
 async def _request_dict(
-    transport: Transport, method: str, path: str, **kwargs
+    transport: Transport, method: str, path: str, **kwargs: Any
 ) -> dict[str, Any]:
     body = await transport.request(method, path, **kwargs)
     if not isinstance(body, dict):
@@ -145,7 +145,7 @@ async def _request_dict(
 
 
 async def _request_list(
-    transport: Transport, method: str, path: str, **kwargs
+    transport: Transport, method: str, path: str, **kwargs: Any
 ) -> list[Any]:
     body = await transport.request(method, path, **kwargs)
     if not isinstance(body, list):
@@ -154,7 +154,7 @@ async def _request_list(
 
 
 async def _model[T: Model](
-    transport: Transport, model: type[T], method: str, path: str, **kwargs
+    transport: Transport, model: type[T], method: str, path: str, **kwargs: Any
 ) -> T:
     return model._from_payload(
         await _request_dict(transport, method, path, **kwargs)
@@ -162,7 +162,7 @@ async def _model[T: Model](
 
 
 async def _models[T: Model](
-    transport: Transport, model: type[T], method: str, path: str, **kwargs
+    transport: Transport, model: type[T], method: str, path: str, **kwargs: Any
 ) -> list[T]:
     return [
         model._from_payload(item)
@@ -1072,7 +1072,7 @@ async def set_voice_channel_status(
         ValueError:
             `status` cannnot be longer than 500 characters.
     """
-    if status not in (None, MISSING) and len(status) > 500:
+    if status is not None and status is not MISSING and len(status) > 500:
         raise ValueError("'status' cannot be longer than 500 characters")
     await _request(
         transport,
@@ -1282,7 +1282,7 @@ async def create_channel_invite(
     if target_user_ids is not MISSING and len(target_user_ids) > 1000:
         raise ValueError("cannot add more than 1000 'target_user_ids'")
 
-    json = _json(
+    json: dict[str, Any] | MISSING = _json(
         max_age=max_age,
         max_uses=max_uses,
         temporary=temporary,
@@ -1425,7 +1425,8 @@ async def start_thread_from_message(
         )
 
     if (
-        rate_limit_per_user not in (None, MISSING)
+        rate_limit_per_user is not None
+        and rate_limit_per_user is not MISSING
         and not 0 <= rate_limit_per_user <= 21600
     ):
         raise ValueError("'rate_limit_per_user' must be between 0-21600")
@@ -1485,7 +1486,8 @@ async def start_thread_without_message(
         )
 
     if (
-        rate_limit_per_user not in (None, MISSING)
+        rate_limit_per_user is not None
+        and rate_limit_per_user is not MISSING
         and not 0 <= rate_limit_per_user <= 21600
     ):
         raise ValueError("'rate_limit_per_user' must be between 0-21600")
@@ -1731,7 +1733,7 @@ async def list_thread_members(
 
 
 async def _list_archived_threads(
-    transport: Transport, path: str, **kwargs
+    transport: Transport, path: str, **kwargs: Any
 ) -> ArchivedThreadList:
     return await _model(
         transport, ArchivedThreadList, "GET", path, params=_json(**kwargs)

@@ -1,7 +1,7 @@
 """https://docs.discord.com/developers/topics/permissions"""
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, ClassVar, Self
+from typing import TYPE_CHECKING, ClassVar, Self, override
 
 from zcord import _cdn, bitfields
 from zcord._color import Color
@@ -88,6 +88,7 @@ class RoleTags(Model):
 
         return cls._from_payload(payload)
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         for field in self._FUNNY_FIELDS:
             if payload.get(field):
@@ -151,6 +152,7 @@ class Role(Model):
         "color": Color,
     }
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         payload["permissions"] = str(payload["permissions"])
         return payload

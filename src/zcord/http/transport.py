@@ -62,6 +62,7 @@ async def _read_body(resp: aiohttp.ClientResponse) -> Body:
 
 
 async def _read_ratelimit(resp: aiohttp.ClientResponse) -> tuple[float, bool]:
+    body: dict[str, Any] = {}
     try:
         body = _json.loads(await resp.read())
     except _json.JSONDecodeError:

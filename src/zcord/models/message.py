@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, ClassVar
+from typing import Any, ClassVar, override
 
 from zcord import bitfields, enums
 from zcord._color import Color
@@ -40,6 +40,7 @@ class SharedClientTheme(Model):
         "colors": Color.from_hex,
     }
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         payload["colors"] = [
             color.as_hex.removeprefix("#") for color in self.colors
@@ -487,6 +488,7 @@ class Reaction(Model):
         "burst_colors": Color,
     }
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         payload["burst_colors"] = [c.as_hex.lower() for c in self.burst_colors]
         return payload
@@ -517,6 +519,7 @@ class AllowedMentions(Model):
         "users": Snowflake,
     }
 
+    @override
     def _check_after(self, payload: Payload) -> Payload:
         if "parse" in payload and ("roles" in payload or "users" in payload):
             raise ValueError(

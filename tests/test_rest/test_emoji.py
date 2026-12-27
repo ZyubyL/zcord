@@ -170,6 +170,7 @@ async def test_delete_guild_emoji() -> None:
         {"reason": "cleanup"},
     )
 
+
 async def test_list_application_emojis() -> None:
     transport = MockTransport({"items": [EMOJI_PAYLOAD]})
 
@@ -179,6 +180,7 @@ async def test_list_application_emojis() -> None:
     assert len(emojis) == 1
     assert emojis[0].id == Snowflake(41771983429993937)
     assert emojis[0].name == "LUL"
+
 
 async def test_get_application_emoji() -> None:
     transport = MockTransport(EMOJI_PAYLOAD)

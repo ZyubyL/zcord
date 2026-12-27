@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from zcord import enums
 
 
-def _dynamic_field_value(data):
+def _dynamic_field_value(data: Any):
     if isinstance(data, dict):
         return Media._from_payload(data)
     try:
