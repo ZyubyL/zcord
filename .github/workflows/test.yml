@@ -45,12 +45,7 @@ jobs:
           python-version: "3.14"
       - run: |
           uv sync --locked --extra speed --dev
-          for cmd in "ruff check" "ty check" "pyrefly check" mypy basedpyright; do
-            name="${cmd%% *}"
-            echo "::group::$name"
-            uv run $cmd src/zcord
-            echo "::endgroup::"
-          done
+          ./scripts/check.sh
 
   test:
     needs: changes
