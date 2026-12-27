@@ -3,7 +3,7 @@ root = true
 [*]
 indent_style = space
 
-[*.{py,toml,json{,5},md}]
+[*.{py,toml,json{,5},md,sh,bat}]
 indent_size = 4
 
 [{*.{y{,a}ml},CHANGELOG.md}]

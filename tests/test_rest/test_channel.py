@@ -620,13 +620,20 @@ async def test_list_thread_members_limit_validation() -> None:
             limit=0,
         )
 
+
 ARCHIVED_THREADS_PAYLOAD = {
-    "threads": [TEXT_CHANNEL_PAYLOAD | {"type": 11, "thread_metadata": {
-        "archived": True,
-        "auto_archive_duration": 1440,
-        "archive_timestamp": "2021-04-12T23:40:39.855793+00:00",
-        "locked": False,
-    }}],
+    "threads": [
+        TEXT_CHANNEL_PAYLOAD
+        | {
+            "type": 11,
+            "thread_metadata": {
+                "archived": True,
+                "auto_archive_duration": 1440,
+                "archive_timestamp": "2021-04-12T23:40:39.855793+00:00",
+                "locked": False,
+            },
+        }
+    ],
     "members": [
         {
             "id": "41771983423143937",

@@ -90,6 +90,9 @@ dev = [
     "ty==1.5.0",
     "basedpyright==1.40.2",
     "mypy==2.5.0",
+    "pyrefly==1.5.3",
+    # Misc
+    "types-regex==2026.12.28.20261227", # NOTE: remove if remove regex
 ]
 
 [tool.pytest.ini_options]
@@ -112,3 +115,10 @@ exclude = ["tests"]
 typeCheckingMode = "standard"
 # Codebase uses a sentinel (MISSING) in type unions; basedpyright flags this pattern.
 reportInvalidTypeForm = false
+
+[tool.pyrefly]
+project-includes = ["src/zcord"]
+project-excludes = ["**/tests/"]
+python-version = "3.14.0"
+preset = "strict"
+ignore-missing-imports = ["*"]
