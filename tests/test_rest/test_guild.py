@@ -1,6 +1,11 @@
 import pytest
 
-from zcord.http.rest import get_guild, get_guild_preview, modify_guild
+from zcord.http.rest import (
+    get_guild,
+    get_guild_channels,
+    get_guild_preview,
+    modify_guild,
+)
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -132,3 +137,30 @@ async def test_modify_guild_requires_field() -> None:
 
     with pytest.raises(ValueError, match="at least one keyword argument"):
         await modify_guild(transport, 197038439483310086)  # ty: ignore[invalid-argument-type]
+
+async def test_get_guild_channels() -> None:
+    channel_payload = {
+        "id": "41771983423143937",
+        "guild_id": "41771983423143937",
+        "name": "general",
+        "type": 0,
+        "position": 6,
+        "flags": 0,
+        "permission_overwrites": [],
+        "rate_limit_per_user": 2,
+        "nsfw": True,
+        "topic": "24/7 chat about how to gank Mike #2",
+        "last_message_id": "155117677105512449",
+        "parent_id": "399942396007890945",
+    }
+    transport = MockTransport([channel_payload])
+
+    channels = await get_guild_channels(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == ("GET", "/guilds/197038439483310086/channels", {})
+    assert len(channels) == 1
+    assert channels[0].id == Snowflake(41771983423143937)
+    assert channels[0].name == "general"

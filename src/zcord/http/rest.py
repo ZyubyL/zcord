@@ -109,6 +109,7 @@ __all__ = (
     "get_entitlement",
     "get_guild",
     "get_guild_audit_log",
+    "get_guild_channels",
     "get_guild_emoji",
     "get_guild_preview",
     "get_thread_member",
@@ -2383,4 +2384,16 @@ async def modify_guild(
         f"/guilds/{guild_id}",
         json=json,
         reason=reason,
+    )
+
+
+async def get_guild_channels(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[Channel]:
+    """Get all channels from the guild. Excluding threads.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-channels
+    """
+    return await _models(
+        transport, Channel, "GET", f"/guilds/{guild_id}/channels"
     )
