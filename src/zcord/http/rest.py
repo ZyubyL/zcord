@@ -8,15 +8,20 @@ from zcord.bitfields import (
     ChannelFlag,
     MessageFlag,
     Permission,
+    SystemChannelFlag,
 )
 from zcord.enums import (
     AuditLogEvent,
     ChannelType,
+    DefaultMessageNotificationLevel,
     EntitlementOwnerType,
+    ExplicitContentFilterLevel,
     ForumLayoutType,
     InviteTargetType,
+    Locale,
     OverwriteType,
     SortOrderType,
+    VerificationLevel,
 )
 from zcord.missing import MISSING
 from zcord.models.application import (
@@ -122,6 +127,7 @@ __all__ = (
     "modify_application_emoji",
     "modify_auto_moderation_rule",
     "modify_channel",
+    "modify_guild",
     "modify_guild_emoji",
     "remove_thread_member",
     "set_voice_channel_status",
@@ -2248,4 +2254,133 @@ async def get_guild_preview(
     """
     return await _model(
         transport, GuildPreview, "GET", f"/guilds/{guild_id}/preview"
+    )
+
+
+async def modify_guild(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str | MISSING = MISSING,
+    region: str | None | MISSING = MISSING,
+    verification_level: VerificationLevel | None | MISSING = MISSING,
+    default_message_notifications: DefaultMessageNotificationLevel
+    | None
+    | MISSING = MISSING,
+    explicit_content_filter: ExplicitContentFilterLevel
+    | None
+    | MISSING = MISSING,
+    afk_channel_id: int | Snowflake | None | MISSING = MISSING,
+    afk_timeout: Literal[60, 300, 900, 1800, 3600] | MISSING = MISSING,
+    icon: ImageData | None | MISSING = MISSING,
+    splash: ImageData | None | MISSING = MISSING,
+    discovery_splash: ImageData | None | MISSING = MISSING,
+    banner: ImageData | None | MISSING = MISSING,
+    system_channel_id: int | Snowflake | None | MISSING = MISSING,
+    system_channel_flags: SystemChannelFlag | MISSING = MISSING,
+    rules_channel_id: int | Snowflake | None | MISSING = MISSING,
+    public_updates_channel_id: int | Snowflake | None | MISSING = MISSING,
+    preferred_locale: Locale | None | MISSING = MISSING,
+    features: list[str] | MISSING = MISSING,
+    description: str | None | MISSING = MISSING,
+    premium_progress_bar_enabled: bool | MISSING = MISSING,
+    safety_alerts_channel_id: int | Snowflake | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Guild:
+    """Modify a guild's settings.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild
+
+    Args:
+        name:
+            Guild name.
+        region:
+            Guild voice region id (deprecated).
+        verification_level:
+            Verification level.
+        default_message_notifications:
+            Default message notification level.
+        explicit_content_filter:
+            Explicit content filter level.
+        afk_channel_id:
+            ID for AFK channel.
+        afk_timeout:
+            AFK timeout in seconds, can be set to: 60, 300, 900, 1800, 3600.
+        icon:
+            1024x1024 png/jpeg/gif image for the guild icon \
+            (can be animated gif when the server has the `ANIMATED_ICON` \
+            feature).
+        splash:
+            16:9 png/jpeg image for the guild splash \
+            (when the server has the `INVITE_SPLASH` feature).
+        discovery_splash:
+            16:9 png/jpeg image for the guild discovery splash \
+            (when the server has the `DISCOVERABLE` feature).
+        banner:
+            16:9 png/jpeg image for the guild banner \
+            (when the server has the `BANNER` feature; \
+            can be animated gif when the server has the `ANIMATED_BANNER` \
+            feature)
+        system_channel_id:
+            The ID of the channel where guild notices such as \
+            welcome messages and boost events are posted.
+        system_channel_flags:
+            System channel flags.
+        rules_channel_id:
+            The ID of the channel where Community guilds display rules \
+            and/or guidelines.
+        public_updates_channel_id:
+            The ID of the channel where admins and moderators \
+            of Community guilds receive notices from Discord.
+        preferred_locale:
+            The preferred locale of a Community guild used in server discovery \
+            and notices from Discord; defaults to "en-US".
+        features:
+            Enabled guild features.
+        description:
+            The description for the guild.
+        premium_progress_bar_enabled:
+            Whether the guild's boost progress bar should be enabled.
+        safety_alerts_channel_id:
+            The ID of the channel where admins and moderators \
+            of Community guilds receive safety alerts from Discord.
+        reason:
+            Audit log reason for the change.
+
+    Raises:
+        At least one keyword argument beside `reason` is required.
+    """
+    json = _json(
+        name=name,
+        region=region,
+        verification_level=verification_level,
+        default_message_notifications=default_message_notifications,
+        explicit_content_filter=explicit_content_filter,
+        afk_channel_id=afk_channel_id,
+        afk_timeout=afk_timeout,
+        icon=icon,
+        splash=splash,
+        discovery_splash=discovery_splash,
+        banner=banner,
+        system_channel_id=system_channel_id,
+        system_channel_flags=system_channel_flags,
+        rules_channel_id=rules_channel_id,
+        public_updates_channel_id=public_updates_channel_id,
+        preferred_locale=preferred_locale,
+        features=features,
+        description=description,
+        premium_progress_bar_enabled=premium_progress_bar_enabled,
+        safety_alerts_channel_id=safety_alerts_channel_id,
+    )
+    if json is MISSING:
+        raise ValueError(
+            "at least one keyword argument beside 'reason' is required"
+        )
+    return await _model(
+        transport,
+        Guild,
+        "PATCH",
+        f"/guilds/{guild_id}",
+        json=json,
+        reason=reason,
     )

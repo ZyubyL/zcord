@@ -1,4 +1,6 @@
-from zcord.http.rest import get_guild, get_guild_preview
+import pytest
+
+from zcord.http.rest import get_guild, get_guild_preview, modify_guild
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -102,3 +104,31 @@ async def test_get_guild_preview() -> None:
     assert transport.last == ("GET", "/guilds/197038439483310086/preview", {})
     assert preview.id == Snowflake(197038439483310086)
     assert preview.approximate_member_count == 60814
+
+async def test_modify_guild() -> None:
+    transport = MockTransport(GUILD_PAYLOAD)
+
+    guild = await modify_guild(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        name="Discord Testers",
+        description="hello",
+        reason="update",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086",
+        {
+            "json": {"name": "Discord Testers", "description": "hello"},
+            "reason": "update",
+        },
+    )
+    assert guild.id == Snowflake(197038439483310086)
+
+
+async def test_modify_guild_requires_field() -> None:
+    transport = MockTransport(GUILD_PAYLOAD)
+
+    with pytest.raises(ValueError, match="at least one keyword argument"):
+        await modify_guild(transport, 197038439483310086)  # ty: ignore[invalid-argument-type]
