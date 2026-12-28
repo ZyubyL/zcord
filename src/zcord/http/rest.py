@@ -12,6 +12,7 @@ from zcord.bitfields import (
 from zcord.enums import (
     AuditLogEvent,
     ChannelType,
+    EntitlementOwnerType,
     ForumLayoutType,
     InviteTargetType,
     OverwriteType,
@@ -47,6 +48,7 @@ from zcord.models.channel import (
     ThreadMember,
 )
 from zcord.models.emoji import Emoji
+from zcord.models.entitlement import Entitlement
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -68,16 +70,19 @@ if TYPE_CHECKING:
     from zcord.snowflake import Snowflake
 
 __all__ = (
+    "consume_an_entitlement",
     "create_application_emoji",
     "create_auto_moderation_rule",
     "create_channel_invite",
     "create_guild_emoji",
+    "create_test_entitlement",
     "delete_application_emoji",
     "delete_application_identity",
     "delete_auto_moderation_rule",
     "delete_channel",
     "delete_channel_permissions",
     "delete_guild_emoji",
+    "delete_test_entitlement",
     "edit_channel_permissions",
     "edit_current_application",
     "follow_announcement_channel",
@@ -95,6 +100,7 @@ __all__ = (
     "get_current_application",
     "get_current_bot_application_information",
     "get_current_user",
+    "get_entitlement",
     "get_guild_audit_log",
     "get_guild_emoji",
     "get_thread_member",
@@ -104,6 +110,7 @@ __all__ = (
     "leave_thread",
     "list_application_emojis",
     "list_auto_moderation_rules_for_guid",
+    "list_entitlements",
     "list_guild_emojis",
     "list_joined_private_archived_threads",
     "list_private_archived_threads",
@@ -2055,4 +2062,148 @@ async def delete_application_emoji(
         transport,
         "DELETE",
         f"/applications/{application_id}/emojis/{emoji_id}",
+    )
+
+
+async def list_entitlements(
+    transport: Transport,
+    application_id: int | Snowflake,
+    *,
+    user_id: int | Snowflake | MISSING = MISSING,
+    sku_ids: list[int | Snowflake] | MISSING = MISSING,
+    before: int | Snowflake | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+    limit: int | MISSING = MISSING,
+    guild_id: int | Snowflake | MISSING = MISSING,
+    exclude_ended: bool | MISSING = MISSING,
+    exclude_deleted: bool | MISSING = MISSING,
+) -> list[Entitlement]:
+    """Returns all entitlements for a given app, active and expired.
+
+    https://docs.discord.com/developers/resources/entitlement#list-entitlements
+
+    Args:
+        user_id:
+            User ID to look up entitlements for.
+        sku_ids:
+            Optional list of SKU IDs to check entitlements for.
+        before:
+            Retrieve entitlements before this entitlement ID.
+        after:
+            Retrieve entitlements after this entitlement ID.
+        limit:
+            Number of entitlements to return, 1-100, default 100.
+        guild_id:
+            Guild ID to look up entitlements for.
+        exclude_ended:
+            Whether or not ended entitlements should be omitted. \
+            Defaults to false, ended entitlements are included by default.
+        exclude_deleted:
+            Whether or not deleted entitlements should be omitted. \
+            Defaults to true, deleted entitlements are not included by default.
+
+    Raises:
+        ValueError:
+            `limit` needs to be in between 1-100.
+    """
+    if limit is not MISSING and not 1 <= limit <= 100:
+        raise ValueError("'limit' needs to be in between 1-100.")
+
+    parsed_sku_ids: str | MISSING = MISSING
+    if sku_ids is not MISSING:
+        parsed_sku_ids = ",".join([str(sku_id) for sku_id in sku_ids])
+
+    return await _models(
+        transport,
+        Entitlement,
+        "GET",
+        f"/applications/{application_id}/entitlements",
+        params=_json(
+            user_id=user_id,
+            sku_ids=parsed_sku_ids,
+            before=before,
+            after=after,
+            limit=limit,
+            guild_id=guild_id,
+            exclude_ended=exclude_ended,
+            exclude_deleted=exclude_deleted,
+        ),
+    )
+
+
+async def get_entitlement(
+    transport: Transport,
+    application_id: int | Snowflake,
+    entitlement_id: int | Snowflake,
+) -> Entitlement:
+    """Get an entitlement.
+
+    https://docs.discord.com/developers/resources/entitlement#get-entitlement
+    """
+    return await _model(
+        transport,
+        Entitlement,
+        "GET",
+        f"/applications/{application_id}/entitlements/{entitlement_id}",
+    )
+
+
+async def consume_an_entitlement(
+    transport: Transport,
+    application_id: int | Snowflake,
+    entitlement_id: int | Snowflake,
+) -> None:
+    """Consume an entitlement.
+
+    https://docs.discord.com/developers/resources/entitlement#consume-an-entitlement
+    """
+    await _request(
+        transport,
+        "POST",
+        f"/applications/{application_id}/entitlements/{entitlement_id}/consume",
+    )
+
+
+async def create_test_entitlement(
+    transport: Transport,
+    application_id: int | Snowflake,
+    *,
+    sku_id: str,
+    owner_id: str,
+    owner_type: EntitlementOwnerType,
+) -> Entitlement:
+    """Creates a test entitlement to a given SKU for a given guild or user.
+
+    https://docs.discord.com/developers/resources/entitlement#create-test-entitlement
+
+    Args:
+        sku_id:
+            ID of the SKU to grant the entitlement to.
+        owner_id:
+            ID of the guild or user to grant the entitlement to.
+        owner_type:
+            Entitlement owner type.
+    """
+    return await _model(
+        transport,
+        Entitlement,
+        "POST",
+        f"/applications/{application_id}/entitlements",
+        json=_json(sku_id=sku_id, owner_id=owner_id, owner_type=owner_type),
+    )
+
+
+async def delete_test_entitlement(
+    transport: Transport,
+    application_id: int | Snowflake,
+    entitlement_id: int | Snowflake,
+) -> None:
+    """Deletes a currently-active test entitlement.
+
+    https://docs.discord.com/developers/resources/entitlement#delete-test-entitlement
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/applications/{application_id}/entitlements/{entitlement_id}",
     )

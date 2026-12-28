@@ -981,6 +981,19 @@ class EntitlementType(IntEnum):
     """Entitlement was purchased as an app subscription."""
 
 
+class EntitlementOwnerType(IntEnum):
+    """Type of entitlement subscription.
+
+    | Name | Value |
+    |------|-------|
+    | `GUILD` | `1` |
+    | `USER` | `2` |
+    """
+
+    GUILD = 1
+    USER = 2
+
+
 class DefaultMessageNotificationLevel(IntEnum):
     """[`Guild`][zcord.models.Guild] default message notification levels.
 
