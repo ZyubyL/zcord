@@ -1,0 +1,104 @@
+from zcord.http.rest import get_guild, get_guild_preview
+from zcord.snowflake import Snowflake
+
+from .mock_transport import MockTransport
+
+GUILD_PAYLOAD = {
+    "id": "197038439483310086",
+    "name": "Discord Testers",
+    "icon": "f64c482b807da4f539cff778d174971c",
+    "description": "The official place to report Discord Bugs!",
+    "splash": None,
+    "discovery_splash": None,
+    "features": [
+        "ANIMATED_ICON",
+        "VERIFIED",
+        "NEWS",
+        "VANITY_URL",
+        "DISCOVERABLE",
+        "MORE_EMOJI",
+        "INVITE_SPLASH",
+        "BANNER",
+        "COMMUNITY",
+    ],
+    "emojis": [],
+    "banner": "9b6439a7de04f1d26af92f84ac9e1e4a",
+    "owner_id": "73193882359173120",
+    "application_id": None,
+    "region": None,
+    "afk_channel_id": None,
+    "afk_timeout": 300,
+    "system_channel_id": None,
+    "widget_enabled": True,
+    "widget_channel_id": None,
+    "verification_level": 3,
+    "roles": [],
+    "default_message_notifications": 1,
+    "mfa_level": 1,
+    "explicit_content_filter": 2,
+    "max_presences": 40000,
+    "max_members": 250000,
+    "vanity_url_code": "discord-testers",
+    "premium_tier": 3,
+    "premium_subscription_count": 33,
+    "system_channel_flags": 0,
+    "preferred_locale": "en-US",
+    "rules_channel_id": "441688182833020939",
+    "public_updates_channel_id": "281283303326089216",
+    "safety_alerts_channel_id": "281283303326089216",
+}
+
+GUILD_PREVIEW_PAYLOAD = {
+    "id": "197038439483310086",
+    "name": "Discord Testers",
+    "icon": "f64c482b807da4f539cff778d174971c",
+    "splash": None,
+    "discovery_splash": None,
+    "emojis": [],
+    "features": [
+        "DISCOVERABLE",
+        "VANITY_URL",
+        "ANIMATED_ICON",
+        "INVITE_SPLASH",
+        "NEWS",
+        "COMMUNITY",
+        "BANNER",
+        "VERIFIED",
+        "MORE_EMOJI",
+    ],
+    "approximate_member_count": 60814,
+    "approximate_presence_count": 20034,
+    "description": "The official place to report Discord Bugs!",
+    "stickers": [],
+}
+
+
+async def test_get_guild() -> None:
+    transport = MockTransport(GUILD_PAYLOAD)
+
+    guild = await get_guild(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        with_count=True,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086",
+        {"params": {"with_count": True}},
+    )
+    assert guild.id == Snowflake(197038439483310086)
+    assert guild.name == "Discord Testers"
+
+
+async def test_get_guild_preview() -> None:
+    transport = MockTransport(GUILD_PREVIEW_PAYLOAD)
+
+    preview = await get_guild_preview(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == ("GET", "/guilds/197038439483310086/preview", {})
+    assert preview.id == Snowflake(197038439483310086)
+    assert preview.approximate_member_count == 60814

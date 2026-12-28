@@ -49,6 +49,7 @@ from zcord.models.channel import (
 )
 from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
+from zcord.models.guild import Guild, GuildPreview
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -101,8 +102,10 @@ __all__ = (
     "get_current_bot_application_information",
     "get_current_user",
     "get_entitlement",
+    "get_guild",
     "get_guild_audit_log",
     "get_guild_emoji",
+    "get_guild_preview",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -2206,4 +2209,43 @@ async def delete_test_entitlement(
         transport,
         "DELETE",
         f"/applications/{application_id}/entitlements/{entitlement_id}",
+    )
+
+
+async def get_guild(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    with_count: bool | MISSING = MISSING,
+) -> Guild:
+    """Get a guild by ID.
+
+    https://docs.discord.com/developers/resources/guild#get-guild
+
+    Args:
+        with_count:
+            Whether to return approximate member and presence counts \
+            for the guild. Defaults to [`False`][].
+    """
+    return await _model(
+        transport,
+        Guild,
+        "GET",
+        f"/guilds/{guild_id}",
+        params=_json(with_count=with_count),
+    )
+
+
+async def get_guild_preview(
+    transport: Transport, guild_id: int | Snowflake
+) -> GuildPreview:
+    """Get the guild preview by its ID.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-preview
+
+    Notes:
+        If the user is not in the guild, it must be discoverable.
+    """
+    return await _model(
+        transport, GuildPreview, "GET", f"/guilds/{guild_id}/preview"
     )
