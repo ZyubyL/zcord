@@ -22,6 +22,7 @@ from zcord.enums import (
     OverwriteType,
     SortOrderType,
     VerificationLevel,
+    VideoQualityMode,
 )
 from zcord.missing import MISSING
 from zcord.models.application import (
@@ -80,6 +81,7 @@ __all__ = (
     "create_application_emoji",
     "create_auto_moderation_rule",
     "create_channel_invite",
+    "create_guild_channel",
     "create_guild_emoji",
     "create_test_entitlement",
     "delete_application_emoji",
@@ -2396,4 +2398,209 @@ async def get_guild_channels(
     """
     return await _models(
         transport, Channel, "GET", f"/guilds/{guild_id}/channels"
+    )
+
+
+async def create_guild_channel(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str,
+    type: ChannelType | None | MISSING = MISSING,
+    topic: str | None | MISSING = MISSING,
+    bitrate: int | None | MISSING = MISSING,
+    user_limit: int | None | MISSING = MISSING,
+    rate_limit_per_user: int | None | MISSING = MISSING,
+    position: int | None | MISSING = MISSING,
+    permission_overwrites: list[Overwrite] | None | MISSING = MISSING,
+    parent_id: int | Snowflake | None | MISSING = MISSING,
+    nsfw: bool | None | MISSING = MISSING,
+    rtc_region: str | None | MISSING = MISSING,
+    video_quality_mode: VideoQualityMode | None | MISSING = MISSING,
+    default_auto_archive_duration: int | None | MISSING = MISSING,
+    default_reaction_emoji: DefaultReaction | None | MISSING = MISSING,
+    available_tags: list[ForumTag] | None | MISSING = MISSING,
+    default_sort_order: SortOrderType | None | MISSING = MISSING,
+    default_forum_layout: ForumLayoutType | None | MISSING = MISSING,
+    default_thread_rate_limit_per_user: int | None | MISSING = MISSING,
+    flags: ChannelFlag | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Channel:
+    """Create a new channel for the guild.
+
+    https://docs.discord.com/developers/resources/guild#create-guild-channel
+
+    Args:
+        name:
+            Channel name (1-100 characters).
+        type:
+            The type of channel. Defaults to `GUILD_TEXT`.
+        topic:
+            Channel topic (0-1024 characters).
+        bitrate:
+            The bitrate (in bits per second) of the voice or stage channel; \
+            min 8000.
+        user_limit:
+            The user limit of the voice channel	Voice.
+        rate_limit_per_user:
+            Amount of seconds a user has to wait before sending another \
+            message (0-21600). Bots, as well as users with the permission \
+            `BYPASS_SLOWMODE`, are unaffected.
+        position:
+            Sorting position of the channel \
+            (channels with the same position are sorted by id).
+        permission_overwrites:
+            The channel's permission overwrites.
+        parent_id:
+            ID of the parent category for a channel.
+        nsfw:
+            Whether the channel is age-restricted.
+        rtc_region:
+            Channel voice region ID of the voice or stage channel, \
+            automatic when set to [`None`][].
+        video_quality_mode:
+            The camera video quality mode of the voice channel.
+        default_auto_archive_duration:
+            The default duration that the clients use (not the API) \
+            for newly created threads in the channel, in minutes, \
+            to automatically archive the thread after recent activity.
+        default_reaction_emoji:
+            Emoji to show in the add reaction button on a thread in a \
+            `GUILD_FORUM` or a `GUILD_MEDIA` channel.
+        available_tags:
+            Set of tags that can be used in a `GUILD_FORUM` or \
+            a `GUILD_MEDIA` channel.
+        default_sort_order:
+            The default sort order type used to order posts in \
+            `GUILD_FORUM` and `GUILD_MEDIA` channels.
+        default_forum_layout:
+            The default forum layout view used to display posts \
+            in `GUILD_FORUM` channels.
+        default_thread_rate_limit_per_user:
+            The initial `rate_limit_per_user` to set on newly created threads \
+            in a channel. This field is copied to the thread at creation time \
+            and does not live update.
+        flags:
+            Channel flags combined as a bitfield.
+        reason:
+            Audit log reason for the action.
+
+    Raises:
+        ValueError:
+            - `name` must be in between 1-100 characters.
+            - `topic` must be in between 0-1024 characters
+            - `bitrate` must be at least 8000.
+            - `rate_limit_per_user` must be in between 0-21600.
+    """
+    if not 1 <= len(name) <= 100:
+        raise ValueError("'name' must be in between 1-100 characters.")
+
+    allowed: tuple[str, ...] = (
+        "name",
+        "type",
+        "position",
+        "permission_overwrites",
+    )
+
+    channel_type = ChannelType.GUILD_TEXT if type in (None, MISSING) else type
+    match channel_type:
+        case ChannelType.GUILD_TEXT | ChannelType.GUILD_ANNOUNCEMENT:
+            allowed = (
+                *allowed,
+                "topic",
+                "parent_id",
+                "nsfw",
+                "default_auto_archive_duration",
+                "default_thread_rate_limit_per_user",
+                "flags",
+            )
+            if channel_type == ChannelType.GUILD_TEXT:
+                allowed = (*allowed, "rate_limit_per_user")
+        case ChannelType.GUILD_VOICE | ChannelType.GUILD_STAGE_VOICE:
+            allowed = (
+                *allowed,
+                "bitrate",
+                "user_limit",
+                "rate_limit_per_user",
+                "parent_id",
+                "nsfw",
+                "rtc_region",
+                "video_quality_mode",
+            )
+            if channel_type == ChannelType.GUILD_VOICE:
+                allowed = (*allowed, "flags")
+        case ChannelType.GUILD_FORUM | ChannelType.GUILD_MEDIA:
+            allowed = (
+                *allowed,
+                "topic",
+                "rate_limit_per_user",
+                "parent_id",
+                "default_auto_archive_duration",
+                "default_reaction_emoji",
+                "available_tags",
+                "default_sort_order",
+                "default_thread_rate_limit_per_user",
+                "flags",
+            )
+            if channel_type == ChannelType.GUILD_FORUM:
+                allowed = (
+                    *allowed,
+                    "nsfw",
+                    "default_forum_layout",
+                )
+
+    if (
+        "topic" in allowed
+        and topic is not None
+        and topic is not MISSING
+        and not 0 <= len(topic) <= 1024
+    ):
+        raise ValueError("'topic' must be in between 0-1024 characters")
+
+    if (
+        "bitrate" in allowed
+        and bitrate is not None
+        and bitrate is not MISSING
+        and bitrate < 8000
+    ):
+        raise ValueError("'bitrate' must be at least 8000")
+
+    if (
+        "rate_limit_per_user" in allowed
+        and rate_limit_per_user is not None
+        and rate_limit_per_user is not MISSING
+        and not 0 <= rate_limit_per_user <= 21600
+    ):
+        raise ValueError("'rate_limit_per_user' must be in between 0-21600")
+
+    payload = {
+        "name": name,
+        "type": type,
+        "topic": topic,
+        "bitrate": bitrate,
+        "user_limit": user_limit,
+        "rate_limit_per_user": rate_limit_per_user,
+        "position": position,
+        "permission_overwrites": permission_overwrites,
+        "parent_id": parent_id,
+        "nsfw": nsfw,
+        "rtc_region": rtc_region,
+        "video_quality_mode": video_quality_mode,
+        "default_auto_archive_duration": default_auto_archive_duration,
+        "default_reaction_emoji": default_reaction_emoji,
+        "available_tags": available_tags,
+        "default_sort_order": default_sort_order,
+        "default_forum_layout": default_forum_layout,
+        "default_thread_rate_limit_per_user": (
+            default_thread_rate_limit_per_user
+        ),
+        "flags": flags,
+    }
+    return await _model(
+        transport,
+        Channel,
+        "POST",
+        f"/guilds/{guild_id}/channels",
+        json=_json(**{key: payload[key] for key in allowed}),
+        reason=reason,
     )

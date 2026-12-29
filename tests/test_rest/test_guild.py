@@ -1,6 +1,8 @@
 import pytest
 
+from zcord.enums import ChannelType
 from zcord.http.rest import (
+    create_guild_channel,
     get_guild,
     get_guild_channels,
     get_guild_preview,
@@ -164,3 +166,44 @@ async def test_get_guild_channels() -> None:
     assert len(channels) == 1
     assert channels[0].id == Snowflake(41771983423143937)
     assert channels[0].name == "general"
+
+async def test_create_guild_channel() -> None:
+    channel_payload = {
+        "id": "41771983423143937",
+        "guild_id": "197038439483310086",
+        "name": "general",
+        "type": 0,
+        "position": 6,
+        "flags": 0,
+        "permission_overwrites": [],
+        "rate_limit_per_user": 2,
+        "nsfw": True,
+        "topic": "24/7 chat about how to gank Mike #2",
+        "last_message_id": "155117677105512449",
+        "parent_id": "399942396007890945",
+    }
+    transport = MockTransport(channel_payload)
+
+    channel = await create_guild_channel(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        name="general",
+        type=ChannelType.GUILD_TEXT,
+        topic="24/7 chat about how to gank Mike #2",
+        reason="setup",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/guilds/197038439483310086/channels",
+        {
+            "json": {
+                "name": "general",
+                "type": 0,
+                "topic": "24/7 chat about how to gank Mike #2",
+            },
+            "reason": "setup",
+        },
+    )
+    assert channel.id == Snowflake(41771983423143937)
+    assert channel.name == "general"
