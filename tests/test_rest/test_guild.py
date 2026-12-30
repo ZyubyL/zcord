@@ -5,6 +5,7 @@ from zcord.http.rest import (
     create_guild_channel,
     get_guild,
     get_guild_channels,
+    get_guild_member,
     get_guild_preview,
     list_active_guild_threads,
     modify_guild,
@@ -284,3 +285,35 @@ async def test_list_active_guild_threads() -> None:
     assert page.has_more is MISSING
     assert page.threads[0].name == "test thread"
     assert page.members[0].user_id == Snowflake(41771983423143932)
+
+async def test_get_guild_member() -> None:
+    member_payload = {
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 0,
+    }
+    transport = MockTransport(member_payload)
+
+    member = await get_guild_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/members/80351110224678912",
+        {},
+    )
+    assert member.nick == "Nelly"
+    assert member.user is not MISSING
+    assert member.user.id == Snowflake(80351110224678912)

@@ -56,7 +56,7 @@ from zcord.models.channel import (
 )
 from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
-from zcord.models.guild import Guild, GuildPreview
+from zcord.models.guild import Guild, GuildMember, GuildPreview
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -114,6 +114,7 @@ __all__ = (
     "get_guild_audit_log",
     "get_guild_channels",
     "get_guild_emoji",
+    "get_guild_member",
     "get_guild_preview",
     "get_thread_member",
     "get_user",
@@ -2654,3 +2655,15 @@ async def list_active_guild_threads(
     https://docs.discord.com/developers/resources/guild#list-active-guild-threads
     """
     return await _list_threads(transport, f"/guilds/{guild_id}/threads/active")
+
+
+async def get_guild_member(
+    transport: Transport, guild_id: int | Snowflake, user_id: int | Snowflake
+) -> GuildMember:
+    """Get the guild member object for the specified user.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-member
+    """
+    return await _model(
+        transport, GuildMember, "GET", f"/guilds/{guild_id}/members/{user_id}"
+    )
