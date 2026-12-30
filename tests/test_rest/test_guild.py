@@ -3,6 +3,7 @@ import pytest
 from zcord.bitfields import Permission
 from zcord.enums import ChannelType
 from zcord.http.rest import (
+    add_guild_member,
     create_guild_channel,
     get_guild,
     get_guild_channels,
@@ -433,3 +434,50 @@ async def test_get_guild_member_permissions() -> None:
         {},
     )
     assert permissions == Permission(2147483648)
+
+async def test_add_guild_member() -> None:
+    member_payload = {
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 0,
+    }
+    transport = MockTransport(member_payload)
+
+    member = await add_guild_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        access_token="token",
+        nick="Nelly",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/197038439483310086/members/80351110224678912",
+        {"json": {"access_token": "token", "nick": "Nelly"}},
+    )
+    assert member is not None
+    assert member.user is not MISSING
+    assert member.user.id == Snowflake(80351110224678912)
+
+
+async def test_add_guild_member_already_joined() -> None:
+    transport = MockTransport(None)
+
+    member = await add_guild_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        access_token="token",
+    )
+
+    assert member is None

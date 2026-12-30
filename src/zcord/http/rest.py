@@ -78,6 +78,7 @@ if TYPE_CHECKING:
     from zcord.snowflake import Snowflake
 
 __all__ = (
+    "add_guild_member",
     "consume_an_entitlement",
     "create_application_emoji",
     "create_auto_moderation_rule",
@@ -2752,3 +2753,50 @@ async def get_guild_member_permissions(
         transport, "GET", f"/guilds/{guild_id}/permissions/member/{user_id}"
     )
     return Permission(int(resp["permissions"]))
+
+
+# SAFETY: Discord please remove this `guilds.join` scope
+async def add_guild_member(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    access_token: str,
+    nick: str | MISSING = MISSING,
+    roles: list[int | Snowflake] | MISSING = MISSING,
+    mute: bool | MISSING = MISSING,
+    deaf: bool | MISSING = MISSING,
+) -> GuildMember | None:
+    """Adds a user to the guild, provided you have a valid oauth2 access token \
+    for the user with the guilds.join scope.
+
+    https://docs.discord.com/developers/resources/guild#add-guild-member
+
+    Args:
+        access_token:
+            An oauth2 access token granted with the `guilds.join` \
+            to the bot's application for the user you want to add to the guild.
+        nick:
+            Value to set user's nickname to.
+        roles:
+            List of role IDs the member is assigned.
+        mute:
+            Whether the user is muted in voice channels.
+        deaf:
+            Whether the user is deafened in voice channels.
+    """
+    resp = await _request(
+        transport,
+        "PUT",
+        f"/guilds/{guild_id}/members/{user_id}",
+        json=_json(
+            access_token=access_token,
+            nick=nick,
+            roles=roles,
+            mute=mute,
+            deaf=deaf,
+        ),
+    )
+    if isinstance(resp, dict):
+        return GuildMember._from_payload(resp)
+    return None
