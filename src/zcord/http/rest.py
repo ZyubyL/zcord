@@ -126,6 +126,7 @@ __all__ = (
     "list_auto_moderation_rules_for_guid",
     "list_entitlements",
     "list_guild_emojis",
+    "list_guild_members",
     "list_joined_private_archived_threads",
     "list_private_archived_threads",
     "list_public_archived_threads",
@@ -2666,4 +2667,36 @@ async def get_guild_member(
     """
     return await _model(
         transport, GuildMember, "GET", f"/guilds/{guild_id}/members/{user_id}"
+    )
+
+
+async def list_guild_members(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    limit: int | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+) -> list[GuildMember]:
+    """Get a list of guild member that are members of the guild.
+
+    https://docs.discord.com/developers/resources/guild#list-guild-members
+
+    Args:
+        limit:
+            Max number of members to return (1-1000). Defaults to 1.
+        after:
+            The highest user ID in the previous page. Defaults to 0.
+
+    Raises:
+        ValueError:
+            `limit` needs to be in between 1 and 1000.
+    """
+    if limit is not MISSING and not 1 <= limit <= 1000:
+        raise ValueError("'limit' needs to be in between 1 and 1000")
+    return await _models(
+        transport,
+        GuildMember,
+        "GET",
+        f"/guilds/{guild_id}/members",
+        params=_json(limit=limit, after=after),
     )

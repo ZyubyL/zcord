@@ -8,6 +8,7 @@ from zcord.http.rest import (
     get_guild_member,
     get_guild_preview,
     list_active_guild_threads,
+    list_guild_members,
     modify_guild,
     modify_guild_channel_positions,
 )
@@ -117,6 +118,7 @@ async def test_get_guild_preview() -> None:
     assert preview.id == Snowflake(197038439483310086)
     assert preview.approximate_member_count == 60814
 
+
 async def test_modify_guild() -> None:
     transport = MockTransport(GUILD_PAYLOAD)
 
@@ -145,6 +147,7 @@ async def test_modify_guild_requires_field() -> None:
     with pytest.raises(ValueError, match="at least one keyword argument"):
         await modify_guild(transport, 197038439483310086)  # ty: ignore[invalid-argument-type]
 
+
 async def test_get_guild_channels() -> None:
     channel_payload = {
         "id": "41771983423143937",
@@ -171,6 +174,7 @@ async def test_get_guild_channels() -> None:
     assert len(channels) == 1
     assert channels[0].id == Snowflake(41771983423143937)
     assert channels[0].name == "general"
+
 
 async def test_create_guild_channel() -> None:
     channel_payload = {
@@ -213,6 +217,7 @@ async def test_create_guild_channel() -> None:
     assert channel.id == Snowflake(41771983423143937)
     assert channel.name == "general"
 
+
 async def test_modify_guild_channel_positions() -> None:
     transport = MockTransport(None)
 
@@ -245,6 +250,7 @@ async def test_modify_guild_channel_positions() -> None:
             "reason": "reorder",
         },
     )
+
 
 async def test_list_active_guild_threads() -> None:
     payload = {
@@ -286,6 +292,7 @@ async def test_list_active_guild_threads() -> None:
     assert page.threads[0].name == "test thread"
     assert page.members[0].user_id == Snowflake(41771983423143932)
 
+
 async def test_get_guild_member() -> None:
     member_payload = {
         "user": {
@@ -317,3 +324,48 @@ async def test_get_guild_member() -> None:
     assert member.nick == "Nelly"
     assert member.user is not MISSING
     assert member.user.id == Snowflake(80351110224678912)
+
+
+async def test_list_guild_members() -> None:
+    member_payload = {
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 0,
+    }
+    transport = MockTransport([member_payload])
+
+    members = await list_guild_members(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        limit=10,
+        after=80351110224678912,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/members",
+        {"params": {"limit": 10, "after": 80351110224678912}},
+    )
+    assert len(members) == 1
+    assert members[0].user is not MISSING
+    assert members[0].user.id == Snowflake(80351110224678912)
+
+
+async def test_list_guild_members_validates_limit() -> None:
+    transport = MockTransport([])
+
+    with pytest.raises(ValueError, match="limit"):
+        await list_guild_members(
+            transport,  # ty: ignore[invalid-argument-type]
+            197038439483310086,
+            limit=0,
+        )

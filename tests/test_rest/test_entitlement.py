@@ -76,6 +76,7 @@ async def test_list_entitlements_limit_validation() -> None:
             limit=0,
         )
 
+
 async def test_get_entitlement() -> None:
     transport = MockTransport(ENTITLEMENT_PAYLOAD)
 
