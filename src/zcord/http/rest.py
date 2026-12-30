@@ -138,6 +138,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "remove_thread_member",
+    "search_guild_members",
     "set_voice_channel_status",
     "start_thread_from_message",
     "start_thread_without_message",
@@ -2699,4 +2700,38 @@ async def list_guild_members(
         "GET",
         f"/guilds/{guild_id}/members",
         params=_json(limit=limit, after=after),
+    )
+
+
+async def search_guild_members(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    query: str,
+    limit: int | MISSING = MISSING,
+) -> list[GuildMember]:
+    """Get a list of guild member objects whose username or nickname starts \
+    with a provided string.
+
+    https://docs.discord.com/developers/resources/guild#search-guild-members
+
+    Args:
+        query:
+            Query string to match username(s) and nickname(s) against.
+        limit:
+            Max number of members to return (1-1000). Defaults to 1.
+
+    Raises:
+        ValueError:
+            `limit` needs to be in between 1 and 1000.
+    """
+    if limit is not MISSING and not 1 <= limit <= 1000:
+        raise ValueError("'limit' needs to be in between 1 and 1000")
+
+    return await _models(
+        transport,
+        GuildMember,
+        "GET",
+        f"/guilds/{guild_id}/members/search",
+        params=_json(query=query, limit=limit),
     )

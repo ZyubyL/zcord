@@ -11,6 +11,7 @@ from zcord.http.rest import (
     list_guild_members,
     modify_guild,
     modify_guild_channel_positions,
+    search_guild_members,
 )
 from zcord.missing import MISSING
 from zcord.models.channel import ChannelPosition
@@ -367,5 +368,50 @@ async def test_list_guild_members_validates_limit() -> None:
         await list_guild_members(
             transport,  # ty: ignore[invalid-argument-type]
             197038439483310086,
+            limit=0,
+        )
+
+async def test_search_guild_members() -> None:
+    member_payload = {
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 0,
+    }
+    transport = MockTransport([member_payload])
+
+    members = await search_guild_members(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        query="Nel",
+        limit=10,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/members/search",
+        {"params": {"query": "Nel", "limit": 10}},
+    )
+    assert len(members) == 1
+    assert members[0].user is not MISSING
+    assert members[0].user.id == Snowflake(80351110224678912)
+
+
+async def test_search_guild_members_validates_limit() -> None:
+    transport = MockTransport([])
+
+    with pytest.raises(ValueError, match="limit"):
+        await search_guild_members(
+            transport,  # ty: ignore[invalid-argument-type]
+            197038439483310086,
+            query="Nel",
             limit=0,
         )
