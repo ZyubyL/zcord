@@ -115,6 +115,7 @@ __all__ = (
     "get_guild_channels",
     "get_guild_emoji",
     "get_guild_member",
+    "get_guild_member_permissions",
     "get_guild_preview",
     "get_thread_member",
     "get_user",
@@ -2735,3 +2736,19 @@ async def search_guild_members(
         f"/guilds/{guild_id}/members/search",
         params=_json(query=query, limit=limit),
     )
+
+
+async def get_guild_member_permissions(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+) -> Permission:
+    """Get the member's computed guild permissions, \
+    combining their roles with `@everyone`.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-member-permissions
+    """
+    resp = await _request_dict(
+        transport, "GET", f"/guilds/{guild_id}/permissions/member/{user_id}"
+    )
+    return Permission(int(resp["permissions"]))

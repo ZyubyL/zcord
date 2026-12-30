@@ -1,11 +1,13 @@
 import pytest
 
+from zcord.bitfields import Permission
 from zcord.enums import ChannelType
 from zcord.http.rest import (
     create_guild_channel,
     get_guild,
     get_guild_channels,
     get_guild_member,
+    get_guild_member_permissions,
     get_guild_preview,
     list_active_guild_threads,
     list_guild_members,
@@ -415,3 +417,19 @@ async def test_search_guild_members_validates_limit() -> None:
             query="Nel",
             limit=0,
         )
+
+async def test_get_guild_member_permissions() -> None:
+    transport = MockTransport({"permissions": "2147483648"})
+
+    permissions = await get_guild_member_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/permissions/member/80351110224678912",
+        {},
+    )
+    assert permissions == Permission(2147483648)
