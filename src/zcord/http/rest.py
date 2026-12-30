@@ -143,6 +143,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "remove_guild_member",
     "remove_guild_member_role",
     "remove_thread_member",
     "search_guild_members",
@@ -2947,5 +2948,24 @@ async def remove_guild_member_role(
         transport,
         "DELETE",
         f"/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+        reason=reason,
+    )
+
+
+async def remove_guild_member(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Remove a member from a guild.
+
+    https://docs.discord.com/developers/resources/guild#remove-guild-member
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/members/{user_id}",
         reason=reason,
     )

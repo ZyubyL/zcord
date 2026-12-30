@@ -17,6 +17,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    remove_guild_member,
     remove_guild_member_role,
     search_guild_members,
 )
@@ -588,4 +589,21 @@ async def test_remove_guild_member_role() -> None:
         "DELETE",
         "/guilds/197038439483310086/members/80351110224678912/roles/123456789012345678",
         {"reason": "cleanup"},
+    )
+
+
+async def test_remove_guild_member() -> None:
+    transport = MockTransport(None)
+
+    await remove_guild_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        reason="kick",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/197038439483310086/members/80351110224678912",
+        {"reason": "kick"},
     )
