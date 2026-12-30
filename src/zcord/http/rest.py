@@ -57,7 +57,7 @@ from zcord.models.channel import (
 )
 from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
-from zcord.models.guild import Guild, GuildMember, GuildPreview
+from zcord.models.guild import Ban, Guild, GuildMember, GuildPreview
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -115,6 +115,8 @@ __all__ = (
     "get_entitlement",
     "get_guild",
     "get_guild_audit_log",
+    "get_guild_ban",
+    "get_guild_bans",
     "get_guild_channels",
     "get_guild_emoji",
     "get_guild_member",
@@ -2968,4 +2970,45 @@ async def remove_guild_member(
         "DELETE",
         f"/guilds/{guild_id}/members/{user_id}",
         reason=reason,
+    )
+
+
+async def get_guild_bans(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    limit: int | MISSING = MISSING,
+    before: int | Snowflake | None | MISSING = MISSING,
+    after: int | Snowflake | None | MISSING = MISSING,
+) -> list[Ban]:
+    """Get a list of bans for the users banned from this guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-bans
+
+    Args:
+        limit:
+            Number of users to return (up to maximum 1000). Defaults to 1000.
+        before:
+            Consider only users before given user ID. Defaults to [`None`][].
+        after:
+            Consider only users after given user ID. Defaults to [`None`][].
+    """
+    return await _models(
+        transport,
+        Ban,
+        "GET",
+        f"/guilds/{guild_id}/bans",
+        params=_json(limit=limit, before=before, after=after),
+    )
+
+
+async def get_guild_ban(
+    transport: Transport, guild_id: int | Snowflake, user_id: int | Snowflake
+) -> Ban:
+    """Get a ban for the given user.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-ban
+    """
+    return await _model(
+        transport, Ban, "GET", f"/guilds/{guild_id}/bans/{user_id}"
     )

@@ -7,6 +7,8 @@ from zcord.http.rest import (
     add_guild_member_role,
     create_guild_channel,
     get_guild,
+    get_guild_ban,
+    get_guild_bans,
     get_guild_channels,
     get_guild_member,
     get_guild_member_permissions,
@@ -607,3 +609,59 @@ async def test_remove_guild_member() -> None:
         "/guilds/197038439483310086/members/80351110224678912",
         {"reason": "kick"},
     )
+
+
+async def test_get_guild_bans() -> None:
+    ban_payload = {
+        "reason": "spam",
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+    }
+    transport = MockTransport([ban_payload])
+
+    bans = await get_guild_bans(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        limit=10,
+        after=80351110224678912,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/bans",
+        {"params": {"limit": 10, "after": 80351110224678912}},
+    )
+    assert len(bans) == 1
+    assert bans[0].reason == "spam"
+    assert bans[0].user.id == Snowflake(80351110224678912)
+
+
+async def test_get_guild_ban() -> None:
+    ban_payload = {
+        "reason": "spam",
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+    }
+    transport = MockTransport(ban_payload)
+
+    ban = await get_guild_ban(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/bans/80351110224678912",
+        {},
+    )
+    assert ban.reason == "spam"
+    assert ban.user.id == Snowflake(80351110224678912)
