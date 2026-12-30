@@ -1,5 +1,6 @@
 """Discord REST API."""
 
+import warnings
 from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
@@ -85,6 +86,7 @@ __all__ = (
     "create_application_emoji",
     "create_auto_moderation_rule",
     "create_channel_invite",
+    "create_guild_ban",
     "create_guild_channel",
     "create_guild_emoji",
     "create_test_entitlement",
@@ -145,6 +147,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "remove_guild_ban",
     "remove_guild_member",
     "remove_guild_member_role",
     "remove_thread_member",
@@ -3011,4 +3014,80 @@ async def get_guild_ban(
     """
     return await _model(
         transport, Ban, "GET", f"/guilds/{guild_id}/bans/{user_id}"
+    )
+
+
+async def create_guild_ban(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    delete_message_days: int | MISSING = MISSING,
+    delete_message_seconds: int | MISSING = MISSING,
+    reason: str | None = None,
+) -> None:
+    """Create a guild ban, and optionally delete previous messages \
+    sent by the banned user.
+
+    https://docs.discord.com/developers/resources/guild#create-guild-ban
+
+    Args:
+        delete_message_days:
+            Number of days to delete messages for (0-7) (deprecated). \
+            Defaults to 0.
+        delete_message_seconds:
+            Number of seconds to delete messages for, \
+            between 0 and 604800 (7 days). Defaults to 0.
+
+    Raises:
+        ValueError:
+            - `delete_message_days` must be in between 0 and 7.
+            - `delete_message_seconds` must be in between 0 and 604800.
+    """
+    if delete_message_days is not MISSING:
+        warnings.warn(
+            "'delete_message_days' is deprecated, "
+            "please use 'delete_message_seconds'",
+            stacklevel=2,
+        )
+        if not 0 <= delete_message_days <= 7:
+            raise ValueError("'delete_message_days' must be in between 0 and 7")
+
+    if (
+        delete_message_seconds is not MISSING
+        and not 0 <= delete_message_seconds <= 604800
+    ):
+        raise ValueError(
+            "'delete_message_seconds' must be in between 0 and 604800"
+        )
+
+    await _request(
+        transport,
+        "PUT",
+        f"/guilds/{guild_id}/bans/{user_id}",
+        json=_json(
+            delete_message_days=delete_message_days,
+            delete_message_seconds=delete_message_seconds,
+        ),
+        reason=reason,
+    )
+
+
+async def remove_guild_ban(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Remove the ban for a user.
+
+    https://docs.discord.com/developers/resources/guild#remove-guild-ban
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport, "DELETE", f"/guilds/{guild_id}/bans/{user_id}", reason=reason
     )

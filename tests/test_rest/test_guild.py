@@ -5,6 +5,7 @@ from zcord.enums import ChannelType
 from zcord.http.rest import (
     add_guild_member,
     add_guild_member_role,
+    create_guild_ban,
     create_guild_channel,
     get_guild,
     get_guild_ban,
@@ -19,6 +20,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    remove_guild_ban,
     remove_guild_member,
     remove_guild_member_role,
     search_guild_members,
@@ -665,3 +667,64 @@ async def test_get_guild_ban() -> None:
     )
     assert ban.reason == "spam"
     assert ban.user.id == Snowflake(80351110224678912)
+
+
+async def test_create_guild_ban() -> None:
+    transport = MockTransport(None)
+
+    await create_guild_ban(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        delete_message_seconds=3600,
+        reason="spam",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/197038439483310086/bans/80351110224678912",
+        {"json": {"delete_message_seconds": 3600}, "reason": "spam"},
+    )
+
+
+async def test_create_guild_ban_deprecated_days_warns() -> None:
+    transport = MockTransport(None)
+
+    with pytest.warns(UserWarning, match="delete_message_days"):
+        await create_guild_ban(
+            transport,  # ty: ignore[invalid-argument-type]
+            197038439483310086,
+            80351110224678912,
+            delete_message_days=1,
+        )
+
+    assert transport.last[2]["json"] == {"delete_message_days": 1}
+
+
+async def test_create_guild_ban_validates() -> None:
+    transport = MockTransport(None)
+
+    with pytest.raises(ValueError, match="delete_message_seconds"):
+        await create_guild_ban(
+            transport,  # ty: ignore[invalid-argument-type]
+            197038439483310086,
+            80351110224678912,
+            delete_message_seconds=700000,
+        )
+
+
+async def test_remove_guild_ban() -> None:
+    transport = MockTransport(None)
+
+    await remove_guild_ban(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        reason="appeal",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/197038439483310086/bans/80351110224678912",
+        {"reason": "appeal"},
+    )
