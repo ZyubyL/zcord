@@ -4,6 +4,7 @@ from zcord.bitfields import GuildMemberFlag, Permission
 from zcord.enums import ChannelType
 from zcord.http.rest import (
     add_guild_member,
+    add_guild_member_role,
     create_guild_channel,
     get_guild,
     get_guild_channels,
@@ -16,6 +17,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    remove_guild_member_role,
     search_guild_members,
 )
 from zcord.missing import MISSING
@@ -551,3 +553,39 @@ async def test_modify_current_member() -> None:
         {"json": {"nick": "Nelly", "bio": "hi"}, "reason": "profile"},
     )
     assert member.nick == "Nelly"
+
+
+async def test_add_guild_member_role() -> None:
+    transport = MockTransport(None)
+
+    await add_guild_member_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        123456789012345678,
+        reason="assign",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/197038439483310086/members/80351110224678912/roles/123456789012345678",
+        {"reason": "assign"},
+    )
+
+
+async def test_remove_guild_member_role() -> None:
+    transport = MockTransport(None)
+
+    await remove_guild_member_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        123456789012345678,
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/197038439483310086/members/80351110224678912/roles/123456789012345678",
+        {"reason": "cleanup"},
+    )

@@ -80,6 +80,7 @@ if TYPE_CHECKING:
 
 __all__ = (
     "add_guild_member",
+    "add_guild_member_role",
     "consume_an_entitlement",
     "create_application_emoji",
     "create_auto_moderation_rule",
@@ -142,6 +143,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "remove_guild_member_role",
     "remove_thread_member",
     "search_guild_members",
     "set_voice_channel_status",
@@ -2897,5 +2899,53 @@ async def modify_current_member(
         "PATCH",
         f"/guilds/{guild_id}/members/@me",
         json=_json(nick=nick, banner=banner, avatar=avatar, bio=bio),
+        reason=reason,
+    )
+
+
+async def add_guild_member_role(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    role_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Adds a role to a guild member.
+
+    https://docs.discord.com/developers/resources/guild#add-guild-member-role
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "PUT",
+        f"/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
+        reason=reason,
+    )
+
+
+async def remove_guild_member_role(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    role_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Removes a role from a guild member.
+
+    https://docs.discord.com/developers/resources/guild#remove-guild-member-role
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/members/{user_id}/roles/{role_id}",
         reason=reason,
     )
