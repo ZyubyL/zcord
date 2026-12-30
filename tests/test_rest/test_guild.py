@@ -1,6 +1,6 @@
 import pytest
 
-from zcord.bitfields import Permission
+from zcord.bitfields import GuildMemberFlag, Permission
 from zcord.enums import ChannelType
 from zcord.http.rest import (
     add_guild_member,
@@ -14,6 +14,7 @@ from zcord.http.rest import (
     list_guild_members,
     modify_guild,
     modify_guild_channel_positions,
+    modify_guild_member,
     search_guild_members,
 )
 from zcord.missing import MISSING
@@ -481,3 +482,40 @@ async def test_add_guild_member_already_joined() -> None:
     )
 
     assert member is None
+
+async def test_modify_guild_member() -> None:
+    member_payload = {
+        "user": {
+            "id": "80351110224678912",
+            "username": "Nelly",
+            "discriminator": "1337",
+            "avatar": "8342729096ea3675442027381ff50dfe",
+        },
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 4,
+    }
+    transport = MockTransport(member_payload)
+
+    member = await modify_guild_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        80351110224678912,
+        nick="Nelly",
+        flags=GuildMemberFlag.BYPASSES_VERIFICATION,
+        reason="verify",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/members/80351110224678912",
+        {
+            "json": {"nick": "Nelly", "flags": 4},
+            "reason": "verify",
+        },
+    )
+    assert member.nick == "Nelly"
+    assert member.flags == GuildMemberFlag.BYPASSES_VERIFICATION

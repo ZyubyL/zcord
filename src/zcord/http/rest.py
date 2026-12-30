@@ -6,6 +6,7 @@ from zcord import errors
 from zcord.bitfields import (
     ApplicationFlag,
     ChannelFlag,
+    GuildMemberFlag,
     MessageFlag,
     Permission,
     SystemChannelFlag,
@@ -139,6 +140,7 @@ __all__ = (
     "modify_guild",
     "modify_guild_channel_positions",
     "modify_guild_emoji",
+    "modify_guild_member",
     "remove_thread_member",
     "search_guild_members",
     "set_voice_channel_status",
@@ -2800,3 +2802,63 @@ async def add_guild_member(
     if isinstance(resp, dict):
         return GuildMember._from_payload(resp)
     return None
+
+
+async def modify_guild_member(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    user_id: int | Snowflake,
+    *,
+    nick: str | None | MISSING = MISSING,
+    roles: list[int | Snowflake] | None | MISSING = MISSING,
+    mute: bool | None | MISSING = MISSING,
+    deaf: bool | None | MISSING = MISSING,
+    channel_id: int | Snowflake | None | MISSING = MISSING,
+    communication_disabled_until: datetime | None | MISSING = MISSING,
+    flags: GuildMemberFlag | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> GuildMember:
+    """Modify attributes of a guild member.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-member
+
+    Args:
+        nick:
+            Value to set user's nickname to.
+        roles:
+            List of role IDs the member is assigned.
+        mute:
+            Whether the user is muted in voice channels. \
+            Will throw a 400 error if the user is not in a voice channel.
+        deaf:
+            Whether the user is deafened in voice channels. \
+            Will throw a 400 error if the user is not in a voice channel.
+        channel_id:
+            ID of channel to move user to (if they are connected to voice).
+        communication_disabled_until:
+            When the user's timeout will expire and the user will be able \
+            to communicate in the guild again (up to 28 days in the future), \
+            set to [`None`][] to remove timeout. \
+            Will throw a 403 error if the user has the `ADMINISTRATOR` \
+            permission or is the owner of the guild.
+        flags:
+            Guild member flags.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport,
+        GuildMember,
+        "PATCH",
+        f"/guilds/{guild_id}/members/{user_id}",
+        json=_json(
+            nick=nick,
+            roles=roles,
+            mute=mute,
+            deaf=deaf,
+            channel_id=channel_id,
+            communication_disabled_until=communication_disabled_until,
+            flags=flags,
+        ),
+        reason=reason,
+    )
