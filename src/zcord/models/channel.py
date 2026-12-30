@@ -366,8 +366,8 @@ class Channel(Model):
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
-class ArchivedThreadList(Model):
-    """Response shape for archived thread list endpoints.
+class ThreadList(Model):
+    """Response shape for thread list endpoints.
 
     [Official docs](https://docs.discord.com/developers/resources/channel#list-public-archived-threads)
     """
@@ -379,7 +379,7 @@ class ArchivedThreadList(Model):
     """A thread member object for each returned thread \
     the current user joined."""
 
-    has_more: bool
+    has_more: bool | MISSING = MISSING
     """Whether there may be more threads on a later page."""
 
     _transforms: ClassVar = {

@@ -6,9 +6,11 @@ from zcord.http.rest import (
     get_guild,
     get_guild_channels,
     get_guild_preview,
+    list_active_guild_threads,
     modify_guild,
     modify_guild_channel_positions,
 )
+from zcord.missing import MISSING
 from zcord.models.channel import ChannelPosition
 from zcord.snowflake import Snowflake
 
@@ -242,3 +244,43 @@ async def test_modify_guild_channel_positions() -> None:
             "reason": "reorder",
         },
     )
+
+async def test_list_active_guild_threads() -> None:
+    payload = {
+        "threads": [
+            {
+                "id": "41771983423143937",
+                "guild_id": "41771983423143937",
+                "parent_id": "41771983423143936",
+                "name": "test thread",
+                "type": 11,
+                "owner_id": "41771983423143932",
+                "thread_metadata": {
+                    "archived": False,
+                    "archive_timestamp": "2021-04-12T23:40:39.855793+00:00",
+                    "auto_archive_duration": 1440,
+                    "locked": False,
+                },
+                "message_count": 1,
+                "member_count": 1,
+            }
+        ],
+        "members": [
+            {"id": "41771983423143937", "user_id": "41771983423143932"}
+        ],
+    }
+    transport = MockTransport(payload)
+
+    page = await list_active_guild_threads(
+        transport,  # ty: ignore[invalid-argument-type]
+        41771983423143937,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/41771983423143937/threads/active",
+        {"params": MISSING},
+    )
+    assert page.has_more is MISSING
+    assert page.threads[0].name == "test thread"
+    assert page.members[0].user_id == Snowflake(41771983423143932)

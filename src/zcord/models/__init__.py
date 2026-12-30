@@ -32,13 +32,13 @@ from zcord.models.auto_moderation import (
 )
 from zcord.models.base import Model
 from zcord.models.channel import (
-    ArchivedThreadList,
     Channel,
     ChannelPosition,
     DefaultReaction,
     FollowedChannel,
     ForumTag,
     Overwrite,
+    ThreadList,
     ThreadMember,
     ThreadMetadata,
 )
@@ -135,7 +135,6 @@ __all__ = [
     "ApplicationIntegrationTypeConfiguration",
     "ApplicationRoleConnection",
     "ApplicationRoleConnectionMetadata",
-    "ArchivedThreadList",
     "Attachment",
     "AttachmentRequest",
     "AuditLog",
@@ -221,6 +220,7 @@ __all__ = [
     "Subscription",
     "Team",
     "TeamMember",
+    "ThreadList",
     "ThreadMember",
     "ThreadMetadata",
     "TriggerMetadata",

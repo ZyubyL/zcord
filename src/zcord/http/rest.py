@@ -45,13 +45,13 @@ from zcord.models.auto_moderation import (
 )
 from zcord.models.base import Model, Payload, _dump_value
 from zcord.models.channel import (
-    ArchivedThreadList,
     Channel,
     ChannelPosition,
     DefaultReaction,
     FollowedChannel,
     ForumTag,
     Overwrite,
+    ThreadList,
     ThreadMember,
 )
 from zcord.models.emoji import Emoji
@@ -120,6 +120,7 @@ __all__ = (
     "group_dm_add_recipient",
     "group_dm_remove_recipient",
     "leave_thread",
+    "list_active_guild_threads",
     "list_application_emojis",
     "list_auto_moderation_rules_for_guid",
     "list_entitlements",
@@ -1753,11 +1754,11 @@ async def list_thread_members(
     )
 
 
-async def _list_archived_threads(
+async def _list_threads(
     transport: Transport, path: str, **kwargs: Any
-) -> ArchivedThreadList:
+) -> ThreadList:
     return await _model(
-        transport, ArchivedThreadList, "GET", path, params=_json(**kwargs)
+        transport, ThreadList, "GET", path, params=_json(**kwargs)
     )
 
 
@@ -1767,7 +1768,7 @@ async def list_public_archived_threads(
     *,
     before: datetime | MISSING = MISSING,
     limit: int | MISSING = MISSING,
-) -> ArchivedThreadList:
+) -> ThreadList:
     """List public archived threads in the channel.
 
     Threads are ordered by `archive_timestamp`, in descending order.
@@ -1780,7 +1781,7 @@ async def list_public_archived_threads(
         limit:
             Optional maximum number of threads to return.
     """
-    return await _list_archived_threads(
+    return await _list_threads(
         transport,
         f"/channels/{channel_id}/threads/archived/public",
         before=before,
@@ -1794,7 +1795,7 @@ async def list_private_archived_threads(
     *,
     before: datetime | MISSING = MISSING,
     limit: int | MISSING = MISSING,
-) -> ArchivedThreadList:
+) -> ThreadList:
     """List private archived threads in the channel.
 
     Threads are ordered by `archive_timestamp`, in descending order.
@@ -1807,7 +1808,7 @@ async def list_private_archived_threads(
         limit:
             Optional maximum number of threads to return.
     """
-    return await _list_archived_threads(
+    return await _list_threads(
         transport,
         f"/channels/{channel_id}/threads/archived/private",
         before=before,
@@ -1821,7 +1822,7 @@ async def list_joined_private_archived_threads(
     *,
     before: int | Snowflake | MISSING = MISSING,
     limit: int | MISSING = MISSING,
-) -> ArchivedThreadList:
+) -> ThreadList:
     """List joined private archived threads in the channel.
 
     Threads are ordered by their ID, in descending order.
@@ -1834,7 +1835,7 @@ async def list_joined_private_archived_threads(
         limit:
             Optional maximum number of threads to return.
     """
-    return await _list_archived_threads(
+    return await _list_threads(
         transport,
         f"/channels/{channel_id}/users/@me/threads/archived/private",
         before=before,
@@ -2640,3 +2641,16 @@ async def modify_guild_channel_positions(
         ],
         reason=reason,
     )
+
+
+async def list_active_guild_threads(
+    transport: Transport,
+    guild_id: int | Snowflake,
+) -> ThreadList:
+    """List all active threads in the guild, including public and private ones.
+
+    Threads are ordered by their `id`, in descending order.
+
+    https://docs.discord.com/developers/resources/guild#list-active-guild-threads
+    """
+    return await _list_threads(transport, f"/guilds/{guild_id}/threads/active")
