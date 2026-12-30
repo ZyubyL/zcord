@@ -47,6 +47,7 @@ from zcord.models.base import Model, Payload, _dump_value
 from zcord.models.channel import (
     ArchivedThreadList,
     Channel,
+    ChannelPosition,
     DefaultReaction,
     FollowedChannel,
     ForumTag,
@@ -131,6 +132,7 @@ __all__ = (
     "modify_auto_moderation_rule",
     "modify_channel",
     "modify_guild",
+    "modify_guild_channel_positions",
     "modify_guild_emoji",
     "remove_thread_member",
     "set_voice_channel_status",
@@ -2602,5 +2604,39 @@ async def create_guild_channel(
         "POST",
         f"/guilds/{guild_id}/channels",
         json=_json(**{key: payload[key] for key in allowed}),
+        reason=reason,
+    )
+
+
+async def modify_guild_channel_positions(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    positions: list[ChannelPosition],
+    reason: str | None = None,
+) -> None:
+    """Move a set of guild channel positions.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-channel-positions
+
+    Args:
+        positions:
+            Channel positions objects to move.
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "PATCH",
+        f"/guilds/{guild_id}/channels",
+        json=[
+            _json(
+                id=p.id,
+                position=p.position,
+                lock_permissions=p.lock_permissions,
+                parent_id=p.parent_id,
+            )
+            for p in positions
+        ],
         reason=reason,
     )

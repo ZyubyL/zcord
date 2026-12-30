@@ -7,7 +7,9 @@ from zcord.http.rest import (
     get_guild_channels,
     get_guild_preview,
     modify_guild,
+    modify_guild_channel_positions,
 )
+from zcord.models.channel import ChannelPosition
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -207,3 +209,36 @@ async def test_create_guild_channel() -> None:
     )
     assert channel.id == Snowflake(41771983423143937)
     assert channel.name == "general"
+
+async def test_modify_guild_channel_positions() -> None:
+    transport = MockTransport(None)
+
+    await modify_guild_channel_positions(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        positions=[
+            ChannelPosition(id=Snowflake(41771983423143937), position=0),
+            ChannelPosition(
+                id=Snowflake(41771983423143938),
+                parent_id=Snowflake(399942396007890945),
+                lock_permissions=True,
+            ),
+        ],
+        reason="reorder",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/channels",
+        {
+            "json": [
+                {"id": "41771983423143937", "position": 0},
+                {
+                    "id": "41771983423143938",
+                    "lock_permissions": True,
+                    "parent_id": "399942396007890945",
+                },
+            ],
+            "reason": "reorder",
+        },
+    )

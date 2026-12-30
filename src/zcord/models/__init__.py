@@ -34,6 +34,7 @@ from zcord.models.base import Model
 from zcord.models.channel import (
     ArchivedThreadList,
     Channel,
+    ChannelPosition,
     DefaultReaction,
     FollowedChannel,
     ForumTag,
@@ -146,6 +147,7 @@ __all__ = [
     "Ban",
     "Channel",
     "ChannelMention",
+    "ChannelPosition",
     "Collectibles",
     "Connection",
     "DefaultReaction",

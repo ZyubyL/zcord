@@ -15,6 +15,30 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class ChannelPosition(Model):
+    """Request data for modifying guild channel positions."""
+
+    id: Snowflake
+    """Channel ID."""
+
+    position: int | None | MISSING = MISSING
+    """Sorting position of the channel \
+    (channels with the same position are sorted by ID)."""
+
+    lock_permissions: bool | None | MISSING = MISSING
+    """Syncs the permission overwrites with the new parent, \
+    if moving to a new category."""
+
+    parent_id: Snowflake | None | MISSING = MISSING
+    """The new parent ID for the channel that is moved."""
+
+    _transforms: ClassVar = {
+        "id": Snowflake,
+        "parent_id": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class ForumTag(Model):
     """An object that represents a tag that is able to be applied \
     to a thread in a `GUILD_FORUM` or `GUILD_MEDIA` channel.
