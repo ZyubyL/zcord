@@ -12,6 +12,7 @@ from zcord.http.rest import (
     get_guild_preview,
     list_active_guild_threads,
     list_guild_members,
+    modify_current_member,
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
@@ -375,6 +376,7 @@ async def test_list_guild_members_validates_limit() -> None:
             limit=0,
         )
 
+
 async def test_search_guild_members() -> None:
     member_payload = {
         "user": {
@@ -420,6 +422,7 @@ async def test_search_guild_members_validates_limit() -> None:
             limit=0,
         )
 
+
 async def test_get_guild_member_permissions() -> None:
     transport = MockTransport({"permissions": "2147483648"})
 
@@ -435,6 +438,7 @@ async def test_get_guild_member_permissions() -> None:
         {},
     )
     assert permissions == Permission(2147483648)
+
 
 async def test_add_guild_member() -> None:
     member_payload = {
@@ -483,6 +487,7 @@ async def test_add_guild_member_already_joined() -> None:
 
     assert member is None
 
+
 async def test_modify_guild_member() -> None:
     member_payload = {
         "user": {
@@ -519,3 +524,30 @@ async def test_modify_guild_member() -> None:
     )
     assert member.nick == "Nelly"
     assert member.flags == GuildMemberFlag.BYPASSES_VERIFICATION
+
+
+async def test_modify_current_member() -> None:
+    member_payload = {
+        "nick": "Nelly",
+        "roles": [],
+        "joined_at": "2015-04-26T06:26:56.936000+00:00",
+        "deaf": False,
+        "mute": False,
+        "flags": 0,
+    }
+    transport = MockTransport(member_payload)
+
+    member = await modify_current_member(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        nick="Nelly",
+        bio="hi",
+        reason="profile",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/members/@me",
+        {"json": {"nick": "Nelly", "bio": "hi"}, "reason": "profile"},
+    )
+    assert member.nick == "Nelly"

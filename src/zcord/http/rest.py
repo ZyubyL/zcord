@@ -137,6 +137,7 @@ __all__ = (
     "modify_application_emoji",
     "modify_auto_moderation_rule",
     "modify_channel",
+    "modify_current_member",
     "modify_guild",
     "modify_guild_channel_positions",
     "modify_guild_emoji",
@@ -2860,5 +2861,41 @@ async def modify_guild_member(
             communication_disabled_until=communication_disabled_until,
             flags=flags,
         ),
+        reason=reason,
+    )
+
+
+async def modify_current_member(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    nick: str | None | MISSING = MISSING,
+    banner: ImageData | None | MISSING = MISSING,
+    avatar: ImageData | None | MISSING = MISSING,
+    bio: str | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> GuildMember:
+    """Modify the current member in a guild.
+
+    https://docs.discord.com/developers/resources/guild#modify-current-member
+
+    Args:
+        nick:
+            Value to set user's nickname to.
+        banner:
+            Banner image.
+        avatar:
+            Avatar image.
+        bio:
+            Guild member bio.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport,
+        GuildMember,
+        "PATCH",
+        f"/guilds/{guild_id}/members/@me",
+        json=_json(nick=nick, banner=banner, avatar=avatar, bio=bio),
         reason=reason,
     )
