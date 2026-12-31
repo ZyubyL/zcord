@@ -173,6 +173,7 @@ __all__ = (
     "modify_guild_member",
     "modify_guild_role",
     "modify_guild_role_positions",
+    "modify_guild_widget",
     "remove_guild_ban",
     "remove_guild_member",
     "remove_guild_member_role",
@@ -3546,4 +3547,34 @@ async def get_guild_widget_settings(
     """
     return await _model(
         transport, GuildWidgetSettings, "GET", f"/guilds/{guild_id}/widget"
+    )
+
+
+async def modify_guild_widget(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    enabled: bool,
+    channel_id: int | Snowflake | None = None,
+    reason: str | None = None,
+) -> GuildWidgetSettings:
+    """Modify the guild's widget settings.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-widget
+
+    Args:
+        enabled:
+            Whether the widget is enabled.
+        channel_id:
+            The widget channel id.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport,
+        GuildWidgetSettings,
+        "PATCH",
+        f"/guilds/{guild_id}/widget",
+        json=_json(enabled=enabled, channel_id=channel_id),
+        reason=reason,
     )

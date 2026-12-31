@@ -36,6 +36,7 @@ from zcord.http.rest import (
     modify_guild_member,
     modify_guild_role,
     modify_guild_role_positions,
+    modify_guild_widget,
     remove_guild_ban,
     remove_guild_member,
     remove_guild_member_role,
@@ -1172,6 +1173,31 @@ async def test_get_guild_widget_settings() -> None:
         "GET",
         "/guilds/197038439483310086/widget",
         {},
+    )
+    assert settings.enabled is False
+    assert settings.channel_id == Snowflake(41771983423143937)
+
+
+async def test_modify_guild_widget() -> None:
+    transport = MockTransport(
+        {"enabled": False, "channel_id": "41771983423143937"}
+    )
+
+    settings = await modify_guild_widget(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        enabled=False,
+        channel_id=41771983423143937,
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/widget",
+        {
+            "json": {"enabled": False, "channel_id": 41771983423143937},
+            "reason": "cleanup",
+        },
     )
     assert settings.enabled is False
     assert settings.channel_id == Snowflake(41771983423143937)
