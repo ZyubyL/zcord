@@ -69,6 +69,7 @@ from zcord.models.guild import (
     GuildWidgetSettings,
     Integration,
     WelcomeScreen,
+    WelcomeScreenChannel,
 )
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
@@ -180,6 +181,7 @@ __all__ = (
     "modify_guild_member",
     "modify_guild_role",
     "modify_guild_role_positions",
+    "modify_guild_welcome_screen",
     "modify_guild_widget",
     "remove_guild_ban",
     "remove_guild_member",
@@ -3650,4 +3652,41 @@ async def get_guild_welcome_screen(
     """
     return await _model(
         transport, WelcomeScreen, "GET", f"/guilds/{guild_id}/welcome-screen"
+    )
+
+
+async def modify_guild_welcome_screen(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    enabled: bool | MISSING = MISSING,
+    welcome_channels: list[WelcomeScreenChannel] | MISSING = MISSING,
+    description: str | MISSING = MISSING,
+    reason: str | None = None,
+) -> WelcomeScreen:
+    """Modify the guild's welcome screen.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-welcome-screen
+
+    Args:
+        enabled:
+            Whether the welcome screen is enabled.
+        welcome_channels:
+            Channels linked in the welcome screen and their display options.
+        description:
+            The server description to show in the welcome screen.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport,
+        WelcomeScreen,
+        "PATCH",
+        f"/guilds/{guild_id}/welcome-screen",
+        json=_json(
+            enabled=enabled,
+            welcome_channels=welcome_channels,
+            description=description,
+        ),
+        reason=reason,
     )

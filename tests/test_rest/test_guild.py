@@ -40,6 +40,7 @@ from zcord.http.rest import (
     modify_guild_member,
     modify_guild_role,
     modify_guild_role_positions,
+    modify_guild_welcome_screen,
     modify_guild_widget,
     remove_guild_ban,
     remove_guild_member,
@@ -48,6 +49,7 @@ from zcord.http.rest import (
 )
 from zcord.missing import MISSING
 from zcord.models.channel import ChannelPosition
+from zcord.models.guild import WelcomeScreenChannel
 from zcord.models.role import RolePosition
 from zcord.snowflake import Snowflake
 
@@ -1283,7 +1285,7 @@ async def test_get_guild_welcome_screen() -> None:
             "welcome_channels": [
                 {
                     "channel_id": "697138785317814292",
-                    "description": "Follow for official Discord API updates",
+                    "description": "Follow for updates",
                     "emoji_id": None,
                     "emoji_name": "📡",
                 }
@@ -1302,6 +1304,61 @@ async def test_get_guild_welcome_screen() -> None:
         {},
     )
     assert screen.description is not None
+    assert screen.welcome_channels[0].channel_id == Snowflake(
+        697138785317814292
+    )
+
+
+async def test_modify_guild_welcome_screen() -> None:
+    transport = MockTransport(
+        {
+            "description": "Discord API, bots, and SDKs.",
+            "welcome_channels": [
+                {
+                    "channel_id": "697138785317814292",
+                    "description": "Follow for updates",
+                    "emoji_id": None,
+                    "emoji_name": "📡",
+                }
+            ],
+        }
+    )
+
+    screen = await modify_guild_welcome_screen(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        enabled=True,
+        description="Discord API, bots, and SDKs.",
+        welcome_channels=[
+            WelcomeScreenChannel(
+                channel_id=Snowflake(697138785317814292),
+                description="Follow for updates",
+                emoji_id=None,
+                emoji_name="📡",
+            )
+        ],
+        reason="setup",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/welcome-screen",
+        {
+            "json": {
+                "enabled": True,
+                "welcome_channels": [
+                    {
+                        "channel_id": "697138785317814292",
+                        "description": "Follow for updates",
+                        "emoji_id": None,
+                        "emoji_name": "📡",
+                    }
+                ],
+                "description": "Discord API, bots, and SDKs.",
+            },
+            "reason": "setup",
+        },
+    )
     assert screen.welcome_channels[0].channel_id == Snowflake(
         697138785317814292
     )
