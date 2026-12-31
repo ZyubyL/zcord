@@ -75,7 +75,7 @@ class Invite(Model):
     [Official docs](https://docs.discord.com/developers/resources/invite#invite-object-invite-structure)
     """
 
-    type: enums.InviteType
+    type: enums.InviteType | MISSING = MISSING
     """The type of invite."""
 
     code: str
@@ -118,6 +118,9 @@ class Invite(Model):
 
     roles: tuple[Role, ...] | MISSING = MISSING
     """The roles assigned to the user upon accepting the invite."""
+
+    uses: int | MISSING = MISSING
+    """How many times this invite has been used."""
 
     _transforms: ClassVar = {
         "type": enums.InviteType,

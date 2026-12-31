@@ -147,6 +147,7 @@ __all__ = (
     "get_guild_role_member_counts",
     "get_guild_role_permissions",
     "get_guild_roles",
+    "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_widget",
     "get_guild_widget_settings",
@@ -3591,4 +3592,16 @@ async def get_guild_widget(
     """
     return await _model(
         transport, GuildWidget, "GET", f"/guilds/{guild_id}/widget.json"
+    )
+
+
+async def get_guild_vanity_url(
+    transport: Transport, guild_id: int | Snowflake
+) -> Invite:
+    """Get the guild vanity invite info.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-vanity-url
+    """
+    return await _model(
+        transport, Invite, "GET", f"/guilds/{guild_id}/vanity-url"
     )

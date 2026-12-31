@@ -26,6 +26,7 @@ from zcord.http.rest import (
     get_guild_role_member_counts,
     get_guild_role_permissions,
     get_guild_roles,
+    get_guild_vanity_url,
     get_guild_voice_regions,
     get_guild_widget,
     get_guild_widget_settings,
@@ -1229,3 +1230,28 @@ async def test_get_guild_widget() -> None:
     assert widget.id == Snowflake(2909267986263572999)
     assert widget.name == "Test Server"
     assert widget.presence_count == 1
+
+
+async def test_get_guild_vanity_url() -> None:
+    transport = MockTransport(
+        {
+            "type": 0,
+            "code": "discord-testers",
+            "channel": None,
+            "guild": None,
+            "expires_at": None,
+            "flags": 0,
+        }
+    )
+
+    invite = await get_guild_vanity_url(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/vanity-url",
+        {},
+    )
+    assert invite.code == "discord-testers"
