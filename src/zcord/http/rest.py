@@ -64,6 +64,7 @@ from zcord.models.guild import (
     Guild,
     GuildMember,
     GuildPreview,
+    Integration,
 )
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
@@ -133,6 +134,8 @@ __all__ = (
     "get_guild_bans",
     "get_guild_channels",
     "get_guild_emoji",
+    "get_guild_integrations",
+    "get_guild_invites",
     "get_guild_member",
     "get_guild_member_permissions",
     "get_guild_preview",
@@ -3481,4 +3484,28 @@ async def get_guild_voice_regions(
     """
     return await _models(
         transport, VoiceRegion, "GET", f"/guilds/{guild_id}/regions"
+    )
+
+
+async def get_guild_invites(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[Invite]:
+    """Get all invites from the guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-invites
+    """
+    return await _models(
+        transport, Invite, "GET", f"/guilds/{guild_id}/invites"
+    )
+
+
+async def get_guild_integrations(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[Integration]:
+    """Get all integrations from the guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-integrations
+    """
+    return await _models(
+        transport, Integration, "GET", f"/guilds/{guild_id}/integrations"
     )

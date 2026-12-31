@@ -15,6 +15,8 @@ from zcord.http.rest import (
     get_guild_ban,
     get_guild_bans,
     get_guild_channels,
+    get_guild_integrations,
+    get_guild_invites,
     get_guild_member,
     get_guild_member_permissions,
     get_guild_preview,
@@ -1084,3 +1086,54 @@ async def test_get_guild_voice_regions() -> None:
     assert len(regions) == 1
     assert regions[0].id == "us-west"
     assert regions[0].optimal is True
+
+
+async def test_get_guild_invites() -> None:
+    transport = MockTransport(
+        [
+            {
+                "type": 0,
+                "code": "0vCdhLbwjZZTWZLD",
+                "channel": None,
+                "guild": None,
+                "expires_at": None,
+                "flags": 0,
+            }
+        ]
+    )
+
+    invites = await get_guild_invites(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == ("GET", "/guilds/197038439483310086/invites", {})
+    assert len(invites) == 1
+    assert invites[0].code == "0vCdhLbwjZZTWZLD"
+
+
+async def test_get_guild_integrations() -> None:
+    transport = MockTransport(
+        [
+            {
+                "id": "123456789012345678",
+                "name": "Twitch",
+                "type": "twitch",
+                "account": {"id": "123", "name": "twitchuser"},
+            }
+        ]
+    )
+
+    integrations = await get_guild_integrations(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/integrations",
+        {},
+    )
+    assert len(integrations) == 1
+    assert integrations[0].id == Snowflake(123456789012345678)
+    assert integrations[0].name == "Twitch"
