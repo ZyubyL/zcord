@@ -28,6 +28,7 @@ from zcord.http.rest import (
     get_guild_roles,
     get_guild_vanity_url,
     get_guild_voice_regions,
+    get_guild_welcome_screen,
     get_guild_widget,
     get_guild_widget_image,
     get_guild_widget_settings,
@@ -1273,3 +1274,34 @@ async def test_get_guild_widget_image() -> None:
         {"params": {"style": "shield"}, "raw": True},
     )
     assert image == b"\x89PNG\r\n\x1a\n"
+
+
+async def test_get_guild_welcome_screen() -> None:
+    transport = MockTransport(
+        {
+            "description": "Discord API, bots, and SDKs.",
+            "welcome_channels": [
+                {
+                    "channel_id": "697138785317814292",
+                    "description": "Follow for official Discord API updates",
+                    "emoji_id": None,
+                    "emoji_name": "📡",
+                }
+            ],
+        }
+    )
+
+    screen = await get_guild_welcome_screen(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/welcome-screen",
+        {},
+    )
+    assert screen.description is not None
+    assert screen.welcome_channels[0].channel_id == Snowflake(
+        697138785317814292
+    )

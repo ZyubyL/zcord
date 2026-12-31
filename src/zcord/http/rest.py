@@ -68,6 +68,7 @@ from zcord.models.guild import (
     GuildWidget,
     GuildWidgetSettings,
     Integration,
+    WelcomeScreen,
 )
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
@@ -150,6 +151,7 @@ __all__ = (
     "get_guild_roles",
     "get_guild_vanity_url",
     "get_guild_voice_regions",
+    "get_guild_welcome_screen",
     "get_guild_widget",
     "get_guild_widget_image",
     "get_guild_widget_settings",
@@ -3637,3 +3639,15 @@ async def get_guild_widget_image(
             body=body,
         )
     return body
+
+
+async def get_guild_welcome_screen(
+    transport: Transport, guild_id: int | Snowflake
+) -> WelcomeScreen:
+    """Get the guild's welcome screen.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-welcome-screen
+    """
+    return await _model(
+        transport, WelcomeScreen, "GET", f"/guilds/{guild_id}/welcome-screen"
+    )
