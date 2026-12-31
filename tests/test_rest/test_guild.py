@@ -9,6 +9,7 @@ from zcord.http.rest import (
     create_guild_ban,
     create_guild_channel,
     create_guild_role,
+    delete_guild_role,
     get_guild,
     get_guild_ban,
     get_guild_bans,
@@ -968,3 +969,20 @@ async def test_modify_guild_role_validates_name() -> None:
             2,
             name="",
         )
+
+
+async def test_delete_guild_role() -> None:
+    transport = MockTransport(None)
+
+    await delete_guild_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        41771983423143936,
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/197038439483310086/roles/41771983423143936",
+        {"reason": "cleanup"},
+    )

@@ -105,6 +105,7 @@ __all__ = (
     "delete_channel",
     "delete_channel_permissions",
     "delete_guild_emoji",
+    "delete_guild_role",
     "delete_test_entitlement",
     "edit_channel_permissions",
     "edit_current_application",
@@ -3359,5 +3360,28 @@ async def modify_guild_role(
             unicode_emoji=unicode_emoji,
             mentionable=mentionable,
         ),
+        reason=reason,
+    )
+
+
+async def delete_guild_role(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    role_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Delete a guild role.
+
+    https://docs.discord.com/developers/resources/guild#delete-guild-role
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/roles/{role_id}",
         reason=reason,
     )
