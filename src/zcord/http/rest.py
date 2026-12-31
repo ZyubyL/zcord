@@ -68,6 +68,7 @@ from zcord.models.guild import (
 from zcord.models.invite import Invite
 from zcord.models.role import Role
 from zcord.models.user import User
+from zcord.snowflake import Snowflake
 
 if TYPE_CHECKING:
     from datetime import datetime
@@ -84,7 +85,6 @@ if TYPE_CHECKING:
     from zcord.http.transport import Body, Transport
     from zcord.models.application_identity_profile import ProfileData
     from zcord.models.message import AllowedMentions, AttachmentRequest, Embed
-    from zcord.snowflake import Snowflake
 
 __all__ = (
     "add_guild_member",
@@ -133,6 +133,7 @@ __all__ = (
     "get_guild_member_permissions",
     "get_guild_preview",
     "get_guild_role",
+    "get_guild_role_member_counts",
     "get_guild_role_permissions",
     "get_guild_roles",
     "get_thread_member",
@@ -3190,3 +3191,19 @@ async def get_guild_role_permissions(
         transport, "GET", f"/guilds/{guild_id}/permissions/role/{role_id}"
     )
     return Permission(int(resp["permissions"]))
+
+
+async def get_guild_role_member_counts(
+    transport: Transport, guild_id: int | Snowflake
+) -> dict[Snowflake, int]:
+    """Get a map of role IDs to the number of members with the role. \
+
+    Does not include the `@everyone` role.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-role-member-counts
+    """
+    resp = await _request_dict(
+        transport, "GET", f"/guilds/{guild_id}/roles/member-counts"
+    )
+    # NOTE: Discord returns dict[str, int]
+    return {Snowflake(k): v for k, v in resp.items()}
