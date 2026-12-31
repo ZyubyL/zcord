@@ -66,7 +66,7 @@ from zcord.models.guild import (
     GuildPreview,
 )
 from zcord.models.invite import Invite
-from zcord.models.role import Role, RoleColors
+from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -160,6 +160,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "modify_guild_role_positions",
     "remove_guild_ban",
     "remove_guild_member",
     "remove_guild_member_role",
@@ -3269,5 +3270,31 @@ async def create_guild_role(
             unicode_emoji=unicode_emoji,
             mentionable=mentionable,
         ),
+        reason=reason,
+    )
+
+
+async def modify_guild_role_positions(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    positions: list[RolePosition],
+    reason: str | None = None,
+) -> list[Role]:
+    """Modify the positions of a set of roles for the guild.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-role-positions
+
+    Args:
+        positions:
+            The list of roles to modify their positions.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _models(
+        transport,
+        Role,
+        "PATCH",
+        f"/guilds/{guild_id}/roles",
+        json=[_json(id=p.id, position=p.position) for p in positions],
         reason=reason,
     )

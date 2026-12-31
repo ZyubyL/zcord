@@ -14,6 +14,22 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class RolePosition(Model):
+    """Request data for [modifying guild role positions](https://docs.discord.com/developers/resources/guild#modify-guild-role-positions)"""
+
+    id: Snowflake
+    """Role ID."""
+
+    position: int | None | MISSING = MISSING
+    """sorting position of the role \
+    (roles with the same position are sorted by ID)."""
+
+    _transforms: ClassVar = {
+        "id": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class RoleColors(Model):
     """
     [Official docs](https://docs.discord.com/developers/topics/permissions#role-object-role-colors-object)

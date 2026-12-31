@@ -26,6 +26,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    modify_guild_role_positions,
     remove_guild_ban,
     remove_guild_member,
     remove_guild_member_role,
@@ -33,6 +34,7 @@ from zcord.http.rest import (
 )
 from zcord.missing import MISSING
 from zcord.models.channel import ChannelPosition
+from zcord.models.role import RolePosition
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -903,3 +905,25 @@ async def test_create_guild_role_validates_name() -> None:
             1,
             name="",
         )
+
+
+async def test_modify_guild_role_positions() -> None:
+    transport = MockTransport([ROLE_PAYLOAD])
+
+    roles = await modify_guild_role_positions(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        [RolePosition(id=Snowflake(41771983423143936), position=2)],
+        reason="reorder",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/roles",
+        {
+            "json": [{"id": "41771983423143936", "position": 2}],
+            "reason": "reorder",
+        },
+    )
+    assert len(roles) == 1
+    assert roles[0].id == Snowflake(41771983423143936)
