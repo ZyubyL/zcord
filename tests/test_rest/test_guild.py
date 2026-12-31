@@ -16,6 +16,7 @@ from zcord.http.rest import (
     get_guild_member_permissions,
     get_guild_preview,
     get_guild_role,
+    get_guild_role_permissions,
     get_guild_roles,
     list_active_guild_threads,
     list_guild_members,
@@ -822,3 +823,20 @@ async def test_get_guild_role() -> None:
     )
     assert role.id == Snowflake(41771983423143936)
     assert role.hoist is True
+
+
+async def test_get_guild_role_permissions() -> None:
+    transport = MockTransport({"permissions": "2147483648"})
+
+    permissions = await get_guild_role_permissions(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        41771983423143936,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/permissions/role/41771983423143936",
+        {},
+    )
+    assert permissions == Permission(2147483648)

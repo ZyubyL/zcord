@@ -133,6 +133,7 @@ __all__ = (
     "get_guild_member_permissions",
     "get_guild_preview",
     "get_guild_role",
+    "get_guild_role_permissions",
     "get_guild_roles",
     "get_thread_member",
     "get_user",
@@ -3173,3 +3174,19 @@ async def get_guild_role(
     return await _model(
         transport, Role, "GET", f"/guilds/{guild_id}/roles/{role_id}"
     )
+
+
+async def get_guild_role_permissions(
+    transport: Transport, guild_id: int | Snowflake, role_id: int | Snowflake
+) -> Permission:
+    """Get the combined guild permissions of the specified role and `@everyone`.
+
+    This calculation does not include other roles or member-specific \
+    restrictions.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-role-permissions
+    """
+    resp = await _request_dict(
+        transport, "GET", f"/guilds/{guild_id}/permissions/role/{role_id}"
+    )
+    return Permission(int(resp["permissions"]))
