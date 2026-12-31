@@ -46,6 +46,7 @@ from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
 from zcord.models.guild import (
     Ban,
+    BulkBanResult,
     Guild,
     GuildMember,
     GuildOnboarding,
@@ -144,6 +145,7 @@ __all__ = [
     "AutoModerationRule",
     "AvatarDecorationData",
     "Ban",
+    'BulkBanResult',
     "Channel",
     "ChannelMention",
     "ChannelPosition",

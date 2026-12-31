@@ -24,6 +24,22 @@ if TYPE_CHECKING:
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class BulkBanResult(Model):
+    """Return data for [Bulk Guild Ban endpoint](https://docs.discord.com/developers/resources/guild#bulk-guild-ban)"""
+
+    banned_users: tuple[Snowflake, ...]
+    """List of user ids, that were successfully banned."""
+
+    failed_users: tuple[Snowflake, ...]
+    """List of user ids, that were not banned."""
+
+    _transforms: ClassVar = {
+        "banned_users": Snowflake,
+        "failed_users": Snowflake,
+    }
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class IncidentsData(Model):
     """
     [Official docs](https://docs.discord.com/developers/resources/guild#incidents-data-object-incidents-data-structure)

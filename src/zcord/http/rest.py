@@ -58,7 +58,13 @@ from zcord.models.channel import (
 )
 from zcord.models.emoji import Emoji
 from zcord.models.entitlement import Entitlement
-from zcord.models.guild import Ban, Guild, GuildMember, GuildPreview
+from zcord.models.guild import (
+    Ban,
+    BulkBanResult,
+    Guild,
+    GuildMember,
+    GuildPreview,
+)
 from zcord.models.invite import Invite
 from zcord.models.user import User
 
@@ -82,6 +88,7 @@ if TYPE_CHECKING:
 __all__ = (
     "add_guild_member",
     "add_guild_member_role",
+    "bulk_guild_ban",
     "consume_an_entitlement",
     "create_application_emoji",
     "create_auto_moderation_rule",
@@ -3090,4 +3097,54 @@ async def remove_guild_ban(
     """
     await _request(
         transport, "DELETE", f"/guilds/{guild_id}/bans/{user_id}", reason=reason
+    )
+
+
+async def bulk_guild_ban(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    user_ids: list[int | Snowflake],
+    delete_message_seconds: int | MISSING = MISSING,
+    reason: str | None = None,
+) -> BulkBanResult:
+    """Ban up to 200 users from a guild, and optionally delete previous \
+    messages sent by the banned users.
+
+    https://docs.discord.com/developers/resources/guild#bulk-guild-ban
+
+    Args:
+        user_ids:
+            List of user ids to ban (max 200).
+        delete_message_seconds:
+            Number of seconds to delete messages for, between 0 and 604800 \
+            (7 days). Defaults to 0.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            - Cannot ban more than 200 users.
+            - `delete_message_seconds` must be in between 0 and 604800.
+    """
+    if len(user_ids) > 200:
+        raise ValueError("Cannot ban more than 200 users.")
+
+    if (
+        delete_message_seconds is not MISSING
+        and not 0 <= delete_message_seconds <= 604800
+    ):
+        raise ValueError(
+            "'delete_message_seconds' must be in between 0 and 604800"
+        )
+
+    return await _model(
+        transport,
+        BulkBanResult,
+        "POST",
+        f"/guilds/{guild_id}/bulk-ban",
+        json=_json(
+            user_ids=user_ids, delete_message_seconds=delete_message_seconds
+        ),
+        reason=reason,
     )

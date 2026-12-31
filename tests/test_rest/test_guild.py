@@ -5,6 +5,7 @@ from zcord.enums import ChannelType
 from zcord.http.rest import (
     add_guild_member,
     add_guild_member_role,
+    bulk_guild_ban,
     create_guild_ban,
     create_guild_channel,
     get_guild,
@@ -728,3 +729,49 @@ async def test_remove_guild_ban() -> None:
         "/guilds/197038439483310086/bans/80351110224678912",
         {"reason": "appeal"},
     )
+
+async def test_bulk_guild_ban() -> None:
+    transport = MockTransport(
+        {"banned_users": ["80351110224678912"], "failed_users": []}
+    )
+
+    result = await bulk_guild_ban(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        user_ids=[80351110224678912],
+        delete_message_seconds=3600,
+        reason="raid",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/guilds/197038439483310086/bulk-ban",
+        {
+            "json": {
+                "user_ids": [80351110224678912],
+                "delete_message_seconds": 3600,
+            },
+            "reason": "raid",
+        },
+    )
+    assert result.banned_users == (Snowflake(80351110224678912),)
+    assert result.failed_users == ()
+
+
+async def test_bulk_guild_ban_validates() -> None:
+    transport = MockTransport(None)
+
+    with pytest.raises(ValueError, match="200 users"):
+        await bulk_guild_ban(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            user_ids=list(range(201)),
+        )
+
+    with pytest.raises(ValueError, match="delete_message_seconds"):
+        await bulk_guild_ban(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            user_ids=[1],
+            delete_message_seconds=700000,
+        )
