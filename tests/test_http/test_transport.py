@@ -79,6 +79,26 @@ async def test_request_returns_none_on_204():
     assert await transport.request("DELETE", "/channels/1/messages/2") is None
 
 
+async def test_request_returns_raw_bytes():
+    transport, session, _ = make_transport(
+        [MockResponse(body=b"\x89PNG\r\n\x1a\n", content_type="image/png")]
+    )
+
+    body = await transport.request(
+        "GET",
+        "/guilds/1/widget.png",
+        raw=True,
+        params={"style": "shield"},
+    )
+
+    assert body == b"\x89PNG\r\n\x1a\n"
+    assert (
+        session.calls[0]["url"]
+        == "https://discord.com/api/v10/guilds/1/widget.png"
+    )
+    assert session.calls[0]["params"] == {"style": "shield"}
+
+
 async def test_request_raises_structured_http_error():
     transport, _, _ = make_transport(
         [

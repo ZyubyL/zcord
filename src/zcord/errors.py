@@ -14,7 +14,7 @@ class HTTPError(ZcordError):
         status: int,
         method: str,
         path: str,
-        body: dict[str, Any] | list[Any] | str | None,
+        body: dict[str, Any] | list[Any] | str | bytes | None,
     ) -> None:
         self.status = status
         self.method = method

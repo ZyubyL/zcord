@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
     from zcord._file import File
 
-type Body = dict[str, Any] | list[Any] | str | None
+type Body = dict[str, Any] | list[Any] | str | bytes | None
 
 log = logging.getLogger(__name__)
 
@@ -131,6 +131,7 @@ class Transport:
         json: Any = MISSING,
         files: Mapping[str, File] | None = None,
         headers: Mapping[str, str] | None = None,
+        raw: bool = False,
         reason: str | None = None,
     ) -> Body:
         """Perform an HTTP request and return the parsed response body.
@@ -201,7 +202,11 @@ class Transport:
                         retry_after,
                     )
                     continue
-                body = await _read_body(resp)
+                body = (
+                    await resp.read()
+                    if (raw and resp.ok)
+                    else await _read_body(resp)
+                )
                 if resp.ok:
                     log.debug("%s %s: %d", method, path, resp.status)
                     return body
