@@ -482,6 +482,7 @@ class GuildWidget(Model):
     """Number of online members in this guild."""
 
     _transforms: ClassVar = {
+        "id": Snowflake,
         "channels": Channel,
         "members": User,
     }
