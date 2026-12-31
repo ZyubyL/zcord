@@ -134,6 +134,7 @@ __all__ = (
     "get_guild_member",
     "get_guild_member_permissions",
     "get_guild_preview",
+    "get_guild_prune_count",
     "get_guild_role",
     "get_guild_role_member_counts",
     "get_guild_role_permissions",
@@ -3385,3 +3386,40 @@ async def delete_guild_role(
         f"/guilds/{guild_id}/roles/{role_id}",
         reason=reason,
     )
+
+
+async def get_guild_prune_count(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    days: int | MISSING = MISSING,
+    include_roles: list[int | Snowflake] | MISSING = MISSING,
+) -> int:
+    """Get guild prune count.
+
+    Returns:
+        The number of members that would be removed in a prune operation.
+
+    Args:
+        days:
+            Number of days to count prune for (1-30). Defaults to 7.
+        include_roles:
+            List of role IDs to include.
+
+    Raises:
+        ValueError:
+            `days` must be between 1 and 30.
+    """
+    if days is not MISSING and not 1 <= days <= 30:
+        raise ValueError("'days' must be between 1 and 30")
+    roles: str | MISSING = MISSING
+    if include_roles is not MISSING:
+        roles = ",".join(str(r) for r in include_roles)
+
+    resp = await _request_dict(
+        transport,
+        "GET",
+        f"/guilds/{guild_id}/prune",
+        params=_json(days=days, include_roles=roles),
+    )
+    return int(resp["pruned"])

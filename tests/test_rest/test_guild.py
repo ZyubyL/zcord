@@ -17,6 +17,7 @@ from zcord.http.rest import (
     get_guild_member,
     get_guild_member_permissions,
     get_guild_preview,
+    get_guild_prune_count,
     get_guild_role,
     get_guild_role_member_counts,
     get_guild_role_permissions,
@@ -986,3 +987,32 @@ async def test_delete_guild_role() -> None:
         "/guilds/197038439483310086/roles/41771983423143936",
         {"reason": "cleanup"},
     )
+
+
+async def test_get_guild_prune_count() -> None:
+    transport = MockTransport({"pruned": 2})
+
+    count = await get_guild_prune_count(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        days=7,
+        include_roles=[123, 456],
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/prune",
+        {"params": {"days": 7, "include_roles": "123,456"}},
+    )
+    assert count == 2
+
+
+async def test_get_guild_prune_count_validates_days() -> None:
+    transport = MockTransport({"pruned": 0})
+
+    with pytest.raises(ValueError, match="days"):
+        await get_guild_prune_count(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            days=0,
+        )
