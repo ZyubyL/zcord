@@ -69,6 +69,7 @@ from zcord.models.guild import (
     GuildPreview,
     GuildWidget,
     GuildWidgetSettings,
+    IncidentsData,
     Integration,
     OnboardingPrompt,
     WelcomeScreen,
@@ -182,6 +183,7 @@ __all__ = (
     "modify_guild",
     "modify_guild_channel_positions",
     "modify_guild_emoji",
+    "modify_guild_incident_actions",
     "modify_guild_member",
     "modify_guild_onboarding",
     "modify_guild_role",
@@ -3747,4 +3749,31 @@ async def modify_guild_onboarding(
             mode=mode,
         ),
         reason=reason,
+    )
+
+
+async def modify_guild_incident_actions(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    invites_disabled_until: datetime | None | MISSING = MISSING,
+    dms_disabled_until: datetime | None | MISSING = MISSING,
+) -> IncidentsData:
+    """Modify the incident actions of the guild.
+
+    Args:
+        invites_disabled_until:
+            When invites will be enabled again.
+        dms_disabled_until:
+            When direct messages will be enabled again.
+    """
+    return await _model(
+        transport,
+        IncidentsData,
+        "PUT",
+        f"/guilds/{guild_id}/incident-actions",
+        json=_json(
+            invites_disabled_until=invites_disabled_until,
+            dms_disabled_until=dms_disabled_until,
+        ),
     )

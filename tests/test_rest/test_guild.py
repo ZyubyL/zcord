@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import pytest
 
 from zcord.bitfields import GuildMemberFlag, Permission
@@ -38,6 +40,7 @@ from zcord.http.rest import (
     modify_current_member,
     modify_guild,
     modify_guild_channel_positions,
+    modify_guild_incident_actions,
     modify_guild_member,
     modify_guild_onboarding,
     modify_guild_role,
@@ -1422,3 +1425,33 @@ async def test_modify_guild_onboarding():
     )
     assert result.enabled is True
     assert result.mode == OnboardingMode.ONBOARDING_ADVANCED
+
+
+async def test_modify_guild_incident_actions():
+    transport = MockTransport(
+        {
+            "invites_disabled_until": "2024-02-15T12:00:00+00:00",
+            "dms_disabled_until": None,
+        }
+    )
+    result = await modify_guild_incident_actions(
+        transport,  # ty: ignore[invalid-argument-type]
+        123,
+        invites_disabled_until=datetime.fromisoformat(
+            "2024-02-15T12:00:00+00:00"
+        ),
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/123/incident-actions",
+        {
+            "json": {
+                "invites_disabled_until": "2024-02-15T12:00:00+00:00",
+            }
+        },
+    )
+    assert result.invites_disabled_until == datetime.fromisoformat(
+        "2024-02-15T12:00:00+00:00"
+    )
+    assert result.dms_disabled_until is None
