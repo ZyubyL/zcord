@@ -64,6 +64,7 @@ from zcord.models.guild import (
     BulkBanResult,
     Guild,
     GuildMember,
+    GuildOnboarding,
     GuildPreview,
     GuildWidget,
     GuildWidgetSettings,
@@ -144,6 +145,7 @@ __all__ = (
     "get_guild_invites",
     "get_guild_member",
     "get_guild_member_permissions",
+    "get_guild_onboarding",
     "get_guild_preview",
     "get_guild_prune_count",
     "get_guild_role",
@@ -3689,4 +3691,16 @@ async def modify_guild_welcome_screen(
             description=description,
         ),
         reason=reason,
+    )
+
+
+async def get_guild_onboarding(
+    transport: Transport, guild_id: int | Snowflake
+) -> GuildOnboarding:
+    """Get the guild onboarding.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-onboarding
+    """
+    return await _model(
+        transport, GuildOnboarding, "GET", f"/guilds/{guild_id}/onboarding"
     )

@@ -20,6 +20,7 @@ from zcord.http.rest import (
     get_guild_invites,
     get_guild_member,
     get_guild_member_permissions,
+    get_guild_onboarding,
     get_guild_preview,
     get_guild_prune_count,
     get_guild_role,
@@ -1362,3 +1363,27 @@ async def test_modify_guild_welcome_screen() -> None:
     assert screen.welcome_channels[0].channel_id == Snowflake(
         697138785317814292
     )
+
+
+async def test_get_guild_onboarding():
+    onboarding = {
+        "guild_id": "960007075288915998",
+        "prompts": [],
+        "default_channel_ids": ["960007075288916001"],
+        "enabled": True,
+        "mode": 0,
+    }
+    transport = MockTransport(onboarding)
+    result = await get_guild_onboarding(
+        transport,  # ty: ignore[invalid-argument-type]
+        960007075288915998,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/960007075288915998/onboarding",
+        {},
+    )
+    assert result.guild_id == Snowflake(960007075288915998)
+    assert result.enabled is True
+    assert result.default_channel_ids == (Snowflake(960007075288916001),)
