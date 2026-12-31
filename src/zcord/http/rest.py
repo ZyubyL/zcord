@@ -66,6 +66,7 @@ from zcord.models.guild import (
     GuildPreview,
 )
 from zcord.models.invite import Invite
+from zcord.models.role import Role
 from zcord.models.user import User
 
 if TYPE_CHECKING:
@@ -131,6 +132,8 @@ __all__ = (
     "get_guild_member",
     "get_guild_member_permissions",
     "get_guild_preview",
+    "get_guild_role",
+    "get_guild_roles",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -3147,4 +3150,26 @@ async def bulk_guild_ban(
             user_ids=user_ids, delete_message_seconds=delete_message_seconds
         ),
         reason=reason,
+    )
+
+
+async def get_guild_roles(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[Role]:
+    """Get all roles in the guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-roles
+    """
+    return await _models(transport, Role, "GET", f"/guilds/{guild_id}/roles")
+
+
+async def get_guild_role(
+    transport: Transport, guild_id: int | Snowflake, role_id: int | Snowflake
+) -> Role:
+    """Get a specific role in the guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-role
+    """
+    return await _model(
+        transport, Role, "GET", f"/guilds/{guild_id}/roles/{role_id}"
     )

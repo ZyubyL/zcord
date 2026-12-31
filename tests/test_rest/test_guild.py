@@ -15,6 +15,8 @@ from zcord.http.rest import (
     get_guild_member,
     get_guild_member_permissions,
     get_guild_preview,
+    get_guild_role,
+    get_guild_roles,
     list_active_guild_threads,
     list_guild_members,
     modify_current_member,
@@ -775,3 +777,48 @@ async def test_bulk_guild_ban_validates() -> None:
             user_ids=[1],
             delete_message_seconds=700000,
         )
+
+ROLE_PAYLOAD = {
+    "id": "41771983423143936",
+    "name": "WE DEM BOYZZ!!!!!!",
+    "color": 3447003,
+    "hoist": True,
+    "icon": "cf3ced8600b777c9486c6d8d84fb4327",
+    "unicode_emoji": None,
+    "position": 1,
+    "permissions": "66321471",
+    "managed": False,
+    "mentionable": False,
+}
+
+
+async def test_get_guild_roles() -> None:
+    transport = MockTransport([ROLE_PAYLOAD])
+
+    roles = await get_guild_roles(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == ("GET", "/guilds/197038439483310086/roles", {})
+    assert len(roles) == 1
+    assert roles[0].id == Snowflake(41771983423143936)
+    assert roles[0].name == "WE DEM BOYZZ!!!!!!"
+
+
+async def test_get_guild_role() -> None:
+    transport = MockTransport(ROLE_PAYLOAD)
+
+    role = await get_guild_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        41771983423143936,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/roles/41771983423143936",
+        {},
+    )
+    assert role.id == Snowflake(41771983423143936)
+    assert role.hoist is True
