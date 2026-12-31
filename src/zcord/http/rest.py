@@ -108,6 +108,7 @@ __all__ = (
     "delete_channel",
     "delete_channel_permissions",
     "delete_guild_emoji",
+    "delete_guild_integration",
     "delete_guild_role",
     "delete_test_entitlement",
     "edit_channel_permissions",
@@ -3508,4 +3509,27 @@ async def get_guild_integrations(
     """
     return await _models(
         transport, Integration, "GET", f"/guilds/{guild_id}/integrations"
+    )
+
+
+async def delete_guild_integration(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    integration_id: int | Snowflake,
+    *,
+    reason: str | None = None,
+) -> None:
+    """Delete the attached integration for the guild.
+
+    https://docs.discord.com/developers/resources/guild#delete-guild-integration
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/integrations/{integration_id}",
+        reason=reason,
     )

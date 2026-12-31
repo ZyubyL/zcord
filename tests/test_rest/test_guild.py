@@ -10,6 +10,7 @@ from zcord.http.rest import (
     create_guild_ban,
     create_guild_channel,
     create_guild_role,
+    delete_guild_integration,
     delete_guild_role,
     get_guild,
     get_guild_ban,
@@ -1137,3 +1138,20 @@ async def test_get_guild_integrations() -> None:
     assert len(integrations) == 1
     assert integrations[0].id == Snowflake(123456789012345678)
     assert integrations[0].name == "Twitch"
+
+
+async def test_delete_guild_integration() -> None:
+    transport = MockTransport(None)
+
+    await delete_guild_integration(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        123456789012345678,
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/197038439483310086/integrations/123456789012345678",
+        {"reason": "cleanup"},
+    )
