@@ -27,6 +27,7 @@ from zcord.http.rest import (
     get_guild_role_permissions,
     get_guild_roles,
     get_guild_voice_regions,
+    get_guild_widget_settings,
     list_active_guild_threads,
     list_guild_members,
     modify_current_member,
@@ -1155,3 +1156,22 @@ async def test_delete_guild_integration() -> None:
         "/guilds/197038439483310086/integrations/123456789012345678",
         {"reason": "cleanup"},
     )
+
+
+async def test_get_guild_widget_settings() -> None:
+    transport = MockTransport(
+        {"enabled": False, "channel_id": "41771983423143937"}
+    )
+
+    settings = await get_guild_widget_settings(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/widget",
+        {},
+    )
+    assert settings.enabled is False
+    assert settings.channel_id == Snowflake(41771983423143937)

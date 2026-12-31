@@ -64,6 +64,7 @@ from zcord.models.guild import (
     Guild,
     GuildMember,
     GuildPreview,
+    GuildWidgetSettings,
     Integration,
 )
 from zcord.models.invite import Invite
@@ -146,6 +147,7 @@ __all__ = (
     "get_guild_role_permissions",
     "get_guild_roles",
     "get_guild_voice_regions",
+    "get_guild_widget_settings",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -3532,4 +3534,16 @@ async def delete_guild_integration(
         "DELETE",
         f"/guilds/{guild_id}/integrations/{integration_id}",
         reason=reason,
+    )
+
+
+async def get_guild_widget_settings(
+    transport: Transport, guild_id: int | Snowflake
+) -> GuildWidgetSettings:
+    """Get the guild's widget settings.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-widget-settings
+    """
+    return await _model(
+        transport, GuildWidgetSettings, "GET", f"/guilds/{guild_id}/widget"
     )
