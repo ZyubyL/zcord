@@ -64,6 +64,7 @@ from zcord.models.guild import (
     Guild,
     GuildMember,
     GuildPreview,
+    GuildWidget,
     GuildWidgetSettings,
     Integration,
 )
@@ -147,6 +148,7 @@ __all__ = (
     "get_guild_role_permissions",
     "get_guild_roles",
     "get_guild_voice_regions",
+    "get_guild_widget",
     "get_guild_widget_settings",
     "get_thread_member",
     "get_user",
@@ -3577,4 +3579,16 @@ async def modify_guild_widget(
         f"/guilds/{guild_id}/widget",
         json=_json(enabled=enabled, channel_id=channel_id),
         reason=reason,
+    )
+
+
+async def get_guild_widget(
+    transport: Transport, guild_id: int | Snowflake
+) -> GuildWidget:
+    """Get the guild's widget.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-widget
+    """
+    return await _model(
+        transport, GuildWidget, "GET", f"/guilds/{guild_id}/widget.json"
     )

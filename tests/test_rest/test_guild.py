@@ -27,6 +27,7 @@ from zcord.http.rest import (
     get_guild_role_permissions,
     get_guild_roles,
     get_guild_voice_regions,
+    get_guild_widget,
     get_guild_widget_settings,
     list_active_guild_threads,
     list_guild_members,
@@ -1201,3 +1202,30 @@ async def test_modify_guild_widget() -> None:
     )
     assert settings.enabled is False
     assert settings.channel_id == Snowflake(41771983423143937)
+
+
+async def test_get_guild_widget() -> None:
+    transport = MockTransport(
+        {
+            "id": "2909267986263572999",
+            "name": "Test Server",
+            "instant_invite": "https://discord.com/invite/discord-devs",
+            "channels": [],
+            "members": [],
+            "presence_count": 1,
+        }
+    )
+
+    widget = await get_guild_widget(
+        transport,  # ty: ignore[invalid-argument-type]
+        2909267986263572999,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/2909267986263572999/widget.json",
+        {},
+    )
+    assert widget.id == Snowflake(2909267986263572999)
+    assert widget.name == "Test Server"
+    assert widget.presence_count == 1
