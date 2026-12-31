@@ -3216,7 +3216,7 @@ async def create_guild_role(
     guild_id: int | Snowflake,
     *,
     name: str | MISSING = MISSING,
-    permissions: str | Permission | MISSING = MISSING,
+    permissions: int | Permission | MISSING = MISSING,
     colors: RoleColors | MISSING = MISSING,
     hoist: bool | MISSING = MISSING,
     icon: ImageData | None | MISSING = MISSING,
