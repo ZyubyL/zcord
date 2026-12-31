@@ -1610,7 +1610,7 @@ wheels = [
 
 [[package]]
 name = "zcord"
-version = "2026.0.8.dev0"
+version = "2027.0.8.dev0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },

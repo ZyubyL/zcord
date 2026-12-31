@@ -34,7 +34,7 @@ class VersionInfo(NamedTuple):
 
 
 version_info = VersionInfo(
-    year=2026,
+    year=2027,
     feat=0,
     patch=8,
     tag="dev",
