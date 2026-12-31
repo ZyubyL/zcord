@@ -26,6 +26,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    modify_guild_role,
     modify_guild_role_positions,
     remove_guild_ban,
     remove_guild_member,
@@ -874,7 +875,7 @@ async def test_create_guild_role() -> None:
         transport,  # ty: ignore[invalid-argument-type]
         197038439483310086,
         name="new role",
-        permissions="66321471",
+        permissions=66321471,
         hoist=True,
         mentionable=False,
         reason="setup",
@@ -886,7 +887,7 @@ async def test_create_guild_role() -> None:
         {
             "json": {
                 "name": "new role",
-                "permissions": "66321471",
+                "permissions": 66321471,
                 "hoist": True,
                 "mentionable": False,
             },
@@ -927,3 +928,43 @@ async def test_modify_guild_role_positions() -> None:
     )
     assert len(roles) == 1
     assert roles[0].id == Snowflake(41771983423143936)
+
+
+async def test_modify_guild_role() -> None:
+    transport = MockTransport(ROLE_PAYLOAD)
+
+    role = await modify_guild_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        41771983423143936,
+        name="new name",
+        hoist=False,
+        mentionable=True,
+        reason="rename",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/197038439483310086/roles/41771983423143936",
+        {
+            "json": {
+                "name": "new name",
+                "hoist": False,
+                "mentionable": True,
+            },
+            "reason": "rename",
+        },
+    )
+    assert role.id == Snowflake(41771983423143936)
+
+
+async def test_modify_guild_role_validates_name() -> None:
+    transport = MockTransport(ROLE_PAYLOAD)
+
+    with pytest.raises(ValueError, match="name"):
+        await modify_guild_role(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            2,
+            name="",
+        )

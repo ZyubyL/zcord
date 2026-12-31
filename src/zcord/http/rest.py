@@ -160,6 +160,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "modify_guild_role",
     "modify_guild_role_positions",
     "remove_guild_ban",
     "remove_guild_member",
@@ -3296,5 +3297,67 @@ async def modify_guild_role_positions(
         "PATCH",
         f"/guilds/{guild_id}/roles",
         json=[_json(id=p.id, position=p.position) for p in positions],
+        reason=reason,
+    )
+
+
+async def modify_guild_role(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    role_id: int | Snowflake,
+    *,
+    name: str | None | MISSING = MISSING,
+    permissions: int | Permission | None | MISSING = MISSING,
+    colors: RoleColors | None | MISSING = MISSING,
+    hoist: bool | None | MISSING = MISSING,
+    icon: ImageData | None | MISSING = MISSING,
+    unicode_emoji: str | None | MISSING = MISSING,
+    mentionable: bool | None | MISSING = MISSING,
+    reason: str | None = None,
+) -> Role:
+    """Modify a guild role.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-role
+
+    Args:
+        name:
+            Name of the role, max 100 characters.
+        permissions:
+            bitwise value of the enabled/disabled permissions.
+        colors:
+            The role's colors.
+        hoist:
+            Whether the role should be displayed separately in the sidebar.
+        icon:
+            The role's icon image (if the guild has the `ROLE_ICONS` feature).
+        unicode_emoji:
+            The role's unicode emoji as a standard emoji \
+            (if the guild has the `ROLE_ICONS` feature).
+        mentionable:
+            Whether the role should be mentionable.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            `name` must be between 1 and 100 characters.
+    """
+    if name is not MISSING and name is not None and not 0 < len(name) <= 100:
+        raise ValueError("'name' must be between 1 and 100 characters")
+
+    return await _model(
+        transport,
+        Role,
+        "PATCH",
+        f"/guilds/{guild_id}/roles/{role_id}",
+        json=_json(
+            name=name,
+            permissions=permissions,
+            colors=colors,
+            hoist=hoist,
+            icon=icon,
+            unicode_emoji=unicode_emoji,
+            mentionable=mentionable,
+        ),
         reason=reason,
     )
