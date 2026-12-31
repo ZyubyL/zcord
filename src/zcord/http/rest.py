@@ -25,6 +25,7 @@ from zcord.enums import (
     SortOrderType,
     VerificationLevel,
     VideoQualityMode,
+    WidgetStyle,
 )
 from zcord.missing import MISSING
 from zcord.models.application import (
@@ -150,6 +151,7 @@ __all__ = (
     "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_widget",
+    "get_guild_widget_image",
     "get_guild_widget_settings",
     "get_thread_member",
     "get_user",
@@ -3605,3 +3607,33 @@ async def get_guild_vanity_url(
     return await _model(
         transport, Invite, "GET", f"/guilds/{guild_id}/vanity-url"
     )
+
+
+async def get_guild_widget_image(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    style: WidgetStyle | MISSING = MISSING,
+) -> bytes:
+    """Get a PNG image for the guild's widget.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-widget-image
+
+    Args:
+        style:
+            style of the widget image returned. Defaults to `shield`.
+    """
+    body = await transport.request(
+        "GET",
+        f"/guilds/{guild_id}/widget.png",
+        params=_json(style=style),
+        raw=True,
+    )
+    if not isinstance(body, bytes):
+        raise errors.HTTPError(
+            status=200,
+            method="GET",
+            path=f"/guilds/{guild_id}/widget.png",
+            body=body,
+        )
+    return body

@@ -1,7 +1,7 @@
 import pytest
 
 from zcord.bitfields import GuildMemberFlag, Permission
-from zcord.enums import ChannelType
+from zcord.enums import ChannelType, WidgetStyle
 from zcord.http.rest import (
     add_guild_member,
     add_guild_member_role,
@@ -29,6 +29,7 @@ from zcord.http.rest import (
     get_guild_vanity_url,
     get_guild_voice_regions,
     get_guild_widget,
+    get_guild_widget_image,
     get_guild_widget_settings,
     list_active_guild_threads,
     list_guild_members,
@@ -1255,3 +1256,20 @@ async def test_get_guild_vanity_url() -> None:
         {},
     )
     assert invite.code == "discord-testers"
+
+
+async def test_get_guild_widget_image() -> None:
+    transport = MockTransport(b"\x89PNG\r\n\x1a\n")
+
+    image = await get_guild_widget_image(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        style=WidgetStyle.SHIELD,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/widget.png",
+        {"params": {"style": "shield"}, "raw": True},
+    )
+    assert image == b"\x89PNG\r\n\x1a\n"
