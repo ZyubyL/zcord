@@ -145,7 +145,7 @@ __all__ = [
     "AutoModerationRule",
     "AvatarDecorationData",
     "Ban",
-    'BulkBanResult',
+    "BulkBanResult",
     "Channel",
     "ChannelMention",
     "ChannelPosition",

@@ -8,6 +8,7 @@ from zcord.http.rest import (
     bulk_guild_ban,
     create_guild_ban,
     create_guild_channel,
+    create_guild_role,
     get_guild,
     get_guild_ban,
     get_guild_bans,
@@ -734,6 +735,7 @@ async def test_remove_guild_ban() -> None:
         {"reason": "appeal"},
     )
 
+
 async def test_bulk_guild_ban() -> None:
     transport = MockTransport(
         {"banned_users": ["80351110224678912"], "failed_users": []}
@@ -779,6 +781,7 @@ async def test_bulk_guild_ban_validates() -> None:
             user_ids=[1],
             delete_message_seconds=700000,
         )
+
 
 ROLE_PAYLOAD = {
     "id": "41771983423143936",
@@ -844,9 +847,7 @@ async def test_get_guild_role_permissions() -> None:
 
 
 async def test_get_guild_role_member_counts() -> None:
-    transport = MockTransport(
-        {"41771983423143936": 10, "41771983423143937": 3}
-    )
+    transport = MockTransport({"41771983423143936": 10, "41771983423143937": 3})
 
     counts = await get_guild_role_member_counts(
         transport,  # ty: ignore[invalid-argument-type]
@@ -862,3 +863,43 @@ async def test_get_guild_role_member_counts() -> None:
         Snowflake(41771983423143936): 10,
         Snowflake(41771983423143937): 3,
     }
+
+
+async def test_create_guild_role() -> None:
+    transport = MockTransport(ROLE_PAYLOAD)
+
+    role = await create_guild_role(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        name="new role",
+        permissions="66321471",
+        hoist=True,
+        mentionable=False,
+        reason="setup",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/guilds/197038439483310086/roles",
+        {
+            "json": {
+                "name": "new role",
+                "permissions": "66321471",
+                "hoist": True,
+                "mentionable": False,
+            },
+            "reason": "setup",
+        },
+    )
+    assert role.id == Snowflake(41771983423143936)
+
+
+async def test_create_guild_role_validates_name() -> None:
+    transport = MockTransport(ROLE_PAYLOAD)
+
+    with pytest.raises(ValueError, match="name"):
+        await create_guild_role(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            name="",
+        )

@@ -66,7 +66,7 @@ from zcord.models.guild import (
     GuildPreview,
 )
 from zcord.models.invite import Invite
-from zcord.models.role import Role
+from zcord.models.role import Role, RoleColors
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -97,6 +97,7 @@ __all__ = (
     "create_guild_ban",
     "create_guild_channel",
     "create_guild_emoji",
+    "create_guild_role",
     "create_test_entitlement",
     "delete_application_emoji",
     "delete_application_identity",
@@ -3207,3 +3208,66 @@ async def get_guild_role_member_counts(
     )
     # NOTE: Discord returns dict[str, int]
     return {Snowflake(k): v for k, v in resp.items()}
+
+
+async def create_guild_role(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str | MISSING = MISSING,
+    permissions: str | Permission | MISSING = MISSING,
+    colors: RoleColors | MISSING = MISSING,
+    hoist: bool | MISSING = MISSING,
+    icon: ImageData | None | MISSING = MISSING,
+    unicode_emoji: str | None | MISSING = MISSING,
+    mentionable: bool | MISSING = MISSING,
+    reason: str | None = None,
+) -> Role:
+    """Create a new role for the guild.
+
+    https://docs.discord.com/developers/resources/guild#create-guild-role
+
+    Args:
+        name:
+            Name of the role, max 100 characters. Defaults to "new role".
+        permissions:
+            Bitwise value of the enabled/disabled permissions. \
+            Defaults to `@everyone` permissions in guild.
+        colors:
+            The role's colors. Defaults to 0, None, None.
+        hoist:
+            Whether the role should be displayed separately in the sidebar. \
+            Defaults to False.
+        icon:
+            The role's icon image (if the guild has the `ROLE_ICONS` feature).
+        unicode_emoji:
+            The role's unicode emoji as a standard emoji \
+            (if the guild has the `ROLE_ICONS` feature).
+        mentionable:
+            Whether the role should be mentionable. Defaults to False.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            `name` must be between 1 and 100 characters.
+    """
+    if name is not MISSING and not 0 < len(name) <= 100:
+        raise ValueError("'name' must be between 1 and 100 characters")
+
+    return await _model(
+        transport,
+        Role,
+        "POST",
+        f"/guilds/{guild_id}/roles",
+        json=_json(
+            name=name,
+            permissions=permissions,
+            colors=colors,
+            hoist=hoist,
+            icon=icon,
+            unicode_emoji=unicode_emoji,
+            mentionable=mentionable,
+        ),
+        reason=reason,
+    )
