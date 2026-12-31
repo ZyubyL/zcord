@@ -1,7 +1,7 @@
 import pytest
 
 from zcord.bitfields import GuildMemberFlag, Permission
-from zcord.enums import ChannelType, WidgetStyle
+from zcord.enums import ChannelType, OnboardingMode, WidgetStyle
 from zcord.http.rest import (
     add_guild_member,
     add_guild_member_role,
@@ -39,6 +39,7 @@ from zcord.http.rest import (
     modify_guild,
     modify_guild_channel_positions,
     modify_guild_member,
+    modify_guild_onboarding,
     modify_guild_role,
     modify_guild_role_positions,
     modify_guild_welcome_screen,
@@ -1387,3 +1388,37 @@ async def test_get_guild_onboarding():
     assert result.guild_id == Snowflake(960007075288915998)
     assert result.enabled is True
     assert result.default_channel_ids == (Snowflake(960007075288916001),)
+
+
+async def test_modify_guild_onboarding():
+    onboarding = {
+        "guild_id": "960007075288915998",
+        "prompts": [],
+        "default_channel_ids": ["960007075288916001"],
+        "enabled": True,
+        "mode": 1,
+    }
+    transport = MockTransport(onboarding)
+    result = await modify_guild_onboarding(
+        transport,  # ty: ignore[invalid-argument-type]
+        960007075288915998,
+        enabled=True,
+        mode=OnboardingMode.ONBOARDING_ADVANCED,
+        default_channel_ids=[960007075288916001],
+        reason="setup",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/960007075288915998/onboarding",
+        {
+            "json": {
+                "default_channel_ids": [960007075288916001],
+                "enabled": True,
+                "mode": 1,
+            },
+            "reason": "setup",
+        },
+    )
+    assert result.enabled is True
+    assert result.mode == OnboardingMode.ONBOARDING_ADVANCED

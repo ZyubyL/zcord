@@ -21,6 +21,7 @@ from zcord.enums import (
     ForumLayoutType,
     InviteTargetType,
     Locale,
+    OnboardingMode,
     OverwriteType,
     SortOrderType,
     VerificationLevel,
@@ -69,6 +70,7 @@ from zcord.models.guild import (
     GuildWidget,
     GuildWidgetSettings,
     Integration,
+    OnboardingPrompt,
     WelcomeScreen,
     WelcomeScreenChannel,
 )
@@ -181,6 +183,7 @@ __all__ = (
     "modify_guild_channel_positions",
     "modify_guild_emoji",
     "modify_guild_member",
+    "modify_guild_onboarding",
     "modify_guild_role",
     "modify_guild_role_positions",
     "modify_guild_welcome_screen",
@@ -3703,4 +3706,45 @@ async def get_guild_onboarding(
     """
     return await _model(
         transport, GuildOnboarding, "GET", f"/guilds/{guild_id}/onboarding"
+    )
+
+
+async def modify_guild_onboarding(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    prompts: list[OnboardingPrompt] | MISSING = MISSING,
+    default_channel_ids: list[int | Snowflake] | MISSING = MISSING,
+    enabled: bool | MISSING = MISSING,
+    mode: OnboardingMode | MISSING = MISSING,
+    reason: str | None = None,
+) -> GuildOnboarding:
+    """Modify the onboarding configuration of the guild.
+
+    https://docs.discord.com/developers/resources/guild#modify-guild-onboarding
+
+    Args:
+        prompts:
+            Prompts shown during onboarding and in customize community.
+        default_channel_ids:
+            Channel IDs that members get opted into automatically.
+        enabled:
+            Whether onboarding is enabled in the guild.
+        mode:
+            Current mode of onboarding.
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport,
+        GuildOnboarding,
+        "PUT",
+        f"/guilds/{guild_id}/onboarding",
+        json=_json(
+            prompts=prompts,
+            default_channel_ids=default_channel_ids,
+            enabled=enabled,
+            mode=mode,
+        ),
+        reason=reason,
     )
