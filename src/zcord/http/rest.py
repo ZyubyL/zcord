@@ -68,6 +68,7 @@ from zcord.models.guild import (
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
+from zcord.models.voice import VoiceRegion
 from zcord.snowflake import Snowflake
 
 if TYPE_CHECKING:
@@ -140,6 +141,7 @@ __all__ = (
     "get_guild_role_member_counts",
     "get_guild_role_permissions",
     "get_guild_roles",
+    "get_guild_voice_regions",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -3468,3 +3470,15 @@ async def begin_guild_prune(
         reason=reason,
     )
     return resp.get("pruned")
+
+
+async def get_guild_voice_regions(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[VoiceRegion]:
+    """Get all voice regions for the guild.
+
+    https://docs.discord.com/developers/resources/guild#get-guild-voice-regions
+    """
+    return await _models(
+        transport, VoiceRegion, "GET", f"/guilds/{guild_id}/regions"
+    )

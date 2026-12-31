@@ -23,6 +23,7 @@ from zcord.http.rest import (
     get_guild_role_member_counts,
     get_guild_role_permissions,
     get_guild_roles,
+    get_guild_voice_regions,
     list_active_guild_threads,
     list_guild_members,
     modify_current_member,
@@ -1055,3 +1056,31 @@ async def test_begin_guild_prune_validates_days() -> None:
             1,
             days=0,
         )
+
+
+async def test_get_guild_voice_regions() -> None:
+    transport = MockTransport(
+        [
+            {
+                "id": "us-west",
+                "name": "US West",
+                "optimal": True,
+                "deprecated": False,
+                "custom": False,
+            }
+        ]
+    )
+
+    regions = await get_guild_voice_regions(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/197038439483310086/regions",
+        {},
+    )
+    assert len(regions) == 1
+    assert regions[0].id == "us-west"
+    assert regions[0].optimal is True
