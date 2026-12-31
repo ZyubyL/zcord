@@ -5,6 +5,7 @@ from zcord.enums import ChannelType
 from zcord.http.rest import (
     add_guild_member,
     add_guild_member_role,
+    begin_guild_prune,
     bulk_guild_ban,
     create_guild_ban,
     create_guild_channel,
@@ -1012,6 +1013,44 @@ async def test_get_guild_prune_count_validates_days() -> None:
 
     with pytest.raises(ValueError, match="days"):
         await get_guild_prune_count(
+            transport,  # ty: ignore[invalid-argument-type]
+            1,
+            days=0,
+        )
+
+
+async def test_begin_guild_prune() -> None:
+    transport = MockTransport({"pruned": 2})
+
+    pruned = await begin_guild_prune(
+        transport,  # ty: ignore[invalid-argument-type]
+        197038439483310086,
+        days=7,
+        compute_prune_count=True,
+        include_roles=[123, 456],
+        reason="cleanup",
+    )
+
+    assert transport.last == (
+        "POST",
+        "/guilds/197038439483310086/prune",
+        {
+            "json": {
+                "days": 7,
+                "compute_prune_count": True,
+                "include_roles": [123, 456],
+            },
+            "reason": "cleanup",
+        },
+    )
+    assert pruned == 2
+
+
+async def test_begin_guild_prune_validates_days() -> None:
+    transport = MockTransport({"pruned": 0})
+
+    with pytest.raises(ValueError, match="days"):
+        await begin_guild_prune(
             transport,  # ty: ignore[invalid-argument-type]
             1,
             days=0,

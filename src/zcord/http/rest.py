@@ -89,6 +89,7 @@ if TYPE_CHECKING:
 __all__ = (
     "add_guild_member",
     "add_guild_member_role",
+    "begin_guild_prune",
     "bulk_guild_ban",
     "consume_an_entitlement",
     "create_application_emoji",
@@ -3423,3 +3424,47 @@ async def get_guild_prune_count(
         params=_json(days=days, include_roles=roles),
     )
     return int(resp["pruned"])
+
+
+async def begin_guild_prune(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    days: int | MISSING = MISSING,
+    compute_prune_count: bool | MISSING = MISSING,
+    include_roles: list[int | Snowflake] | MISSING = MISSING,
+    reason: str | None = None,
+) -> int | None:
+    """Begin a prune operation.
+
+    Returns:
+        Number of pruned members if `compute_prune_count` is [`True`][].
+
+    Args:
+        days:
+            Number of days to prune (1-30). Defaults to 7.
+        compute_prune_count:
+            Whether prune result is returned, discouraged for large guilds. \
+            Defaults to [`True`][].
+        include_roles:
+            Role(s) to include.
+
+    Raises:
+        ValueError:
+            `days` must be between 1 and 30.
+    """
+    if days is not MISSING and not 1 <= days <= 30:
+        raise ValueError("'days' must be between 1 and 30")
+
+    resp = await _request_dict(
+        transport,
+        "POST",
+        f"/guilds/{guild_id}/prune",
+        json=_json(
+            days=days,
+            compute_prune_count=compute_prune_count,
+            include_roles=include_roles,
+        ),
+        reason=reason,
+    )
+    return resp.get("pruned")
