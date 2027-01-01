@@ -18,7 +18,7 @@ AI assistance must be disclosed in the pull request.
 
 The agents must follow `AGENTS.md` and this `CONTRIBUTING.md` guidance.
 
-The skill [`ponytail`](https://raw.githubusercontent.com/DietrichGebert/ponytail/refs/heads/main/.openclaw/skills/ponytail/SKILL.md) can be helpful for making minimal changes.
+The ponytail skills in `.agents/skills` may help the agents in making minimal changes.
 
 ## Getting started
 
