@@ -19,6 +19,8 @@ from zcord.enums import (
     EntitlementOwnerType,
     ExplicitContentFilterLevel,
     ForumLayoutType,
+    GuildScheduledEventEntityType,
+    GuildScheduledEventPrivacyLevel,
     InviteTargetType,
     Locale,
     OnboardingMode,
@@ -75,7 +77,11 @@ from zcord.models.guild import (
     WelcomeScreen,
     WelcomeScreenChannel,
 )
-from zcord.models.guild_scheduled_event import GuildScheduledEvent
+from zcord.models.guild_scheduled_event import (
+    GuildScheduledEvent,
+    GuildScheduledEventEntityMetadata,
+    GuildScheduledEventRecurrenceRule,
+)
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
@@ -3776,4 +3782,85 @@ async def list_scheduled_events_for_guild(
         "GET",
         f"/guilds/{guild_id}/scheduled-events",
         params=_json(with_user_count=with_user_count),
+    )
+
+
+async def create_guild_scheduled_event(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    channel_id: Snowflake | MISSING = MISSING,
+    entity_metadata: GuildScheduledEventEntityMetadata | MISSING = MISSING,
+    name: str,
+    privacy_level: GuildScheduledEventPrivacyLevel,
+    scheduled_start_time: datetime,
+    scheduled_end_time: datetime | MISSING = MISSING,
+    description: str | MISSING = MISSING,
+    entity_type: GuildScheduledEventEntityType,
+    image: ImageData | MISSING = MISSING,
+    recurrence_rule: GuildScheduledEventRecurrenceRule | MISSING = MISSING,
+    reason: str | None = None,
+) -> GuildScheduledEvent:
+    """Create a new scheduled event for the guild.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#create-guild-scheduled-event
+
+    Args:
+        channel_id:
+            The channel ID of the scheduled event.
+        entity_metadata:
+            The entity metadata of the scheduled event.
+        name:
+            The name of the scheduled event.
+        privacy_level:
+            The privacy level of the scheduled event.
+        scheduled_start_time:
+            The time to schedule the scheduled event.
+        scheduled_end_time:
+            The time when the scheduled event is scheduled to end.
+        description:
+            The description of the scheduled event.
+        entity_type:
+            The entity type of the scheduled event.
+        image:
+            The cover image of the scheduled event.
+        recurrence_rule:
+            The definition for how often this event should recur.
+        reason:
+            Audit log reason for this action.
+
+    Raises:
+        ValueError:
+            `entity_metadata` and `scheduled_end_time` are required when \
+            `entity_type` is `EXTERNAL`.
+    """
+    if entity_type == GuildScheduledEventEntityType.EXTERNAL:
+        if entity_metadata is MISSING:
+            raise ValueError(
+                "'entity_metadata' is required when 'entity_type' is 'EXTERNAL'"
+            )
+        if scheduled_end_time is MISSING:
+            raise ValueError(
+                "'scheduled_end_time' is required when 'entity_type' is "
+                "'EXTERNAL'"
+            )
+
+    return await _model(
+        transport,
+        GuildScheduledEvent,
+        "POST",
+        f"/guilds/{guild_id}/scheduled-events",
+        json=_json(
+            channel_id=channel_id,
+            entity_metadata=entity_metadata,
+            name=name,
+            privacy_level=privacy_level,
+            scheduled_start_time=scheduled_start_time,
+            scheduled_end_time=scheduled_end_time,
+            description=description,
+            entity_type=entity_type,
+            image=image,
+            recurrence_rule=recurrence_rule,
+        ),
+        reason=reason,
     )
