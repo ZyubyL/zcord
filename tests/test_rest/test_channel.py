@@ -613,7 +613,7 @@ async def test_list_thread_members() -> None:
 async def test_list_thread_members_limit_validation() -> None:
     transport = MockTransport([])
 
-    with pytest.raises(ValueError, match="'limit' must be between 1-100"):
+    with pytest.raises(ValueError, match="'limit'"):
         await list_thread_members(
             transport,  # ty: ignore[invalid-argument-type]
             41771983423143937,

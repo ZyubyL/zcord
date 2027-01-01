@@ -251,6 +251,31 @@ async def _models[T: Model](
     ]
 
 
+def _check_range(
+    name: str, value: int | None | MISSING, *, low: int, high: int
+) -> None:
+    """Inclusive range checker."""
+    if value is not None and value is not MISSING and not low <= value <= high:
+        raise ValueError(
+            f"'{name}' must be between {low} and {high} (got {value})"
+        )
+
+
+def _check_str_len(
+    name: str, value: str | None | MISSING, *, low: int, high: int
+) -> None:
+    """Inclusive range checker for str."""
+    if (
+        value is not None
+        and value is not MISSING
+        and not low <= len(value) <= high
+    ):
+        raise ValueError(
+            f"'{name}' length must be between {low} and {high} "
+            f"(got {len(value)})"
+        )
+
+
 async def get_current_bot_application_information(
     transport: Transport,
 ) -> Application:
@@ -604,8 +629,7 @@ async def get_guild_audit_log(
     if before is not MISSING and after is not MISSING and before < after:
         raise ValueError("'before' must be older than 'after'.")
 
-    if limit is not MISSING and not 1 <= limit <= 100:
-        raise ValueError("'limit' must be between 1 and 100.")
+    _check_range("limit", limit, low=1, high=100)
 
     return await _model(
         transport,
@@ -923,8 +947,7 @@ async def modify_channel(
             If `name`, `rate_limit_per_user`, `flags`, or message content
             is invalid.
     """
-    if name is not MISSING and not 1 <= len(name) <= 100:
-        raise ValueError("'name' length must be in between 1-100")
+    _check_str_len("name", name, low=1, high=100)
 
     if channel_type == ChannelType.GUILD_TEXT and type not in (
         MISSING,
@@ -1497,20 +1520,12 @@ async def start_thread_from_message(
             Reason for the action.
 
     Raises:
-        - `name` must be in between 1-100 characters.
-        - `rate_limit_per_user` must be between 0-21600.
+        ValueError:
+            - `name` length must be between 1 and 100.
+            - `rate_limit_per_user` must be between 0 and 21600.
     """
-    if not 1 <= len(name) <= 100:
-        raise ValueError(
-            "'name' cannot be empty or longer than 100 characters."
-        )
-
-    if (
-        rate_limit_per_user is not None
-        and rate_limit_per_user is not MISSING
-        and not 0 <= rate_limit_per_user <= 21600
-    ):
-        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+    _check_str_len("name", name, low=1, high=100)
+    _check_range("rate_limit_per_user", rate_limit_per_user, low=0, high=21600)
 
     return await _model(
         transport,
@@ -1558,20 +1573,12 @@ async def start_thread_without_message(
             before sending another message (0-21600).
 
     Raises:
-        - `name` must be in between 1-100 characters.
-        - `rate_limit_per_user` must be between 0-21600.
+        ValueError:
+            - `name` length must be between 1 and 100.
+            - `rate_limit_per_user` must be between 0 and 21600.
     """
-    if not 1 <= len(name) <= 100:
-        raise ValueError(
-            "'name' cannot be empty or longer than 100 characters."
-        )
-
-    if (
-        rate_limit_per_user is not None
-        and rate_limit_per_user is not MISSING
-        and not 0 <= rate_limit_per_user <= 21600
-    ):
-        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+    _check_str_len("name", name, low=1, high=100)
+    _check_range("rate_limit_per_user", rate_limit_per_user, low=0, high=21600)
 
     return await _model(
         transport,
@@ -1641,21 +1648,16 @@ async def start_thread_in_forum_or_media_channel(
             Audit log reason for this action.
 
     Raises:
-        - `name` must be in between 1-100 characters.
-        - `rate_limit_per_user` must be between 0-21600.
-        - `flags` can only include `SUPPRESS_EMBEDS`, \
-        `SUPPRESS_NOTIFICATIONS`, and `IS_COMPONENTS_V2`
-        - message must include at least one of 'content', 'embeds', \
-        'sticker_ids', 'components', or 'files'
+        ValueError:
+            - `name` length must be between 1 and 100.
+            - `rate_limit_per_user` must be between 0 and 21600.
+            - `flags` can only include `SUPPRESS_EMBEDS`, \
+            `SUPPRESS_NOTIFICATIONS`, and `IS_COMPONENTS_V2`
+            - message must include at least one of 'content', 'embeds', \
+            'sticker_ids', 'components', or 'files'
     """
-    if not 1 <= len(name) <= 100:
-        raise ValueError("'name' length must be in between 1-100")
-
-    if (
-        rate_limit_per_user is not MISSING
-        and not 0 <= rate_limit_per_user <= 21600
-    ):
-        raise ValueError("'rate_limit_per_user' must be between 0-21600")
+    _check_str_len("name", name, low=1, high=100)
+    _check_range("rate_limit_per_user", rate_limit_per_user, low=0, high=21600)
 
     allowed_flags = (
         MessageFlag.SUPPRESS_EMBEDS
@@ -1799,10 +1801,10 @@ async def list_thread_members(
             Max number of thread members to return (1-100). Defaults to 100.
 
     Raises:
-        ValueError: If `limit` is not between 1 and 100.
+        ValueError:
+            `limit` must be between 1 and 100.
     """
-    if limit is not MISSING and not 1 <= limit <= 100:
-        raise ValueError("'limit' must be between 1-100")
+    _check_range("limit", limit, low=1, high=100)
 
     return await _models(
         transport,
@@ -1949,10 +1951,9 @@ async def create_guild_emoji(
 
     Raises:
         ValueError:
-            `name` must be in between 2-32 characters.
+            `name` length must be between 2 and 32 characters.
     """
-    if name is not MISSING and not 2 <= len(name) <= 32:
-        raise ValueError("'name' must be in between 2-32 characters")
+    _check_str_len("name", name, low=2, high=32)
 
     return await _model(
         transport,
@@ -1987,14 +1988,13 @@ async def modify_guild_emoji(
 
     Raises:
         ValueError:
-            - `name` must be in between 2-32 characters.
+            - `name` length must be between 2 and 32 characters.
             - Either `name` or `roles` must be specified.
     """
     if name is MISSING and roles is MISSING:
         raise ValueError("either 'name' or 'roles' must be specified")
 
-    if name is not MISSING and not 2 <= len(name) <= 32:
-        raise ValueError("'name' must be in between 2-32 characters")
+    _check_str_len("name", name, low=2, high=32)
 
     return await _model(
         transport,
@@ -2078,10 +2078,9 @@ async def create_application_emoji(
 
     Raises:
         ValueError:
-            `name` must be in between 2-32 characters.
+            `name` length must be between 2 and 32.
     """
-    if name is not MISSING and not 2 <= len(name) <= 32:
-        raise ValueError("'name' must be in between 2-32 characters")
+    _check_str_len("name", name, low=2, high=32)
 
     return await _model(
         transport,
@@ -2109,10 +2108,9 @@ async def modify_application_emoji(
 
     Raises:
         ValueError:
-            `name` must be in between 2-32 characters.
+            `name` length must be between 2 and 32.
     """
-    if name is not MISSING and not 2 <= len(name) <= 32:
-        raise ValueError("'name' must be in between 2-32 characters")
+    _check_str_len("name", name, low=2, high=32)
 
     return await _model(
         transport,
@@ -2178,10 +2176,9 @@ async def list_entitlements(
 
     Raises:
         ValueError:
-            `limit` needs to be in between 1-100.
+            `limit` must be between 1 and 100.
     """
-    if limit is not MISSING and not 1 <= limit <= 100:
-        raise ValueError("'limit' needs to be in between 1-100.")
+    _check_range("limit", limit, low=1, high=100)
 
     parsed_sku_ids: str | MISSING = MISSING
     if sku_ids is not MISSING:
@@ -2549,13 +2546,12 @@ async def create_guild_channel(
 
     Raises:
         ValueError:
-            - `name` must be in between 1-100 characters.
-            - `topic` must be in between 0-1024 characters
+            - `name` length must be between 1 and 100.
+            - `topic` length must be between 0 and 1024.
             - `bitrate` must be at least 8000.
-            - `rate_limit_per_user` must be in between 0-21600.
+            - `rate_limit_per_user` must be between 0 and 21600.
     """
-    if not 1 <= len(name) <= 100:
-        raise ValueError("'name' must be in between 1-100 characters.")
+    _check_str_len("name", name, low=1, high=100)
 
     allowed: tuple[str, ...] = (
         "name",
@@ -2611,13 +2607,8 @@ async def create_guild_channel(
                     "default_forum_layout",
                 )
 
-    if (
-        "topic" in allowed
-        and topic is not None
-        and topic is not MISSING
-        and not 0 <= len(topic) <= 1024
-    ):
-        raise ValueError("'topic' must be in between 0-1024 characters")
+    if "topic" in allowed:
+        _check_str_len("topic", topic, low=0, high=1024)
 
     if (
         "bitrate" in allowed
@@ -2627,13 +2618,10 @@ async def create_guild_channel(
     ):
         raise ValueError("'bitrate' must be at least 8000")
 
-    if (
-        "rate_limit_per_user" in allowed
-        and rate_limit_per_user is not None
-        and rate_limit_per_user is not MISSING
-        and not 0 <= rate_limit_per_user <= 21600
-    ):
-        raise ValueError("'rate_limit_per_user' must be in between 0-21600")
+    if "rate_limit_per_user" in allowed:
+        _check_range(
+            "rate_limit_per_user", rate_limit_per_user, low=0, high=21600
+        )
 
     payload = {
         "name": name,
@@ -2746,10 +2734,10 @@ async def list_guild_members(
 
     Raises:
         ValueError:
-            `limit` needs to be in between 1 and 1000.
+            `limit` must be between 1 and 1000.
     """
-    if limit is not MISSING and not 1 <= limit <= 1000:
-        raise ValueError("'limit' needs to be in between 1 and 1000")
+    _check_range("limit", limit, low=1, high=1000)
+
     return await _models(
         transport,
         GuildMember,
@@ -2779,10 +2767,9 @@ async def search_guild_members(
 
     Raises:
         ValueError:
-            `limit` needs to be in between 1 and 1000.
+            `limit` must be between 1 and 1000.
     """
-    if limit is not MISSING and not 1 <= limit <= 1000:
-        raise ValueError("'limit' needs to be in between 1 and 1000")
+    _check_range("limit", limit, low=1, high=1000)
 
     return await _models(
         transport,
@@ -3084,8 +3071,8 @@ async def create_guild_ban(
 
     Raises:
         ValueError:
-            - `delete_message_days` must be in between 0 and 7.
-            - `delete_message_seconds` must be in between 0 and 604800.
+            - `delete_message_days` must be between 0 and 7.
+            - `delete_message_seconds` must be between 0 and 604800.
     """
     if delete_message_days is not MISSING:
         warnings.warn(
@@ -3093,16 +3080,11 @@ async def create_guild_ban(
             "please use 'delete_message_seconds'",
             stacklevel=2,
         )
-        if not 0 <= delete_message_days <= 7:
-            raise ValueError("'delete_message_days' must be in between 0 and 7")
+        _check_range("delete_message_days", delete_message_days, low=0, high=7)
 
-    if (
-        delete_message_seconds is not MISSING
-        and not 0 <= delete_message_seconds <= 604800
-    ):
-        raise ValueError(
-            "'delete_message_seconds' must be in between 0 and 604800"
-        )
+    _check_range(
+        "delete_message_seconds", delete_message_seconds, low=0, high=604800
+    )
 
     await _request(
         transport,
@@ -3161,18 +3143,14 @@ async def bulk_guild_ban(
     Raises:
         ValueError:
             - Cannot ban more than 200 users.
-            - `delete_message_seconds` must be in between 0 and 604800.
+            - `delete_message_seconds` must be between 0 and 604800.
     """
     if len(user_ids) > 200:
         raise ValueError("Cannot ban more than 200 users.")
 
-    if (
-        delete_message_seconds is not MISSING
-        and not 0 <= delete_message_seconds <= 604800
-    ):
-        raise ValueError(
-            "'delete_message_seconds' must be in between 0 and 604800"
-        )
+    _check_range(
+        "delete_message_seconds", delete_message_seconds, low=0, high=604800
+    )
 
     return await _model(
         transport,
@@ -3280,10 +3258,9 @@ async def create_guild_role(
 
     Raises:
         ValueError:
-            `name` must be between 1 and 100 characters.
+            `name` length must be between 1 and 100.
     """
-    if name is not MISSING and not 0 < len(name) <= 100:
-        raise ValueError("'name' must be between 1 and 100 characters")
+    _check_str_len("name", name, low=1, high=100)
 
     return await _model(
         transport,
@@ -3368,10 +3345,9 @@ async def modify_guild_role(
 
     Raises:
         ValueError:
-            `name` must be between 1 and 100 characters.
+            `name` length must be between 1 and 100.
     """
-    if name is not MISSING and name is not None and not 0 < len(name) <= 100:
-        raise ValueError("'name' must be between 1 and 100 characters")
+    _check_str_len("name", name, low=1, high=100)
 
     return await _model(
         transport,
@@ -3436,8 +3412,8 @@ async def get_guild_prune_count(
         ValueError:
             `days` must be between 1 and 30.
     """
-    if days is not MISSING and not 1 <= days <= 30:
-        raise ValueError("'days' must be between 1 and 30")
+    _check_range("days", days, low=1, high=30)
+
     roles: str | MISSING = MISSING
     if include_roles is not MISSING:
         roles = ",".join(str(r) for r in include_roles)
@@ -3478,8 +3454,7 @@ async def begin_guild_prune(
         ValueError:
             `days` must be between 1 and 30.
     """
-    if days is not MISSING and not 1 <= days <= 30:
-        raise ValueError("'days' must be between 1 and 30")
+    _check_range("days", days, low=1, high=30)
 
     resp = await _request_dict(
         transport,
