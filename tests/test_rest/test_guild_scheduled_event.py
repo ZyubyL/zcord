@@ -9,6 +9,7 @@ from zcord.enums import (
 )
 from zcord.http.rest import (
     create_guild_scheduled_event,
+    delete_guild_scheduled_event,
     get_guild_scheduled_event,
     list_scheduled_events_for_guild,
     modify_guild_scheduled_event,
@@ -235,4 +236,20 @@ async def test_modify_guild_scheduled_event_external_forces_channel_none() -> (
             },
             "reason": None,
         },
+    )
+
+
+async def test_delete_guild_scheduled_event() -> None:
+    transport = MockTransport(None)
+
+    await delete_guild_scheduled_event(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/2/scheduled-events/1",
+        {},
     )

@@ -128,6 +128,7 @@ __all__ = (
     "delete_guild_emoji",
     "delete_guild_integration",
     "delete_guild_role",
+    "delete_guild_scheduled_event",
     "delete_test_entitlement",
     "edit_channel_permissions",
     "edit_current_application",
@@ -3973,4 +3974,20 @@ async def modify_guild_scheduled_event(
             recurrence_rule=recurrence_rule,
         ),
         reason=reason,
+    )
+
+
+async def delete_guild_scheduled_event(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    guild_scheduled_event_id: int | Snowflake,
+) -> None:
+    """Delete a guild scheduled event.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#delete-guild-scheduled-event
+    """
+    await _request(
+        transport,
+        "DELETE",
+        f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
     )
