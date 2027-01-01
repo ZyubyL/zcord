@@ -75,6 +75,7 @@ from zcord.models.guild import (
     WelcomeScreen,
     WelcomeScreenChannel,
 )
+from zcord.models.guild_scheduled_event import GuildScheduledEvent
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
@@ -175,6 +176,7 @@ __all__ = (
     "list_joined_private_archived_threads",
     "list_private_archived_threads",
     "list_public_archived_threads",
+    "list_scheduled_events_for_guild",
     "list_thread_members",
     "modify_application_emoji",
     "modify_auto_moderation_rule",
@@ -3751,4 +3753,27 @@ async def modify_guild_incident_actions(
             invites_disabled_until=invites_disabled_until,
             dms_disabled_until=dms_disabled_until,
         ),
+    )
+
+
+async def list_scheduled_events_for_guild(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    with_user_count: bool | MISSING = MISSING,
+) -> list[GuildScheduledEvent]:
+    """Get all scheduled events in the guild.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#list-scheduled-events-for-guild
+
+    Args:
+        with_user_count:
+            Include number of users subscribed to each event.
+    """
+    return await _models(
+        transport,
+        GuildScheduledEvent,
+        "GET",
+        f"/guilds/{guild_id}/scheduled-events",
+        params=_json(with_user_count=with_user_count),
     )
