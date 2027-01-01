@@ -1,0 +1,44 @@
+from zcord.http.rest import get_guild_template
+from zcord.snowflake import Snowflake
+
+from .mock_transport import MockTransport
+
+
+async def test_get_guild_template() -> None:
+    transport = MockTransport(
+        {
+            "code": "hgM48avKZqhW",
+            "name": "My Template",
+            "description": None,
+            "usage_count": 0,
+            "creator_id": "1",
+            "creator": {
+                "id": "1",
+                "username": "alice",
+                "discriminator": "0",
+                "avatar": None,
+            },
+            "created_at": "2024-01-01T00:00:00+00:00",
+            "updated_at": "2024-01-01T00:00:00+00:00",
+            "source_guild_id": "2",
+            "serialized_source_guild": {
+                "id": "2",
+                "name": "Source Guild",
+            },
+            "is_dirty": None,
+        }
+    )
+
+    template = await get_guild_template(
+        transport,  # ty: ignore[invalid-argument-type]
+        "hgM48avKZqhW",
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/templates/hgM48avKZqhW",
+        {},
+    )
+    assert template.code == "hgM48avKZqhW"
+    assert template.source_guild_id == Snowflake(2)
+    assert template.creator.id == Snowflake(1)

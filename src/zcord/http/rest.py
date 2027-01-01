@@ -84,6 +84,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEventRecurrenceRule,
     GuildScheduledEventUser,
 )
+from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
@@ -168,6 +169,7 @@ __all__ = (
     "get_guild_roles",
     "get_guild_scheduled_event",
     "get_guild_scheduled_event_users",
+    "get_guild_template",
     "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_welcome_screen",
@@ -4031,4 +4033,16 @@ async def get_guild_scheduled_event_users(
         params=_json(
             limit=limit, with_member=with_member, before=before, after=after
         ),
+    )
+
+
+async def get_guild_template(
+    transport: Transport, template_code: str
+) -> GuildTemplate:
+    """Get a guild template with the given code.
+
+    https://docs.discord.com/developers/resources/guild-template#get-guild-template
+    """
+    return await _model(
+        transport, GuildTemplate, "GET", f"/guilds/templates/{template_code}"
     )
