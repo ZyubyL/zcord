@@ -11,6 +11,7 @@ from zcord.http.rest import (
     create_guild_scheduled_event,
     delete_guild_scheduled_event,
     get_guild_scheduled_event,
+    get_guild_scheduled_event_users,
     list_scheduled_events_for_guild,
     modify_guild_scheduled_event,
 )
@@ -253,3 +254,38 @@ async def test_delete_guild_scheduled_event() -> None:
         "/guilds/2/scheduled-events/1",
         {},
     )
+
+
+async def test_get_guild_scheduled_event_users() -> None:
+    transport = MockTransport(
+        [
+            {
+                "guild_scheduled_event_id": "1",
+                "user": {
+                    "id": "3",
+                    "username": "alice",
+                    "discriminator": "0",
+                    "avatar": None,
+                },
+            }
+        ]
+    )
+
+    users = await get_guild_scheduled_event_users(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+        limit=50,
+        with_member=True,
+        before=100,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/2/scheduled-events/1/users",
+        {"params": {"limit": 50, "with_member": True, "before": 100}},
+    )
+    assert len(users) == 1
+    assert users[0].guild_scheduled_event_id == Snowflake(1)
+    assert users[0].user.id == Snowflake(3)
+    assert users[0].user.username == "alice"

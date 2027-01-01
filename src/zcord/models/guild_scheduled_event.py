@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal
 from zcord import _cdn, enums
 from zcord.missing import MISSING
 from zcord.models.base import Model
+from zcord.models.guild import GuildMember
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
@@ -90,6 +91,29 @@ class GuildScheduledEventEntityMetadata(Model):
 
     location: str | MISSING = MISSING
     """Location of the event."""
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class GuildScheduledEventUser(Model):
+    """
+    [Official docs](https://docs.discord.com/developers/resources/guild-scheduled-event#guild-scheduled-event-user-object-guild-scheduled-event-user-structure)
+    """
+
+    guild_scheduled_event_id: Snowflake
+    """The scheduled event id which the user subscribed to."""
+
+    user: User
+    """User which subscribed to an event."""
+
+    member: GuildMember | MISSING = MISSING
+    """Guild member data for this user for the guild \
+    which this event belongs to."""
+
+    _transforms: ClassVar = {
+        "guild_scheduled_event_id": Snowflake,
+        "user": User,
+        "member": GuildMember,
+    }
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

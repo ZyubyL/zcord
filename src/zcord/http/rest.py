@@ -82,6 +82,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEvent,
     GuildScheduledEventEntityMetadata,
     GuildScheduledEventRecurrenceRule,
+    GuildScheduledEventUser,
 )
 from zcord.models.invite import Invite
 from zcord.models.role import Role, RoleColors, RolePosition
@@ -166,6 +167,7 @@ __all__ = (
     "get_guild_role_permissions",
     "get_guild_roles",
     "get_guild_scheduled_event",
+    "get_guild_scheduled_event_users",
     "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_welcome_screen",
@@ -3990,4 +3992,43 @@ async def delete_guild_scheduled_event(
         transport,
         "DELETE",
         f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+    )
+
+
+async def get_guild_scheduled_event_users(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    guild_scheduled_event_id: int | Snowflake,
+    *,
+    limit: int | MISSING = MISSING,
+    with_member: bool | MISSING = MISSING,
+    before: int | Snowflake | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+) -> list[GuildScheduledEventUser]:
+    """Get a list of guild scheduled event users subscribed to a guild \
+    scheduled event.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#get-guild-scheduled-event-users
+
+    Args:
+        limit:
+            Number of users to return (up to maximum 100). Defaults to 100.
+        with_member:
+            Include guild member data if it exists. Defaults to False.
+        before:
+            Consider only users before given user id. Defaults to None.
+        after:
+            Consider only users after given user id. Defaults to None.
+
+    Notes:
+        If both `before` and `after` are provided, only `before` is respected.
+    """
+    return await _models(
+        transport,
+        GuildScheduledEventUser,
+        "GET",
+        f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}/users",
+        params=_json(
+            limit=limit, with_member=with_member, before=before, after=after
+        ),
     )

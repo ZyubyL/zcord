@@ -66,6 +66,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEventEntityMetadata,
     GuildScheduledEventRecurrenceRule,
     GuildScheduledEventRecurrenceRuleNWeekday,
+    GuildScheduledEventUser,
 )
 from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import (
@@ -173,6 +174,7 @@ __all__ = [
     "GuildScheduledEventEntityMetadata",
     "GuildScheduledEventRecurrenceRule",
     "GuildScheduledEventRecurrenceRuleNWeekday",
+    "GuildScheduledEventUser",
     "GuildTemplate",
     "GuildWidget",
     "GuildWidgetSettings",
