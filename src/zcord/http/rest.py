@@ -170,6 +170,7 @@ __all__ = (
     "get_guild_scheduled_event",
     "get_guild_scheduled_event_users",
     "get_guild_template",
+    "get_guild_templates",
     "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_welcome_screen",
@@ -4045,4 +4046,16 @@ async def get_guild_template(
     """
     return await _model(
         transport, GuildTemplate, "GET", f"/guilds/templates/{template_code}"
+    )
+
+
+async def get_guild_templates(
+    transport: Transport, guild_id: int | Snowflake
+) -> list[GuildTemplate]:
+    """Get all templates from the guild.
+
+    https://docs.discord.com/developers/resources/guild-template#get-guild-templates
+    """
+    return await _models(
+        transport, GuildTemplate, "GET", f"/guilds/{guild_id}/templates"
     )
