@@ -207,6 +207,7 @@ __all__ = (
     "modify_guild_role",
     "modify_guild_role_positions",
     "modify_guild_scheduled_event",
+    "modify_guild_template",
     "modify_guild_welcome_screen",
     "modify_guild_widget",
     "remove_guild_ban",
@@ -4111,4 +4112,39 @@ async def sync_guild_template(
         GuildTemplate,
         "PUT",
         f"/guilds/{guild_id}/templates/{template_code}",
+    )
+
+
+async def modify_guild_template(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    template_code: str,
+    *,
+    name: str | MISSING = MISSING,
+    description: str | None | MISSING = MISSING,
+) -> GuildTemplate:
+    """Modifies the template's metadata.
+
+    https://docs.discord.com/developers/resources/guild-template#modify-guild-template
+
+    Args:
+        name:
+            Name of the template (1-100 characters).
+        description:
+            Description for the template (0-120 characters).
+
+    Raises:
+        ValueError:
+            - `name` length must be between 1 and 100.
+            - `description` length must be between 0 and 120.
+    """
+    _check_str_len("name", name, low=1, high=100)
+    _check_str_len("description", description, low=0, high=120)
+
+    return await _model(
+        transport,
+        GuildTemplate,
+        "PATCH",
+        f"/guilds/{guild_id}/templates/{template_code}",
+        json=_json(name=name, description=description),
     )

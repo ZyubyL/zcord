@@ -4,6 +4,7 @@ from zcord.http.rest import (
     create_guild_template,
     get_guild_template,
     get_guild_templates,
+    modify_guild_template,
     sync_guild_template,
 )
 from zcord.snowflake import Snowflake
@@ -123,3 +124,45 @@ async def test_sync_guild_template() -> None:
     )
     assert template.code == "hgM48avKZqhW"
     assert template.is_dirty is False
+
+
+async def test_modify_guild_template() -> None:
+    transport = MockTransport(
+        _TEMPLATE | {"name": "Updated", "description": "New description"}
+    )
+
+    template = await modify_guild_template(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        "hgM48avKZqhW",
+        name="Updated",
+        description="New description",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/2/templates/hgM48avKZqhW",
+        {"json": {"name": "Updated", "description": "New description"}},
+    )
+    assert template.name == "Updated"
+    assert template.description == "New description"
+
+
+async def test_modify_guild_template_invalid_lengths() -> None:
+    transport = MockTransport({})
+
+    with pytest.raises(ValueError, match="name"):
+        await modify_guild_template(
+            transport,  # ty: ignore[invalid-argument-type]
+            2,
+            "hgM48avKZqhW",
+            name="",
+        )
+
+    with pytest.raises(ValueError, match="description"):
+        await modify_guild_template(
+            transport,  # ty: ignore[invalid-argument-type]
+            2,
+            "hgM48avKZqhW",
+            description="x" * 121,
+        )
