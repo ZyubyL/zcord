@@ -2,6 +2,7 @@ import pytest
 
 from zcord.http.rest import (
     create_guild_template,
+    delete_guild_template,
     get_guild_template,
     get_guild_templates,
     modify_guild_template,
@@ -166,3 +167,20 @@ async def test_modify_guild_template_invalid_lengths() -> None:
             "hgM48avKZqhW",
             description="x" * 121,
         )
+
+
+async def test_delete_guild_template() -> None:
+    transport = MockTransport(_TEMPLATE)
+
+    template = await delete_guild_template(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        "hgM48avKZqhW",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/guilds/2/templates/hgM48avKZqhW",
+        {},
+    )
+    assert template.code == "hgM48avKZqhW"

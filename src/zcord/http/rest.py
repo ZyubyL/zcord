@@ -132,6 +132,7 @@ __all__ = (
     "delete_guild_integration",
     "delete_guild_role",
     "delete_guild_scheduled_event",
+    "delete_guild_template",
     "delete_test_entitlement",
     "edit_channel_permissions",
     "edit_current_application",
@@ -4103,7 +4104,7 @@ async def sync_guild_template(
     guild_id: int | Snowflake,
     template_code: str,
 ) -> GuildTemplate:
-    """Syncs the template to the guild's current state.
+    """Sync the template to the guild's current state.
 
     https://docs.discord.com/developers/resources/guild-template#sync-guild-template
     """
@@ -4123,7 +4124,7 @@ async def modify_guild_template(
     name: str | MISSING = MISSING,
     description: str | None | MISSING = MISSING,
 ) -> GuildTemplate:
-    """Modifies the template's metadata.
+    """Modify the template's metadata.
 
     https://docs.discord.com/developers/resources/guild-template#modify-guild-template
 
@@ -4147,4 +4148,21 @@ async def modify_guild_template(
         "PATCH",
         f"/guilds/{guild_id}/templates/{template_code}",
         json=_json(name=name, description=description),
+    )
+
+
+async def delete_guild_template(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    template_code: str,
+) -> GuildTemplate:
+    """Delete the template.
+
+    https://docs.discord.com/developers/resources/guild-template#delete-guild-template
+    """
+    return await _model(
+        transport,
+        GuildTemplate,
+        "DELETE",
+        f"/guilds/{guild_id}/templates/{template_code}",
     )
