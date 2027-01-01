@@ -4,36 +4,37 @@ from zcord.http.rest import (
     create_guild_template,
     get_guild_template,
     get_guild_templates,
+    sync_guild_template,
 )
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
 
+_TEMPLATE = {
+    "code": "hgM48avKZqhW",
+    "name": "My Template",
+    "description": None,
+    "usage_count": 0,
+    "creator_id": "1",
+    "creator": {
+        "id": "1",
+        "username": "alice",
+        "discriminator": "0",
+        "avatar": None,
+    },
+    "created_at": "2024-01-01T00:00:00+00:00",
+    "updated_at": "2024-01-01T00:00:00+00:00",
+    "source_guild_id": "2",
+    "serialized_source_guild": {
+        "id": "2",
+        "name": "Source Guild",
+    },
+    "is_dirty": None,
+}
+
 
 async def test_get_guild_template() -> None:
-    transport = MockTransport(
-        {
-            "code": "hgM48avKZqhW",
-            "name": "My Template",
-            "description": None,
-            "usage_count": 0,
-            "creator_id": "1",
-            "creator": {
-                "id": "1",
-                "username": "alice",
-                "discriminator": "0",
-                "avatar": None,
-            },
-            "created_at": "2024-01-01T00:00:00+00:00",
-            "updated_at": "2024-01-01T00:00:00+00:00",
-            "source_guild_id": "2",
-            "serialized_source_guild": {
-                "id": "2",
-                "name": "Source Guild",
-            },
-            "is_dirty": None,
-        }
-    )
+    transport = MockTransport(_TEMPLATE)
 
     template = await get_guild_template(
         transport,  # ty: ignore[invalid-argument-type]
@@ -51,31 +52,7 @@ async def test_get_guild_template() -> None:
 
 
 async def test_get_guild_templates() -> None:
-    transport = MockTransport(
-        [
-            {
-                "code": "hgM48avKZqhW",
-                "name": "My Template",
-                "description": None,
-                "usage_count": 0,
-                "creator_id": "1",
-                "creator": {
-                    "id": "1",
-                    "username": "alice",
-                    "discriminator": "0",
-                    "avatar": None,
-                },
-                "created_at": "2024-01-01T00:00:00+00:00",
-                "updated_at": "2024-01-01T00:00:00+00:00",
-                "source_guild_id": "2",
-                "serialized_source_guild": {
-                    "id": "2",
-                    "name": "Source Guild",
-                },
-                "is_dirty": None,
-            }
-        ]
-    )
+    transport = MockTransport([_TEMPLATE])
 
     templates = await get_guild_templates(
         transport,  # ty: ignore[invalid-argument-type]
@@ -93,29 +70,7 @@ async def test_get_guild_templates() -> None:
 
 
 async def test_create_guild_template() -> None:
-    transport = MockTransport(
-        {
-            "code": "hgM48avKZqhW",
-            "name": "My Template",
-            "description": "A template",
-            "usage_count": 0,
-            "creator_id": "1",
-            "creator": {
-                "id": "1",
-                "username": "alice",
-                "discriminator": "0",
-                "avatar": None,
-            },
-            "created_at": "2024-01-01T00:00:00+00:00",
-            "updated_at": "2024-01-01T00:00:00+00:00",
-            "source_guild_id": "2",
-            "serialized_source_guild": {
-                "id": "2",
-                "name": "Source Guild",
-            },
-            "is_dirty": None,
-        }
-    )
+    transport = MockTransport(_TEMPLATE | {"description": "A template"})
 
     template = await create_guild_template(
         transport,  # ty: ignore[invalid-argument-type]
@@ -150,3 +105,21 @@ async def test_create_guild_template_invalid_lengths() -> None:
             name="Valid",
             description="x" * 121,
         )
+
+
+async def test_sync_guild_template() -> None:
+    transport = MockTransport(_TEMPLATE | {"is_dirty": False})
+
+    template = await sync_guild_template(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        "hgM48avKZqhW",
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/guilds/2/templates/hgM48avKZqhW",
+        {},
+    )
+    assert template.code == "hgM48avKZqhW"
+    assert template.is_dirty is False

@@ -217,6 +217,7 @@ __all__ = (
     "set_voice_channel_status",
     "start_thread_from_message",
     "start_thread_without_message",
+    "sync_guild_template",
     "trigger_typing_indicator",
     "update_application_identity_profile",
 )
@@ -4093,4 +4094,21 @@ async def create_guild_template(
         "POST",
         f"/guilds/{guild_id}/templates",
         json=_json(name=name, description=description),
+    )
+
+
+async def sync_guild_template(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    template_code: str,
+) -> GuildTemplate:
+    """Syncs the template to the guild's current state.
+
+    https://docs.discord.com/developers/resources/guild-template#sync-guild-template
+    """
+    return await _model(
+        transport,
+        GuildTemplate,
+        "PUT",
+        f"/guilds/{guild_id}/templates/{template_code}",
     )
