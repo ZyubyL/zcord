@@ -5,11 +5,13 @@ import pytest
 from zcord.enums import (
     GuildScheduledEventEntityType,
     GuildScheduledEventPrivacyLevel,
+    GuildScheduledEventStatus,
 )
 from zcord.http.rest import (
     create_guild_scheduled_event,
     get_guild_scheduled_event,
     list_scheduled_events_for_guild,
+    modify_guild_scheduled_event,
 )
 from zcord.models.guild_scheduled_event import GuildScheduledEventEntityMetadata
 from zcord.snowflake import Snowflake
@@ -159,3 +161,78 @@ async def test_get_guild_scheduled_event() -> None:
     )
     assert event.id == Snowflake(1)
     assert event.guild_id == Snowflake(2)
+
+
+async def test_modify_guild_scheduled_event() -> None:
+    transport = MockTransport(
+        {
+            "id": "1",
+            "guild_id": "2",
+            "name": "Launch 2",
+            "scheduled_start_time": "2024-01-01T00:00:00+00:00",
+            "privacy_level": 2,
+            "status": 1,
+            "entity_type": 2,
+            "channel_id": "10",
+        }
+    )
+
+    event = await modify_guild_scheduled_event(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+        name="Launch 2",
+        status=GuildScheduledEventStatus.ACTIVE,
+        reason="update",
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/2/scheduled-events/1",
+        {
+            "json": {"name": "Launch 2", "status": 2},
+            "reason": "update",
+        },
+    )
+    assert event.name == "Launch 2"
+    assert event.status == GuildScheduledEventStatus.SCHEDULED
+
+
+async def test_modify_guild_scheduled_event_external_forces_channel_none() -> (
+    None
+):
+    transport = MockTransport(
+        {
+            "id": "1",
+            "guild_id": "2",
+            "name": "Launch 2",
+            "scheduled_start_time": "2024-01-01T00:00:00+00:00",
+            "scheduled_end_time": "2024-01-01T01:00:00+00:00",
+            "privacy_level": 2,
+            "status": 1,
+            "entity_type": 3,
+            "entity_metadata": {"location": "somewhere"},
+        }
+    )
+
+    await modify_guild_scheduled_event(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+        name="Launch 2",
+        entity_type=GuildScheduledEventEntityType.EXTERNAL,
+        channel_id=10,
+    )
+
+    assert transport.last == (
+        "PATCH",
+        "/guilds/2/scheduled-events/1",
+        {
+            "json": {
+                "channel_id": None,
+                "name": "Launch 2",
+                "entity_type": 3,
+            },
+            "reason": None,
+        },
+    )

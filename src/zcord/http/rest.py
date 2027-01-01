@@ -21,6 +21,7 @@ from zcord.enums import (
     ForumLayoutType,
     GuildScheduledEventEntityType,
     GuildScheduledEventPrivacyLevel,
+    GuildScheduledEventStatus,
     InviteTargetType,
     Locale,
     OnboardingMode,
@@ -198,6 +199,7 @@ __all__ = (
     "modify_guild_onboarding",
     "modify_guild_role",
     "modify_guild_role_positions",
+    "modify_guild_scheduled_event",
     "modify_guild_welcome_screen",
     "modify_guild_widget",
     "remove_guild_ban",
@@ -3889,4 +3891,86 @@ async def get_guild_scheduled_event(
         "GET",
         f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
         params=_json(with_user_count=with_user_count),
+    )
+
+
+async def modify_guild_scheduled_event(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    guild_scheduled_event_id: int | Snowflake,
+    *,
+    channel_id: int | Snowflake | None | MISSING = MISSING,
+    entity_metadata: GuildScheduledEventEntityMetadata
+    | None
+    | MISSING = MISSING,
+    name: str | MISSING = MISSING,
+    privacy_level: GuildScheduledEventPrivacyLevel | MISSING = MISSING,
+    scheduled_start_time: datetime | MISSING = MISSING,
+    scheduled_end_time: datetime | MISSING = MISSING,
+    description: str | None | MISSING = MISSING,
+    entity_type: GuildScheduledEventEntityType | MISSING = MISSING,
+    status: GuildScheduledEventStatus | MISSING = MISSING,
+    image: ImageData | MISSING = MISSING,
+    recurrence_rule: GuildScheduledEventRecurrenceRule
+    | None
+    | MISSING = MISSING,
+    reason: str | None = None,
+) -> GuildScheduledEvent:
+    """Modify a guild scheduled event.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#modify-guild-scheduled-event
+
+    Args:
+        channel_id:
+            The channel ID of the scheduled event, \
+            set to [`None`][] if changing entity type to 'EXTERNAL'.
+        entity_metadata:
+            The entity metadata of the scheduled event.
+        name:
+            The name of the scheduled event.
+        privacy_level:
+            The privacy level of the scheduled event.
+        scheduled_start_time:
+            The time to schedule the scheduled event.
+        scheduled_end_time:
+            The time when the scheduled event is scheduled to end.
+        description:
+            The description of the scheduled event.
+        entity_type:
+            The entity type of the scheduled event.
+        status:
+            The status of the scheduled event.
+        image:
+            The cover image of the scheduled event.
+        recurrence_rule:
+            The definition for how often this event should recur.
+        reason:
+            Audit log reason for this action.
+
+    Notes:
+        When changing `entity_type` to `EXTERNAL`, this forces `channel_id`
+        to `None`. Other EXTERNAL-only fields are validated by Discord.
+    """
+    if entity_type == GuildScheduledEventEntityType.EXTERNAL:
+        channel_id = None
+
+    return await _model(
+        transport,
+        GuildScheduledEvent,
+        "PATCH",
+        f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+        json=_json(
+            channel_id=channel_id,
+            entity_metadata=entity_metadata,
+            name=name,
+            privacy_level=privacy_level,
+            scheduled_start_time=scheduled_start_time,
+            scheduled_end_time=scheduled_end_time,
+            description=description,
+            entity_type=entity_type,
+            status=status,
+            image=image,
+            recurrence_rule=recurrence_rule,
+        ),
+        reason=reason,
     )
