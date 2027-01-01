@@ -8,6 +8,7 @@ from zcord.enums import (
 )
 from zcord.http.rest import (
     create_guild_scheduled_event,
+    get_guild_scheduled_event,
     list_scheduled_events_for_guild,
 )
 from zcord.models.guild_scheduled_event import GuildScheduledEventEntityMetadata
@@ -128,3 +129,33 @@ async def test_create_guild_scheduled_event_external_requires_fields() -> None:
                 location="somewhere"
             ),
         )
+
+
+async def test_get_guild_scheduled_event() -> None:
+    transport = MockTransport(
+        {
+            "id": "1",
+            "guild_id": "2",
+            "name": "Event",
+            "scheduled_start_time": "2024-01-01T00:00:00+00:00",
+            "privacy_level": 2,
+            "status": 1,
+            "entity_type": 3,
+            "entity_metadata": {"location": "somewhere"},
+        }
+    )
+
+    event = await get_guild_scheduled_event(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+        with_user_count=True,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/guilds/2/scheduled-events/1",
+        {"params": {"with_user_count": True}},
+    )
+    assert event.id == Snowflake(1)
+    assert event.guild_id == Snowflake(2)

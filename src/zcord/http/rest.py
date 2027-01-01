@@ -117,6 +117,7 @@ __all__ = (
     "create_guild_channel",
     "create_guild_emoji",
     "create_guild_role",
+    "create_guild_scheduled_event",
     "create_test_entitlement",
     "delete_application_emoji",
     "delete_application_identity",
@@ -162,6 +163,7 @@ __all__ = (
     "get_guild_role_member_counts",
     "get_guild_role_permissions",
     "get_guild_roles",
+    "get_guild_scheduled_event",
     "get_guild_vanity_url",
     "get_guild_voice_regions",
     "get_guild_welcome_screen",
@@ -3863,4 +3865,28 @@ async def create_guild_scheduled_event(
             recurrence_rule=recurrence_rule,
         ),
         reason=reason,
+    )
+
+
+async def get_guild_scheduled_event(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    guild_scheduled_event_id: int | Snowflake,
+    *,
+    with_user_count: bool | MISSING = MISSING,
+) -> GuildScheduledEvent:
+    """Get a guild scheduled event.
+
+    https://docs.discord.com/developers/resources/guild-scheduled-event#get-guild-scheduled-event
+
+    Args:
+        with_user_count:
+            Include number of users subscribed to this event.
+    """
+    return await _model(
+        transport,
+        GuildScheduledEvent,
+        "GET",
+        f"/guilds/{guild_id}/scheduled-events/{guild_scheduled_event_id}",
+        params=_json(with_user_count=with_user_count),
     )
