@@ -121,6 +121,7 @@ __all__ = (
     "create_guild_emoji",
     "create_guild_role",
     "create_guild_scheduled_event",
+    "create_guild_template",
     "create_test_entitlement",
     "delete_application_emoji",
     "delete_application_identity",
@@ -4058,4 +4059,38 @@ async def get_guild_templates(
     """
     return await _models(
         transport, GuildTemplate, "GET", f"/guilds/{guild_id}/templates"
+    )
+
+
+async def create_guild_template(
+    transport: Transport,
+    guild_id: int | Snowflake,
+    *,
+    name: str,
+    description: str | None | MISSING = MISSING,
+) -> GuildTemplate:
+    """Creates a template for the guild.
+
+    https://docs.discord.com/developers/resources/guild-template#create-guild-template
+
+    Args:
+        name:
+            Name of the template (1-100 characters).
+        description:
+            Description for the template (0-120 characters).
+
+    Raises:
+        ValueError:
+            - `name` length must be between 1 and 100.
+            - `description` length must be between 0 and 120.
+    """
+    _check_str_len("name", name, low=1, high=100)
+    _check_str_len("description", description, low=0, high=120)
+
+    return await _model(
+        transport,
+        GuildTemplate,
+        "POST",
+        f"/guilds/{guild_id}/templates",
+        json=_json(name=name, description=description),
     )
