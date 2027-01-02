@@ -113,6 +113,7 @@ __all__ = (
     "add_target_user",
     "begin_guild_prune",
     "bulk_add_target_users",
+    "bulk_delete_target_users",
     "bulk_guild_ban",
     "consume_an_entitlement",
     "create_application_emoji",
@@ -4328,5 +4329,33 @@ async def bulk_add_target_users(
         transport,
         "POST",
         f"/invites/{invite_code}/target-users/bulk-add",
+        json=_json(user_ids=user_ids),
+    )
+
+
+async def bulk_delete_target_users(
+    transport: Transport,
+    invite_code: str,
+    *,
+    user_ids: list[int | Snowflake],
+) -> None:
+    """Remove multiple target users from an existing invite.
+
+    https://docs.discord.com/developers/resources/invite#bulk-delete-target-users
+
+    Args:
+        user_ids:
+            The IDs of users to remove (max 1000).
+
+    Raises:
+        ValueError:
+            If more than 1000 `user_ids` are provided.
+    """
+    if len(user_ids) > 1000:
+        raise ValueError("cannot remove more than 1000 'user_ids'")
+    await _request(
+        transport,
+        "POST",
+        f"/invites/{invite_code}/target-users/bulk-delete",
         json=_json(user_ids=user_ids),
     )
