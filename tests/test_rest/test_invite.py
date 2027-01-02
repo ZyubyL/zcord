@@ -1,0 +1,56 @@
+from zcord.http.rest import delete_invite, get_invite
+from zcord.snowflake import Snowflake
+
+from .mock_transport import MockTransport
+
+_INVITE = {
+    "type": 0,
+    "code": "abc123",
+    "channel": {
+        "id": "10",
+        "type": 0,
+        "name": "general",
+    },
+    "expires_at": None,
+    "flags": 0,
+}
+
+
+async def test_get_invite() -> None:
+    transport = MockTransport(_INVITE)
+
+    invite = await get_invite(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        with_counts=True,
+        guild_scheduled_event_id=Snowflake(42),
+    )
+
+    assert transport.last == (
+        "GET",
+        "/invites/abc123",
+        {
+            "params": {
+                "with_counts": True,
+                "guild_scheduled_event_id": "42",
+            }
+        },
+    )
+    assert invite.code == "abc123"
+
+
+async def test_delete_invite() -> None:
+    transport = MockTransport(_INVITE)
+
+    invite = await delete_invite(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        reason="expired",
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/invites/abc123",
+        {"reason": "expired"},
+    )
+    assert invite.code == "abc123"

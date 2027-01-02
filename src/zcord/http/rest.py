@@ -133,6 +133,7 @@ __all__ = (
     "delete_guild_role",
     "delete_guild_scheduled_event",
     "delete_guild_template",
+    "delete_invite",
     "delete_test_entitlement",
     "edit_channel_permissions",
     "edit_current_application",
@@ -179,6 +180,7 @@ __all__ = (
     "get_guild_widget",
     "get_guild_widget_image",
     "get_guild_widget_settings",
+    "get_invite",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -4165,4 +4167,49 @@ async def delete_guild_template(
         GuildTemplate,
         "DELETE",
         f"/guilds/{guild_id}/templates/{template_code}",
+    )
+
+
+async def get_invite(
+    transport: Transport,
+    invite_code: str,
+    *,
+    with_counts: bool | MISSING = MISSING,
+    guild_scheduled_event_id: int | Snowflake | MISSING = MISSING,
+) -> Invite:
+    """Get an invite object for the given code.
+
+    https://docs.discord.com/developers/resources/invite#get-invite
+
+    Args:
+        with_counts:
+            Whether the invite should contain approximate member counts.
+        guild_scheduled_event_id:
+            The guild scheduled event to include with the invite.
+    """
+    return await _model(
+        transport,
+        Invite,
+        "GET",
+        f"/invites/{invite_code}",
+        params=_json(
+            with_counts=with_counts,
+            guild_scheduled_event_id=guild_scheduled_event_id,
+        ),
+    )
+
+
+async def delete_invite(
+    transport: Transport, invite_code: str, *, reason: str | None = None
+) -> Invite:
+    """Delete an invite.
+
+    https://docs.discord.com/developers/resources/invite#delete-invite
+
+    Args:
+        reason:
+            Audit log reason for this action.
+    """
+    return await _model(
+        transport, Invite, "DELETE", f"/invites/{invite_code}", reason=reason
     )
