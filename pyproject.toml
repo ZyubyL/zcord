@@ -92,7 +92,7 @@ dev = [
     "mypy==2.5.0",
     "pyrefly==1.5.3",
     # Misc
-    "types-regex==2026.12.28.20261227", # NOTE: remove if remove regex
+    "types-regex==2026.12.31.20261229", # NOTE: remove if remove regex
 ]
 
 [tool.pytest.ini_options]
