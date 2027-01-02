@@ -99,6 +99,8 @@ from zcord.models.message import (
     Reaction,
     ReactionCountDetails,
     RoleSubscriptionData,
+    SearchAuthor,
+    SearchHas,
     SharedClientTheme,
 )
 from zcord.models.poll import (
@@ -217,6 +219,8 @@ __all__ = [
     "RolePosition",
     "RoleSubscriptionData",
     "RoleTags",
+    "SearchAuthor",
+    "SearchHas",
     "SharedClientTheme",
     "Sku",
     "SoundboardSound",

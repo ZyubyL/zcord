@@ -1,5 +1,6 @@
 """https://docs.discord.com/developers/resources/message"""
 
+import dataclasses
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar, override
@@ -15,6 +16,70 @@ from zcord.models.poll import Poll
 from zcord.models.sticker import Sticker, StickerItem
 from zcord.models.user import User
 from zcord.snowflake import Snowflake
+
+
+@dataclass(kw_only=True)
+class SearchHas:
+    """`has` type for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
+
+    # TODO: Add examples
+
+    image: bool | MISSING = MISSING
+    """Whether to return messages that have an image."""
+
+    sound: bool | MISSING = MISSING
+    """Whether to return messages that have a sound attachment."""
+
+    video: bool | MISSING = MISSING
+    """Whether to return messages that have a video."""
+
+    file: bool | MISSING = MISSING
+    """Whether to return messages that have an attachment."""
+
+    sticker: bool | MISSING = MISSING
+    """Whether to return messages that have a sent sticker."""
+
+    embed: bool | MISSING = MISSING
+    """Whether to return messages that have an embed."""
+
+    link: bool | MISSING = MISSING
+    """Whether to return messages that have a link."""
+
+    poll: bool | MISSING = MISSING
+    """Whether to return messages that have a poll."""
+
+    snapshot: bool | MISSING = MISSING
+    """Whether to return messages that have a forwarded message."""
+
+    def to_params(self) -> list[str]:
+        return [
+            ("-" if not value else "") + field.name
+            for field in dataclasses.fields(self)
+            if (value := getattr(self, field.name)) is not MISSING
+        ]
+
+
+@dataclass(kw_only=True)
+class SearchAuthor:
+    """`author_type` for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
+
+    # TODO: Add examples
+
+    user: bool | MISSING = MISSING
+    """Whether to return messages sent by user accounts."""
+
+    bot: bool | MISSING = MISSING
+    """Whether to return messages sent by bot accounts."""
+
+    webhook: bool | MISSING = MISSING
+    """Whether to return messages sent by webhooks."""
+
+    def to_params(self) -> list[str]:
+        return [
+            ("-" if not value else "") + field.name
+            for field in dataclasses.fields(self)
+            if (value := getattr(self, field.name)) is not MISSING
+        ]
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
