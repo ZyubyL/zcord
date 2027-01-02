@@ -18,7 +18,7 @@ from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
-@dataclass
+@dataclass(kw_only=True)
 class SearchHas:
     """`has` type for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
 
@@ -59,7 +59,7 @@ class SearchHas:
         ]
 
 
-@dataclass
+@dataclass(kw_only=True)
 class SearchAuthor:
     """`author_type` for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
 
