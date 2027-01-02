@@ -3,6 +3,7 @@ import pytest
 from zcord._file import File
 from zcord.http.rest import (
     add_target_user,
+    bulk_add_target_users,
     delete_invite,
     get_invite,
     get_target_users,
@@ -165,4 +166,31 @@ async def test_update_target_users_requires_exactly_one() -> None:
             "abc123",
             target_users_file=file,
             target_user_ids=[123],
+        )
+
+
+async def test_bulk_add_target_users() -> None:
+    transport = MockTransport(None)
+
+    await bulk_add_target_users(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        user_ids=[123, Snowflake(456)],
+    )
+
+    assert transport.last == (
+        "POST",
+        "/invites/abc123/target-users/bulk-add",
+        {"json": {"user_ids": [123, "456"]}},
+    )
+
+
+async def test_bulk_add_target_users_too_many() -> None:
+    transport = MockTransport(None)
+
+    with pytest.raises(ValueError, match="user_ids"):
+        await bulk_add_target_users(
+            transport,  # ty: ignore[invalid-argument-type]
+            "abc123",
+            user_ids=list(range(1001)),
         )
