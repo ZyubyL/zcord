@@ -110,6 +110,7 @@ if TYPE_CHECKING:
 __all__ = (
     "add_guild_member",
     "add_guild_member_role",
+    "add_target_user",
     "begin_guild_prune",
     "bulk_guild_ban",
     "consume_an_entitlement",
@@ -217,6 +218,7 @@ __all__ = (
     "remove_guild_ban",
     "remove_guild_member",
     "remove_guild_member_role",
+    "remove_target_user",
     "remove_thread_member",
     "search_guild_members",
     "set_voice_channel_status",
@@ -4232,3 +4234,27 @@ async def get_target_users(
         for line in resp.splitlines()[1:]
         if (uid := line.strip())
     ]
+
+
+async def add_target_user(
+    transport: Transport, invite_code: str, user_id: int | Snowflake
+) -> None:
+    """Add a target user to an existing invite.
+
+    https://docs.discord.com/developers/resources/invite#add-target-user
+    """
+    await _request(
+        transport, "PUT", f"/invites/{invite_code}/target-users/{user_id}"
+    )
+
+
+async def remove_target_user(
+    transport: Transport, invite_code: str, user_id: int | Snowflake
+) -> None:
+    """Remove a target user to an existing invite.
+
+    https://docs.discord.com/developers/resources/invite#remove-target-user
+    """
+    await _request(
+        transport, "DELETE", f"/invites/{invite_code}/target-users/{user_id}"
+    )

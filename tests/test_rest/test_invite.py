@@ -1,4 +1,10 @@
-from zcord.http.rest import delete_invite, get_invite, get_target_users
+from zcord.http.rest import (
+    add_target_user,
+    delete_invite,
+    get_invite,
+    get_target_users,
+    remove_target_user,
+)
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -70,3 +76,35 @@ async def test_get_target_users() -> None:
         {},
     )
     assert users == [Snowflake(123), Snowflake(456)]
+
+
+async def test_add_target_user() -> None:
+    transport = MockTransport(None)
+
+    await add_target_user(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        123,
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/invites/abc123/target-users/123",
+        {},
+    )
+
+
+async def test_remove_target_user() -> None:
+    transport = MockTransport(None)
+
+    await remove_target_user(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        123,
+    )
+
+    assert transport.last == (
+        "DELETE",
+        "/invites/abc123/target-users/123",
+        {},
+    )
