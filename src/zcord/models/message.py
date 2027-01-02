@@ -1,5 +1,6 @@
 """https://docs.discord.com/developers/resources/message"""
 
+import dataclasses
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, ClassVar, override
@@ -19,19 +20,24 @@ from zcord.snowflake import Snowflake
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class SearchAuthor:
-    """Author type for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
+    """`author_type` for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
 
     # TODO: Add examples
 
     user: bool | MISSING = MISSING
+    """Whether to return messages sent by user accounts."""
+
     bot: bool | MISSING = MISSING
+    """Whether to return messages sent by bot accounts."""
+
     webhook: bool | MISSING = MISSING
+    """Whether to return messages sent by webhooks."""
 
     def to_params(self) -> list[str]:
         return [
-            ("-" if not value else "") + field
-            for field in ("user", "bot", "webhook")
-            if (value := getattr(self, field)) is not MISSING
+            ("-" if not value else "") + field.name
+            for field in dataclasses.fields(self)
+            if (value := getattr(self, field.name)) is not MISSING
         ]
 
 
