@@ -18,7 +18,48 @@ from zcord.models.user import User
 from zcord.snowflake import Snowflake
 
 
-@dataclass(frozen=True, slots=True, kw_only=True)
+@dataclass
+class SearchHas:
+    """`has` type for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
+
+    # TODO: Add examples
+
+    image: bool | MISSING = MISSING
+    """Whether to return messages that have an image."""
+
+    sound: bool | MISSING = MISSING
+    """Whether to return messages that have a sound attachment."""
+
+    video: bool | MISSING = MISSING
+    """Whether to return messages that have a video."""
+
+    file: bool | MISSING = MISSING
+    """Whether to return messages that have an attachment."""
+
+    sticker: bool | MISSING = MISSING
+    """Whether to return messages that have a sent sticker."""
+
+    embed: bool | MISSING = MISSING
+    """Whether to return messages that have an embed."""
+
+    link: bool | MISSING = MISSING
+    """Whether to return messages that have a link."""
+
+    poll: bool | MISSING = MISSING
+    """Whether to return messages that have a poll."""
+
+    snapshot: bool | MISSING = MISSING
+    """Whether to return messages that have a forwarded message."""
+
+    def to_params(self) -> list[str]:
+        return [
+            ("-" if not value else "") + field.name
+            for field in dataclasses.fields(self)
+            if (value := getattr(self, field.name)) is not MISSING
+        ]
+
+
+@dataclass
 class SearchAuthor:
     """`author_type` for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
 
