@@ -87,6 +87,7 @@ from zcord.models.guild_scheduled_event import (
 )
 from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import GetTargetUsersJobStatusResponse, Invite
+from zcord.models.message import Message
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
 from zcord.models.voice import VoiceRegion
@@ -151,6 +152,7 @@ __all__ = (
     "get_channel",
     "get_channel_invite",
     "get_channel_member_permissions",
+    "get_channel_messages",
     "get_channel_role_permissions",
     "get_current_application",
     "get_current_bot_application_information",
@@ -4374,4 +4376,57 @@ async def get_target_users_job_status(
         GetTargetUsersJobStatusResponse,
         "GET",
         f"/invites/{invite_code}/target-users/job-status",
+    )
+
+
+# TODO: Lobby endpoints https://docs.discord.com/developers/resources/lobby
+# NOTE: Because this page is dedicated for match making, which is related to
+# NOTE: Discord Social SDK stuff, which is low priority for this library
+
+
+async def get_channel_messages(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    *,
+    around: int | Snowflake | MISSING = MISSING,
+    before: int | Snowflake | MISSING = MISSING,
+    after: int | Snowflake | MISSING = MISSING,
+    limit: int | MISSING = MISSING,
+) -> list[Message]:
+    """Retrieve the messages in a channel (newest to oldest).
+
+    https://docs.discord.com/developers/resources/message#get-channel-messages
+
+    Args:
+        around:
+            Get messages around this message ID.
+        before:
+            Get messages before this message ID.
+        after:
+            Get messages after this message ID.
+        limit:
+            Max number of messages to return (1-100). Defaults to 50.
+
+    Raises:
+        ValueError:
+            - More than one of `around`, `before`, `after` is provided.
+            - `limit` is not between 1 and 100.
+    """
+    if sum(p is not MISSING for p in (around, before, after)) > 1:
+        raise ValueError(
+            "'around', 'before', and 'after' are mutually exclusive"
+        )
+    _check_range("limit", limit, low=1, high=100)
+
+    return await _models(
+        transport,
+        Message,
+        "GET",
+        f"/channels/{channel_id}/messages",
+        params=_json(
+            around=around,
+            before=before,
+            after=after,
+            limit=limit,
+        ),
     )
