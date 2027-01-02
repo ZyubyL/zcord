@@ -86,7 +86,7 @@ from zcord.models.guild_scheduled_event import (
     GuildScheduledEventUser,
 )
 from zcord.models.guild_template import GuildTemplate
-from zcord.models.invite import Invite
+from zcord.models.invite import GetTargetUsersJobStatusResponse, Invite
 from zcord.models.role import Role, RoleColors, RolePosition
 from zcord.models.user import User
 from zcord.models.voice import VoiceRegion
@@ -185,6 +185,7 @@ __all__ = (
     "get_guild_widget_settings",
     "get_invite",
     "get_target_users",
+    "get_target_users_job_status",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -4358,4 +4359,19 @@ async def bulk_delete_target_users(
         "POST",
         f"/invites/{invite_code}/target-users/bulk-delete",
         json=_json(user_ids=user_ids),
+    )
+
+
+async def get_target_users_job_status(
+    transport: Transport, invite_code: str
+) -> GetTargetUsersJobStatusResponse:
+    """Get the status of a target users processing job for this invite.
+
+    https://docs.discord.com/developers/resources/invite#get-target-users-job-status
+    """
+    return await _model(
+        transport,
+        GetTargetUsersJobStatusResponse,
+        "GET",
+        f"/invites/{invite_code}/target-users/job-status",
     )

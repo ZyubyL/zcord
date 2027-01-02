@@ -16,6 +16,35 @@ from zcord.models.role import Role
 from zcord.models.user import User
 
 
+@dataclass(frozen=True, slots=True, kw_only=True)
+class GetTargetUsersJobStatusResponse(Model):
+    """Response for [Get target users job status endpoint](https://docs.discord.com/developers/resources/invite#get-target-users-job-status)"""
+
+    status: enums.GetTargetUsersJobStatusCode
+    """Status code for the job"""
+
+    total_users: int
+    """Total users to process."""
+
+    processed_users: int
+    """Amount of processed users."""
+
+    created_at: datetime
+    """When the job was created."""
+
+    completed_at: datetime | None = None
+    """When the job finished."""
+
+    error_message: str | None = None
+    """The error message for when the job failed."""
+
+    _transforms: ClassVar = {
+        "status": enums.GetTargetUsersJobStatusCode,
+        "created_at": datetime.fromisoformat,
+        "completed_at": datetime.fromisoformat,
+    }
+
+
 @deprecated("Discord has deprecated InviteStageInstance")
 @dataclass(frozen=True, slots=True, kw_only=True)
 class InviteStageInstance(Model):

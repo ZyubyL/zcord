@@ -2128,3 +2128,21 @@ class WidgetStyle(StrEnum):
     """Large Discord logo at the top of the widget. \
     Guild icon, name and online count in the middle portion of the widget and \
     a "JOIN MY SERVER" button at the bottom."""
+
+
+class GetTargetUsersJobStatusCode(IntEnum):
+    """
+    Status codes for [Get target users job status endpoint](https://docs.discord.com/developers/resources/invite#get-target-users-job-status)
+    """
+
+    UNSPECIFIED = 0
+    """The default value."""
+
+    PROCESSING = 1
+    """The job is still being processed."""
+
+    COMPLETED = 2
+    """The job has been completed successfully."""
+
+    FAILED = 3
+    """The job has failed, see `error_message` field for more details."""

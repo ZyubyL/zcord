@@ -1,6 +1,7 @@
 import pytest
 
 from zcord._file import File
+from zcord.enums import GetTargetUsersJobStatusCode
 from zcord.http.rest import (
     add_target_user,
     bulk_add_target_users,
@@ -8,6 +9,7 @@ from zcord.http.rest import (
     delete_invite,
     get_invite,
     get_target_users,
+    get_target_users_job_status,
     remove_target_user,
     update_target_users,
 )
@@ -222,3 +224,31 @@ async def test_bulk_delete_target_users_too_many() -> None:
             "abc123",
             user_ids=list(range(1001)),
         )
+
+
+async def test_get_target_users_job_status() -> None:
+    transport = MockTransport(
+        {
+            "status": 3,
+            "total_users": 100,
+            "processed_users": 41,
+            "created_at": "2025-01-08T12:00:00.000000+00:00",
+            "completed_at": None,
+            "error_message": "Failed to parse CSV file",
+        }
+    )
+
+    job = await get_target_users_job_status(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+    )
+
+    assert transport.last == (
+        "GET",
+        "/invites/abc123/target-users/job-status",
+        {},
+    )
+    assert job.status == GetTargetUsersJobStatusCode.FAILED
+    assert job.total_users == 100
+    assert job.processed_users == 41
+    assert job.error_message == "Failed to parse CSV file"

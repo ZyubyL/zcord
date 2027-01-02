@@ -70,6 +70,7 @@ from zcord.models.guild_scheduled_event import (
 )
 from zcord.models.guild_template import GuildTemplate
 from zcord.models.invite import (
+    GetTargetUsersJobStatusResponse,
     Invite,
     InviteMetadata,
     InviteStageInstance,  # type: ignore
@@ -166,6 +167,7 @@ __all__ = [
     "Entitlement",
     "FollowedChannel",
     "ForumTag",
+    "GetTargetUsersJobStatusResponse",
     "Guild",
     "GuildMember",
     "GuildOnboarding",
