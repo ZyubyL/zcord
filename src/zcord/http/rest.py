@@ -152,6 +152,7 @@ __all__ = (
     "get_channel",
     "get_channel_invite",
     "get_channel_member_permissions",
+    "get_channel_message",
     "get_channel_messages",
     "get_channel_role_permissions",
     "get_current_application",
@@ -4429,4 +4430,21 @@ async def get_channel_messages(
             after=after,
             limit=limit,
         ),
+    )
+
+
+async def get_channel_message(
+    transport: Transport,
+    channel_id: int | Snowflake,
+    message_id: int | Snowflake,
+) -> Message:
+    """Retrieve a specific message in the channel.
+
+    https://docs.discord.com/developers/resources/message#get-channel-message
+    """
+    return await _model(
+        transport,
+        Message,
+        "GET",
+        f"/channels/{channel_id}/messages/{message_id}",
     )

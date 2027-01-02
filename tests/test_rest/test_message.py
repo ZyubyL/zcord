@@ -1,6 +1,6 @@
 import pytest
 
-from zcord.http.rest import get_channel_messages
+from zcord.http.rest import get_channel_message, get_channel_messages
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -65,3 +65,19 @@ async def test_get_channel_messages_validation() -> None:
             2,
             limit=101,
         )
+
+
+async def test_get_channel_message() -> None:
+    transport = MockTransport(_MESSAGE)
+
+    await get_channel_message(
+        transport,  # ty: ignore[invalid-argument-type]
+        2,
+        1,
+    )
+
+    assert transport.last == (
+        "GET",
+        "/channels/2/messages/1",
+        {},
+    )
