@@ -18,6 +18,24 @@ from zcord.snowflake import Snowflake
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
+class SearchAuthor:
+    """Author type for [search guild messages endpoint](https://docs.discord.com/developers/resources/message#search-guild-messages)"""
+
+    # TODO: Add examples
+
+    user: bool | MISSING = MISSING
+    bot: bool | MISSING = MISSING
+    webhook: bool | MISSING = MISSING
+
+    def to_params(self) -> list[str]:
+        return [
+            ("-" if not value else "") + field
+            for field in ("user", "bot", "webhook")
+            if (value := getattr(self, field)) is not MISSING
+        ]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class SharedClientTheme(Model):
     """
     [Official docs](https://docs.discord.com/developers/resources/message#shared-client-theme-object-shared-client-theme-object-structure)

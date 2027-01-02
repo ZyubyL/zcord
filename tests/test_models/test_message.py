@@ -1,6 +1,7 @@
 import pytest
 
 from zcord.enums import AllowedMentionType, MessageReferenceType
+from zcord.missing import MISSING
 from zcord.models import (
     AllowedMentions,
     AttachmentRequest,
@@ -8,6 +9,7 @@ from zcord.models import (
     Message,
     MessageReference,
     ReactionCountDetails,
+    SearchAuthor,
     SharedClientTheme,
     User,
 )
@@ -170,3 +172,9 @@ def test_attachment_request_serialization():
     )
     assert isinstance(existing.id, Snowflake)
     assert existing._to_payload() == {"id": "123", "is_spoiler": True}
+
+
+def test_search_author_serialization():
+    search_author = SearchAuthor(user=True, bot=False, webhook=MISSING)
+
+    assert search_author.to_params() == ["user", "-bot"]
