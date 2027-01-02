@@ -181,6 +181,7 @@ __all__ = (
     "get_guild_widget_image",
     "get_guild_widget_settings",
     "get_invite",
+    "get_target_users",
     "get_thread_member",
     "get_user",
     "group_dm_add_recipient",
@@ -4213,3 +4214,21 @@ async def delete_invite(
     return await _model(
         transport, Invite, "DELETE", f"/invites/{invite_code}", reason=reason
     )
+
+
+async def get_target_users(
+    transport: Transport, invite_code: str
+) -> list[Snowflake]:
+    """Get the users allowed to see and accept this invite.
+
+    https://docs.discord.com/developers/resources/invite#get-target-users
+    """
+    path = f"/invites/{invite_code}/target-users"
+    resp = await _request(transport, "GET", path)
+    if not isinstance(resp, str):
+        raise errors.HTTPError(status=200, method="GET", path=path, body=resp)
+    return [
+        Snowflake(uid)
+        for line in resp.splitlines()[1:]
+        if (uid := line.strip())
+    ]

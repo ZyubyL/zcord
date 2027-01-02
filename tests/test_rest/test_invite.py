@@ -1,4 +1,4 @@
-from zcord.http.rest import delete_invite, get_invite
+from zcord.http.rest import delete_invite, get_invite, get_target_users
 from zcord.snowflake import Snowflake
 
 from .mock_transport import MockTransport
@@ -54,3 +54,19 @@ async def test_delete_invite() -> None:
         {"reason": "expired"},
     )
     assert invite.code == "abc123"
+
+
+async def test_get_target_users() -> None:
+    transport = MockTransport("user_id\n123\n456\n\n")
+
+    users = await get_target_users(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+    )
+
+    assert transport.last == (
+        "GET",
+        "/invites/abc123/target-users",
+        {},
+    )
+    assert users == [Snowflake(123), Snowflake(456)]
