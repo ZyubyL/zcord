@@ -1,9 +1,13 @@
+import pytest
+
+from zcord._file import File
 from zcord.http.rest import (
     add_target_user,
     delete_invite,
     get_invite,
     get_target_users,
     remove_target_user,
+    update_target_users,
 )
 from zcord.snowflake import Snowflake
 
@@ -108,3 +112,57 @@ async def test_remove_target_user() -> None:
         "/invites/abc123/target-users/123",
         {},
     )
+
+
+async def test_update_target_users_with_file() -> None:
+    transport = MockTransport(None)
+    file = File(b"user_id\n123", "users.csv", content_type="text/csv")
+
+    await update_target_users(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        target_users_file=file,
+    )
+
+    assert transport.last == (
+        "PUT",
+        "/invites/abc123/target-users",
+        {"files": {"target_users_file": file}},
+    )
+
+
+async def test_update_target_users_with_ids() -> None:
+    transport = MockTransport(None)
+
+    await update_target_users(
+        transport,  # ty: ignore[invalid-argument-type]
+        "abc123",
+        target_user_ids=[123, Snowflake(456)],
+    )
+
+    method, path, kwargs = transport.last
+    assert method == "PUT"
+    assert path == "/invites/abc123/target-users"
+    uploaded = kwargs["files"]["target_users_file"]
+    assert uploaded.data == b"user_id\n123\n456"
+    assert uploaded.filename == "target_users.csv"
+    assert uploaded.content_type == "text/csv"
+
+
+async def test_update_target_users_requires_exactly_one() -> None:
+    transport = MockTransport(None)
+    file = File(b"user_id\n123", "users.csv", content_type="text/csv")
+
+    with pytest.raises(ValueError, match="exactly one"):
+        await update_target_users(
+            transport,  # ty: ignore[invalid-argument-type]
+            "abc123",
+        )
+
+    with pytest.raises(ValueError, match="exactly one"):
+        await update_target_users(
+            transport,  # ty: ignore[invalid-argument-type]
+            "abc123",
+            target_users_file=file,
+            target_user_ids=[123],
+        )

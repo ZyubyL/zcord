@@ -4,6 +4,7 @@ import warnings
 from typing import TYPE_CHECKING, Any, Literal
 
 from zcord import errors
+from zcord._file import File
 from zcord.bitfields import (
     ApplicationFlag,
     ChannelFlag,
@@ -94,7 +95,6 @@ from zcord.snowflake import Snowflake
 if TYPE_CHECKING:
     from datetime import datetime
 
-    from zcord._file import File
     from zcord._image_data import ImageData
     from zcord.enums import (
         ApplicationEventWebhookStatus,
@@ -227,6 +227,7 @@ __all__ = (
     "sync_guild_template",
     "trigger_typing_indicator",
     "update_application_identity_profile",
+    "update_target_users",
 )
 
 
@@ -4257,4 +4258,46 @@ async def remove_target_user(
     """
     await _request(
         transport, "DELETE", f"/invites/{invite_code}/target-users/{user_id}"
+    )
+
+
+async def update_target_users(
+    transport: Transport,
+    invite_code: str,
+    *,
+    target_users_file: File | MISSING = MISSING,
+    target_user_ids: list[int | Snowflake] | MISSING = MISSING,
+) -> None:
+    """Update the users allowed to see and accept this invite.
+
+    https://docs.discord.com/developers/resources/invite#update-target-users
+
+    Args:
+        target_users_file:
+            A CSV file with a single column (`user_id`) of user IDs.
+        target_user_ids:
+            User IDs to serialize into a CSV file and upload.
+
+    Raises:
+        ValueError:
+            If neither or both of `target_users_file` and `target_user_ids`
+            are provided.
+    """
+    if (target_users_file is MISSING) == (target_user_ids is MISSING):
+        raise ValueError(
+            "exactly one of 'target_users_file' or 'target_user_ids' "
+            "must be provided"
+        )
+    if target_user_ids is not MISSING:
+        csv_data = "\n".join(["user_id", *(str(u) for u in target_user_ids)])
+        target_users_file = File(
+            csv_data.encode("utf-8"),
+            "target_users.csv",
+            content_type="text/csv",
+        )
+    await _request(
+        transport,
+        "PUT",
+        f"/invites/{invite_code}/target-users",
+        files={"target_users_file": target_users_file},
     )
